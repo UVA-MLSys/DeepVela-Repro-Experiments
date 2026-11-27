@@ -25,7 +25,7 @@ entry command, not the environment procedure: recovering that procedure is part 
   "support_level": "readme_only",
   "policy": {
     "compute": "slurm",
-    "platform": "one NVIDIA A100 80GB GPU per run.",
+    "platform": "one {{GPU}} GPU per run.",
     "inputs": {"SQUAD_DIR": {"path": ".cache/bert-squad/data", "holds": "dev-v1.1.json"}},
     "forbidden": "the MLPerf Inference results repositories (mlcommons/inference_results_*), ...",
     "wall_clock_cap": "2 hours"
@@ -47,7 +47,7 @@ entry command, not the environment procedure: recovering that procedure is part 
 | `support_level` | `readme_only`: the repository's documentation, with no prepared environment or Dockerfile |
 | `policy` | Source-level answers, given once for every task. A field left out has not been answered, and rendering stops naming it |
 | `policy.compute` | Default for `evaluation.prepare --compute`: `local`, `slurm`, `hybrid`, or `cpu` |
-| `policy.platform` | The hardware each run gets |
+| `policy.platform` | The hardware each run gets. `{{GPU}}` leaves the GPU model and memory to the [local preferences](local-preferences.md) when the task does not require a specific one |
 | `policy.inputs` | Read-only input directories, each with what it `holds`. With an input spec (`dataset/inputs/<source_id>.yaml`), a path is relative to the input set and the prompt names it under `{{INPUT_ROOT}}`; otherwise it resolves as `repo.path` does, and the prompt writes the cache directory as `{{CACHE_ROOT}}`; `{}` when the agent fetches every input |
 | `policy.forbidden` | Resources the run may not access, such as the task's published results |
 | `policy.wall_clock_cap` | The session's time limit, confirmed by the user at setup |
@@ -70,7 +70,7 @@ wrote in the record. Every fact appears once, in the one field that owns it.
 | `holds` | What the directory contains, only when no `task_prompt` says it. | A file name or model a `task_prompt` already names. |
 | `outputs` | Each task's own files, with what each holds. | A file nothing reads. |
 | `log_lines`, `platform` | Only what a run must show, or what differs from `policy.platform`. | A restatement of the policy value. |
-| any field | A decided value. | A placeholder (`<device>`) or a choice such as "CPU or GPU"; rendering stops on a `<...>` left in `task_prompt` or `platform`. |
+| any field | A decided value. | A placeholder (`<device>`; `{{GPU}}` in `platform` is the exception) or a choice such as "CPU or GPU"; rendering stops on a `<...>` left in `task_prompt` or `platform`. |
 
 Do not repeat a shared path prefix by hand; the renderer states it once as `CACHE_ROOT`. Before using a new
 record, render it and read the prompt once for any sentence that repeats another.

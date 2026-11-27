@@ -13,6 +13,7 @@ import pytest
 import yaml
 
 from evaluation import prepare as prepare_module
+from evaluation import settings as settings_module
 from evaluation import warmup as warmup_module
 from evaluation.bundle import EvaluationBundleError, fill_cache_root, seal
 from evaluation.launch import input_set_record
@@ -30,6 +31,8 @@ def load_task_for_test(cache_root, task):
 
 @pytest.fixture
 def bundle(tmp_path, monkeypatch):
+    # the tracked, unanswered template, whatever the operator's local preferences file holds
+    monkeypatch.setattr(settings_module, "LOCAL", tmp_path / "local-preferences.local.md")
     profile = tmp_path / "bundles/p"
     task = profile / "tasks/t"
     task.mkdir(parents=True)
@@ -187,6 +190,35 @@ def test_task_that_pins_another_input_set_does_not_seal(bundle, monkeypatch):
 def test_unanswered_compute_wording_refuses_launch(bundle):
     with pytest.raises(SystemExit, match=r"\{\{account\}\}"):
         prepare("p", "t", "skill", compute="slurm")
+
+
+def make_gpu_task(task):
+    (task / "prompt.md").write_text(f"Reproduce commit {COMMIT}.\nPlatform: one {{{{GPU}}}} GPU per run.\n")
+    seal("p", "t")
+
+
+def test_unanswered_gpu_refuses_launch(bundle, tmp_path):
+    make_gpu_task(bundle)
+    with pytest.raises(SystemExit, match="has no GPU answer"):
+        prepare("p", "t", "plain", compute="local")
+    assert not (tmp_path / "runs").exists()
+
+
+def test_gpu_answer_fills_the_prompt_and_is_recorded(bundle):
+    make_gpu_task(bundle)
+    digest = seal("p", "t")
+    template = settings_module.TEMPLATE.read_text()
+    item = f"- {prepare_module.GPU_ITEM}: the one each run gets. Answer: "
+    assert item + "unanswered" in template
+    settings_module.LOCAL.write_text(template.replace(item + "unanswered", item + "`NVIDIA RTX 4090 24GB`"))
+    root = prepare("p", "t", "plain", compute="local")
+    assert "Platform: one NVIDIA RTX 4090 24GB GPU per run.\n" in (root / "ws/prompt.md").read_text()
+    launch = json.loads((root / "launch.json").read_text())
+    assert launch["gpu"] == "NVIDIA RTX 4090 24GB" and launch["bundle_digest"] == digest
+
+
+def test_prompt_without_gpu_placeholder_needs_no_gpu_answer(bundle):
+    assert json.loads((prepare("p", "t", "plain", compute="local") / "launch.json").read_text())["gpu"] is None
 
 
 def test_bundle_edited_after_sealing_refuses_launch(bundle):

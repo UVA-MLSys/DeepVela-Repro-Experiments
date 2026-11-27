@@ -28,8 +28,8 @@ from pathlib import Path
 
 import yaml
 
-from .settings import path_setting, preferences_file
-from .cache import PLACEHOLDERS, fill_text, input_set_dir, local_path, placeholder_values, resolve_cache_root
+from .settings import answer, path_setting, preferences_file
+from .cache import GPU, GPU_ITEM, PLACEHOLDERS, fill_text, input_set_dir, local_path, placeholder_values, resolve_cache_root
 from .bundle import bundle_digest, check_id, fill_cache_root, profile_dir as bundle_profile_dir, resolve_bundle_root, task_dir as bundle_task_dir
 from .task_prompt import load as load_record
 from .warmup import verify_set
@@ -331,6 +331,14 @@ def prepare(profile_id: str, task_id: str, arm: str, compute: str | None = None,
     texts = {name: fill_text((task_dir / name).read_text(), values) for name in ("prompt.md", "tasks.json")}
     if unfilled := [p for p in PLACEHOLDERS if any(p in t for t in texts.values())]:
         raise SystemExit(f"{task_dir} uses {', '.join(unfilled)} but its manifest pins no input_set_sha256")
+    gpu = None
+    if any(GPU in t for t in texts.values()):
+        gpu = answer(3, GPU_ITEM)
+        if gpu is None:
+            raise SystemExit(f"the task prompt names {GPU}, and {preferences_file()} has no GPU answer: under section 3, "
+                             f"answer the line `- {GPU_ITEM}: ... Answer: <model and memory, such as NVIDIA A100 80GB>`, "
+                             "adding it if the file lacks it")
+        texts = {name: fill_text(t, {GPU: gpu}) for name, t in texts.items()}
     if input_root is not None:
         check_input_set(input_root, input_set, source_id, task_id)
     sources = prior_sources(manifest, arm, trial, runs_root, profile_id, prior_run)
@@ -379,7 +387,7 @@ def prepare(profile_id: str, task_id: str, arm: str, compute: str | None = None,
         # evaluation.launch sets this; a null boundary means the run is still mutable.
         "ended": None,
         "skill": skills[-1] if skills else None,
-        "skills": skills, "compute": compute,
+        "skills": skills, "compute": compute, "gpu": gpu,
         "trial": trial, "prior_artifacts": prior_artifacts,
         "cache_root": str(cache_root), "input_set_sha256": input_set,
         "input_root": str(input_root) if input_root else None,

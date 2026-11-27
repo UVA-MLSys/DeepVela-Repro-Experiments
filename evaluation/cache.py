@@ -20,6 +20,9 @@ PLACEHOLDER = "{{CACHE_ROOT}}"
 INPUT_ROOT = "{{INPUT_ROOT}}"
 PACKAGE_CACHE = "{{PACKAGE_CACHE}}"
 PLACEHOLDERS = (PLACEHOLDER, INPUT_ROOT, PACKAGE_CACHE)
+# Not a path: the GPU model and memory, from the local preferences. A record's `platform` fixes the GPU count around it.
+GPU = "{{GPU}}"
+GPU_ITEM = "GPU model for runs"  # the local preferences item, section 3
 SET_ID_LENGTH = 16
 RECORD_PREFIX = ".cache"
 

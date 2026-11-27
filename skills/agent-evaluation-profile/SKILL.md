@@ -242,9 +242,9 @@ EVALUATION_BUNDLE_DIR=<section 1> REPRODUCTION_RUNS_DIR=<section 2> \
 
 - Add `--compute local|slurm|hybrid|cpu` only to override the default, which is the dataset
   `policy.compute` of the manifest's `source_id`. A manifest without `source_id` needs the flag. Use
-  `local` when the preferences say runs execute on this machine, and compare this machine's GPU
-  (`nvidia-smi`) with the record's `platform` first: the platform is a task fact, so a mismatch means
-  editing the record, rendering again, and sealing again.
+  `local` when the preferences say runs execute on this machine. A prompt that says `{{GPU}}` gets the GPU
+  from the preferences (section 3): check that it matches the GPU the runs will use. A record whose `platform`
+  names a GPU model is a task fact: if the runs' GPU differs, edit the record, render again, and seal again.
 - For a task whose manifest has `prior_artifacts`, add `--trial <n>`. A `source_task` entry stages the user's
   finished run of that task with the same arm and trial, so launch those earlier runs with `--trial` too, and
   freeze them first. When several match, `prepare` stops; ask the user which run, and pass `--prior-run <run dir>`.
@@ -253,7 +253,7 @@ EVALUATION_BUNDLE_DIR=<section 1> REPRODUCTION_RUNS_DIR=<section 2> \
   `prepare` writes them into the run's `CODEX_HOME` and `launch.json` records them; for Claude Code, the
   user selects the model in the session.
 
-These choices are recorded in `launch.json`. Runs on different compute are never pooled for wall clock.
+These choices are recorded in `launch.json`. Runs on different compute or GPU models are never pooled for wall clock.
 Before the first arm of a study, check isolation on one prepared `plain` workspace
 ([protocol](references/protocol.md), "The operator's configuration stays out of every run").
 

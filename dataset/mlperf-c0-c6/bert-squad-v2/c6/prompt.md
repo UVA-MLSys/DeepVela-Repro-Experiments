@@ -1,6 +1,6 @@
 Reproduce the targets in ./tasks.json from ./repo, the source tree of commit 3fbc329939999c13d0a7b5e67fb2092287e06047 without Git metadata. Each entry has `id`, `task_prompt` (what to run), `results` (the values to report), `outputs` (files to write to OUTPUT_DIR), `log_lines` (a line prefix its logs must contain), `hints`.
 
-Platform: one NVIDIA A100 80GB GPU per run.
+Platform: one {{GPU}} GPU per run.
 
 Inputs, read-only, do not modify:
 INPUT_ROOT={{INPUT_ROOT}}

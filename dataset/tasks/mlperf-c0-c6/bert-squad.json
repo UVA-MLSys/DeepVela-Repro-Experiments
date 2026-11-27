@@ -11,7 +11,7 @@
   "support_level": "readme_only",
   "policy": {
     "compute": "local",
-    "platform": "one NVIDIA A100 80GB GPU per run.",
+    "platform": "one {{GPU}} GPU per run.",
     "inputs": {
       "SQUAD_DIR": {"path": "data", "holds": "dev-v1.1.json"},
       "MODEL_DIR": {"path": "model", "holds": "model.pytorch and vocab.txt"},

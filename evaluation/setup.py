@@ -15,7 +15,7 @@ from pathlib import Path
 
 import yaml
 
-from .cache import input_set_dir, resolve_cache_root
+from .cache import GPU_ITEM, input_set_dir, resolve_cache_root
 from .settings import LOCAL, REPO_ROOT, TEMPLATE, preferences_file, unanswered
 
 
@@ -57,6 +57,8 @@ def report() -> list[str]:
                      f"{size:.1f} GB to download if none is stored (python -m evaluation.warmup {spec['source_id']})")
     source = preferences_file()
     missing = unanswered()
+    if f"- {GPU_ITEM}" not in source.read_text():
+        missing.append(f"3. Compute and environment: {GPU_ITEM} (add the line from {shown(TEMPLATE)})")
     lines.append(f"answers: {shown(source)}, {len(missing)} unanswered")
     lines += [f"  - {item}" for item in missing]
     return lines

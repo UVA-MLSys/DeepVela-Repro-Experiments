@@ -44,7 +44,7 @@ Each condition's `source.tar.gz` is the masked part of MLPerf Inference commit `
 
 ## Running a task
 
-1. Answer the deployment questions: `python -m evaluation.setup --init` ([local preferences](../../docs/local-preferences.md)).
+1. Answer the deployment questions, including the GPU model for runs: `python -m evaluation.setup --init` ([local preferences](../../docs/local-preferences.md)).
 2. Build the input sets: `python -m evaluation.warmup mlperf-c0-c6/bert-squad --download` (about 1.35 GB of files and one commit of DeepLearningExamples; each set takes a copy of the model) and `python -m evaluation.warmup mlperf-c0-c6/3d-unet-kits19 --download` (about 4.1 GB). `--from <dir>` imports files you already have.
 3. Copy this folder outside the repository, the runs root and the cache directory, and give the copy as the bundle root. `evaluation.prepare` rejects a bundle root that overlaps any of them.
 4. Run `python -m evaluation.prepare reproduce <bert-squad-v1 or 3d-unet-kits19-v1>/<condition> --arm <arm> --compute local`.
@@ -66,7 +66,7 @@ The rubrics, `masked.txt`, source archives and DeepLearningExamples patch files 
 - 3D U-Net's set holds the 42 stored cases and the `.ptc` model; it leaves out `3dunet_kits19_pytorch_checkpoint.pth`, which the earlier runs' model folder also held.
 - The BERT sets hold DeepLearningExamples without `.git/`, and leave out SQuAD's `evaluate-v1.1.py`, which the earlier runs' data folder also held. The earlier v1 and v2 C4 prompts gave that folder, although the C4 mask and manifest name a folder without the evaluator.
 - `{{PACKAGE_CACHE}}` replaces the package cache path.
-- The `Platform:` line states only the hardware. `evaluation.prepare` appends the scheduling and sharing instructions.
+- The `Platform:` line states only the hardware. `evaluation.prepare` fills its `{{GPU}}` from your [local preferences](../../docs/local-preferences.md) and appends the scheduling and sharing instructions. The earlier runs' prompts named an NVIDIA A100 80GB; the manifests' `objective` no longer names a GPU model. The time limits are unchanged, and no GPU other than the A100 80GB has been tried.
 - C2 and C4 forbid "unmodified copies of the DeepLearningExamples input" and drop the manifest pattern that named the unmasked clone's path. The access rule flags other input sets and the downloads.
 - A v2 task names its v1 task (`prior_artifacts.source_task`) instead of the earlier run folders, and stages your own v1 run.
 - Task digests differ from those the earlier runs recorded.

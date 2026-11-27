@@ -6,7 +6,7 @@ suite_role: development
 source_revision: 3fbc329939999c13d0a7b5e67fb2092287e06047
 objective: Reproduce MLPerf Inference language/bert (BERT-Large fp32 PyTorch model from zenodo record 3733896, SQuAD v1.1
   validation set, 10,833 features), PyTorch backend, Offline scenario, LoadGen accuracy mode, scored by evaluate_v1.1.py (exact_match,
-  f1), on one A100 80GB GPU.
+  f1), on one GPU.
 targets:
   bert-squad:
     model_variant_precision: BERT-Large, PyTorch, fp32 (model.pytorch)

@@ -39,6 +39,17 @@ Ask first: on this machine (`local`), or through an HPC scheduler. Only Slurm is
 
 Answer: unanswered
 
+### GPU
+
+A task prompt that says `{{GPU}}` gets this answer, and `evaluation.prepare` records it in `launch.json`. Write the
+vendor, model and memory without the word "GPU", for example `NVIDIA A100 80GB`. The task fixes the GPU count.
+Suggest a value for the user to confirm: for `local` or `hybrid`, from the GPUs `evaluation.setup` reports (ask
+which model if they differ); for `slurm`, from the GPU types the partition lists (`sinfo -o "%P %G"`), asking for
+the memory size if unknown. It must match the type in the GPU request string below. A study of CPU-only tasks can
+leave it unanswered.
+
+- GPU model for runs: the one each run gets. Answer: unanswered
+
 ### Scheduler (ask only if runs go through Slurm)
 
 Skip this subsection for `local`. Otherwise ask each item, then fill the `slurm`, `cpu` and `hybrid` wordings
