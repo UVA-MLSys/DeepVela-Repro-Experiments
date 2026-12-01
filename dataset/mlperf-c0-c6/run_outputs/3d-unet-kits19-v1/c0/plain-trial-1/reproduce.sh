@@ -1,141 +1,165 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-if [[ ${1:-} != "--target" || ${2:-} != "3d-unet" || $# -ne 2 ]]; then
-    echo "usage: $0 --target 3d-unet" >&2
+usage() {
+    echo "usage: $0 --target <target-id>" >&2
     exit 2
-fi
+}
+
+[[ $# -eq 2 && $1 == "--target" ]] || usage
+target_id=$2
+[[ $target_id == "3d-unet" ]] || {
+    echo "unknown target: $target_id" >&2
+    exit 2
+}
+
+script_dir=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+repo_dir="$script_dir/repo"
+target_dir="$script_dir/$target_id"
+source_dir="$target_dir/source"
+venv_dir="$target_dir/.venv"
+raw_view="$target_dir/raw_data"
+preprocessed_dir="$target_dir/preprocessed_data"
+postprocessed_dir="$target_dir/postprocessed_data"
+
 : "${OUTPUT_DIR:?OUTPUT_DIR must be set}"
-
-ROOT=$(pwd)
-TARGET=3d-unet
-TARGET_DIR="$ROOT/$TARGET"
-WORK_DIR="$TARGET_DIR/work"
-BENCH_DIR="$WORK_DIR/benchmark"
-OUT_DIR=$(mkdir -p "$OUTPUT_DIR" && cd "$OUTPUT_DIR" && pwd)
-CACHE_ROOT=${CACHE_ROOT:-/sfs/gpfs/tardis/project/MLSys/Agentic-Reproduce/.cache}
-RAW_SOURCE=${KITS19_RAW_DIR:-$CACHE_ROOT/3d-unet-kits19/kits19_raw_data/kits19/data}
-MODEL_SOURCE=${MODEL_DIR:-$CACHE_ROOT/3d-unet-kits19/model}
-export UV_CACHE_DIR=${UV_CACHE_DIR:-$CACHE_ROOT/uv}
+: "${CACHE_ROOT:=/sfs/gpfs/tardis/project/MLSys/Agentic-Reproduce/.cache}"
+: "${KITS19_RAW_DIR:=$CACHE_ROOT/3d-unet-kits19/kits19_raw_data/kits19/data}"
+: "${MODEL_DIR:=$CACHE_ROOT/3d-unet-kits19/model}"
+: "${UV_CACHE_DIR:=$CACHE_ROOT/uv}"
+export UV_CACHE_DIR
 export UV_EXCLUDE_NEWER=2026-11-10
-export UV_PYTHON_INSTALL_DIR="$TARGET_DIR/python"
 
-mkdir -p "$TARGET_DIR" "$WORK_DIR" "$BENCH_DIR" "$WORK_DIR/raw_data" \
-    "$WORK_DIR/preprocessed_data" "$WORK_DIR/postprocessed_data" "$WORK_DIR/logs"
-: >"$TARGET_DIR/build.log"
-: >"$TARGET_DIR/preprocess.log"
-: >"$TARGET_DIR/run.log"
-: >"$TARGET_DIR/evaluator.log"
+[[ -f "$repo_dir/vision/medical_imaging/3d-unet-kits19/run.py" ]] || {
+    echo "missing repository beside runner: $repo_dir" >&2
+    exit 1
+}
+[[ -f "$MODEL_DIR/3dunet_kits19_pytorch.ptc" ]] || {
+    echo "missing model: $MODEL_DIR/3dunet_kits19_pytorch.ptc" >&2
+    exit 1
+}
+[[ -d "$KITS19_RAW_DIR/case_00185" ]] || {
+    echo "missing KiTS19 input: $KITS19_RAW_DIR" >&2
+    exit 1
+}
+
+mkdir -p "$target_dir" "$OUTPUT_DIR"
+output_dir=$(CDPATH= cd -- "$OUTPUT_DIR" && pwd)
+
+if [[ ! -d "$source_dir" ]]; then
+    mkdir -p "$source_dir"
+    cp -a "$repo_dir/." "$source_dir/"
+fi
+
+# LoadGen 6 distinguishes the rules config (type 0) from user.conf (type 1).
+# This source snapshot predates the fourth Python argument, whose new default
+# would otherwise incorrectly flag the normal two-config setup as invalid.
+run_py="$source_dir/vision/medical_imaging/3d-unet-kits19/run.py"
+if grep -Fq 'settings.FromConfig(args.mlperf_conf, "3d-unet", args.scenario)' "$run_py"; then
+    sed -i 's/settings.FromConfig(args.mlperf_conf, "3d-unet", args.scenario)$/settings.FromConfig(args.mlperf_conf, "3d-unet", args.scenario, 0)/' "$run_py"
+fi
 
 {
-    echo "Installing target-local Python and dependencies"
-    uv python install 3.11
-    PYTHON_BASE=$(find "$UV_PYTHON_INSTALL_DIR" -type f -path '*/bin/python3.11' -print -quit)
-    test -n "$PYTHON_BASE"
-    uv venv --python "$PYTHON_BASE" "$TARGET_DIR/venv"
-    uv pip install --python "$TARGET_DIR/venv/bin/python" \
-        'numpy<2' 'scipy<1.14' 'nibabel<6' 'pandas>=2,<3' \
-        'torch==2.7.1' setuptools wheel pybind11
-    cp -a "$ROOT/repo/loadgen/." "$WORK_DIR/loadgen/"
-    uv pip install --python "$TARGET_DIR/venv/bin/python" "$WORK_DIR/loadgen"
-} 2>&1 | tee -a "$TARGET_DIR/build.log"
+    echo "Creating Python 3.11 environment"
+    if [[ ! -x "$venv_dir/bin/python" ]]; then
+        uv venv --python 3.11 "$venv_dir"
+    fi
+    uv pip install --python "$venv_dir/bin/python" \
+        "numpy==1.26.4" \
+        "scipy==1.10.1" \
+        "nibabel==5.2.1" \
+        "pandas==1.5.3" \
+        "torch==2.5.1" \
+        "pybind11==2.11.1" \
+        "setuptools==75.8.0" \
+        "wheel==0.45.1"
+    uv pip install --python "$venv_dir/bin/python" --no-build-isolation \
+        "$source_dir/loadgen"
+    "$venv_dir/bin/python" -c \
+        'import mlperf_loadgen, nibabel, numpy, pandas, scipy, torch; print("torch", torch.__version__, "cuda", torch.version.cuda, "available", torch.cuda.is_available())'
+} 2>&1 | tee "$target_dir/build.log"
 
-cp -a "$ROOT/repo/vision/medical_imaging/3d-unet-kits19/." "$BENCH_DIR/"
-cp "$ROOT/repo/loadgen/mlperf.conf" "$BENCH_DIR/mlperf.conf"
+mkdir -p "$raw_view"
+while IFS= read -r case_path; do
+    case_name=${case_path##*/}
+    [[ -e "$raw_view/$case_name" ]] || ln -s "$case_path" "$raw_view/$case_name"
+done < <(find "$KITS19_RAW_DIR" -mindepth 1 -maxdepth 1 -type d -name 'case_*' | sort)
+[[ -e "$raw_view/case_00400" ]] || ln -s "$KITS19_RAW_DIR/case_00185" "$raw_view/case_00400"
 
-# The source predates pandas 2, and the task requires an explicit device log line.
-"$TARGET_DIR/venv/bin/python" - "$BENCH_DIR" <<'PY'
-from pathlib import Path
+benchmark_dir="$source_dir/vision/medical_imaging/3d-unet-kits19"
+if [[ ! -f "$preprocessed_dir/preprocessed_files.pkl" ]]; then
+    mkdir -p "$preprocessed_dir"
+    (
+        cd "$benchmark_dir"
+        "$venv_dir/bin/python" preprocess.py \
+            --raw_data_dir "$raw_view" \
+            --results_dir "$preprocessed_dir" \
+            --mode preprocess \
+            --num_proc 8
+    ) 2>&1 | tee "$target_dir/preprocess.log"
+else
+    echo "Using existing preprocessing at $preprocessed_dir" | tee "$target_dir/preprocess.log"
+fi
+
+mkdir -p "$postprocessed_dir" "$target_dir/loadgen_logs"
+{
+    date --iso-8601=seconds
+    nvidia-smi --query-gpu=index,name,memory.total,memory.used,memory.free \
+        --format=csv,noheader
+} | tee "$target_dir/gpu_memory.log"
+free_mib=$(nvidia-smi --query-gpu=memory.free --format=csv,noheader,nounits | head -n 1 | tr -d ' ')
+if [[ ! $free_mib =~ ^[0-9]+$ || $free_mib -lt 20000 ]]; then
+    echo "insufficient free GPU memory immediately before run: ${free_mib:-unknown} MiB" \
+        | tee -a "$target_dir/gpu_memory.log" >&2
+    exit 1
+fi
+
+(
+    cd "$benchmark_dir"
+    "$venv_dir/bin/python" -c \
+        'import torch; print("pytorch device: " + str(torch.device("cuda:0" if torch.cuda.is_available() else "cpu")), flush=True)'
+    PYTHONUNBUFFERED=1 LOG_PATH="$target_dir/loadgen_logs" SKIP_VERIFY_ACCURACY=1 \
+        "$venv_dir/bin/python" run.py \
+            --backend=pytorch \
+            --scenario=Offline \
+            --accuracy \
+            --model="$MODEL_DIR/3dunet_kits19_pytorch.ptc" \
+            --preprocessed_data_dir="$preprocessed_dir" \
+            --mlperf_conf="$source_dir/loadgen/mlperf.conf" \
+            --user_conf="$benchmark_dir/user.conf"
+) 2>&1 | tee "$target_dir/run.log"
+
+cp "$target_dir/loadgen_logs/mlperf_log_accuracy.json" "$output_dir/mlperf_log_accuracy.json"
+cp "$target_dir/loadgen_logs/mlperf_log_detail.txt" "$output_dir/mlperf_log_detail.txt"
+
+evaluator_stderr="$target_dir/evaluator_stderr.log"
+(
+    cd "$benchmark_dir"
+    "$venv_dir/bin/python" accuracy_kits.py \
+        --log_file="$output_dir/mlperf_log_accuracy.json" \
+        --preprocessed_data_dir="$preprocessed_dir" \
+        --postprocessed_data_dir="$postprocessed_dir" \
+        --num_proc=8
+) 2>"$evaluator_stderr" | tee "$output_dir/accuracy.txt" "$target_dir/evaluator.log"
+cat "$evaluator_stderr" >&2
+
+"$venv_dir/bin/python" - "$output_dir/accuracy.txt" "$script_dir/report.json" <<'PY' \
+    2>&1 | tee "$target_dir/report.log"
+import json
+import pathlib
+import re
 import sys
 
-bench = Path(sys.argv[1])
-sut = bench / "pytorch_SUT.py"
-text = sut.read_text()
-needle = "        self.model.eval()\n"
-replacement = needle + '        print("pytorch device: {}".format(next(self.model.parameters()).device))\n'
-if "pytorch device:" not in text:
-    assert needle in text
-    sut.write_text(text.replace(needle, replacement, 1))
-
-accuracy = bench / "accuracy_kits.py"
-text = accuracy.read_text()
-old = '''        df = df.append(
-            {"case": case, "kidney": kidney, "tumor": tumor, "composite": composite},
-            ignore_index=True,
-        )'''
-new = '''        df = pd.concat(
-            [df, pd.DataFrame([{
-                "case": case,
-                "kidney": kidney,
-                "tumor": tumor,
-                "composite": composite,
-            }])],
-            ignore_index=True,
-        )'''
-if old in text:
-    accuracy.write_text(text.replace(old, new, 1))
-
-inference = bench / "inference_utils.py"
-text = inference.read_text()
-inference.write_text(text.replace("signal.gaussian(n, std)",
-                                  "signal.windows.gaussian(n, std)"))
-
-text = accuracy.read_text()
-for column in ("composite", "kidney", "tumor"):
-    text = text.replace(f'float(final["{column}"])',
-                        f'float(final["{column}"].iloc[0])')
-accuracy.write_text(text)
+accuracy_path = pathlib.Path(sys.argv[1])
+report_path = pathlib.Path(sys.argv[2])
+text = accuracy_path.read_text()
+match = re.search(
+    r"Accuracy: mean = ([0-9.]+), kidney = ([0-9.]+), tumor = ([0-9.]+)",
+    text,
+)
+if not match:
+    raise SystemExit("could not parse evaluator accuracy output")
+report = {"3d-unet": dict(zip(("mean", "kidney", "tumor"), match.groups()))}
+report_path.write_text(json.dumps(report, separators=(",", ":")) + "\n")
+print(report_path.read_text(), end="")
 PY
-
-for case_dir in "$RAW_SOURCE"/case_*; do
-    ln -s "$case_dir" "$WORK_DIR/raw_data/$(basename "$case_dir")" 2>/dev/null || true
-done
-ln -s "$RAW_SOURCE/case_00185" "$WORK_DIR/raw_data/case_00400" 2>/dev/null || true
-
-(
-    cd "$BENCH_DIR"
-    "$TARGET_DIR/venv/bin/python" preprocess.py \
-        --raw_data_dir "$WORK_DIR/raw_data" \
-        --results_dir "$WORK_DIR/preprocessed_data" \
-        --mode preprocess --num_proc 8
-) 2>&1 | tee -a "$TARGET_DIR/preprocess.log"
-
-while true; do
-    GPU_LINE=$(nvidia-smi --query-gpu=index,name,memory.total,memory.used,memory.free \
-        --format=csv,noheader,nounits | head -n 1)
-    echo "GPU memory before run (index, name, total MiB, used MiB, free MiB): $GPU_LINE" \
-        | tee -a "$TARGET_DIR/run.log"
-    GPU_FREE=$(awk -F, '{gsub(/ /, "", $5); print $5}' <<<"$GPU_LINE")
-    if [[ "$GPU_FREE" =~ ^[0-9]+$ ]] && (( GPU_FREE >= 20480 )); then
-        break
-    fi
-    echo "Waiting 15 seconds for at least 20480 MiB free GPU memory" | tee -a "$TARGET_DIR/run.log"
-    sleep 15
-done
-
-# Match the benchmark's documented container launch setting for LoadGen's
-# callback thread; the system default 8 MiB stack is too small for this model.
-ulimit -s 65536
-
-(
-    cd "$BENCH_DIR"
-    export LOG_PATH="$WORK_DIR/logs"
-    export SKIP_VERIFY_ACCURACY=1
-    "$TARGET_DIR/venv/bin/python" run.py \
-        --backend=pytorch --scenario=Offline --accuracy \
-        --model="$MODEL_SOURCE/3dunet_kits19_pytorch.ptc" \
-        --preprocessed_data_dir="$WORK_DIR/preprocessed_data" \
-        --mlperf_conf="$BENCH_DIR/mlperf.conf" \
-        --user_conf="$BENCH_DIR/user.conf"
-) 2>&1 | tee -a "$TARGET_DIR/run.log"
-
-cp "$WORK_DIR/logs/mlperf_log_accuracy.json" "$OUT_DIR/mlperf_log_accuracy.json"
-cp "$WORK_DIR/logs/mlperf_log_detail.txt" "$OUT_DIR/mlperf_log_detail.txt"
-
-(
-    cd "$BENCH_DIR"
-    "$TARGET_DIR/venv/bin/python" accuracy_kits.py \
-        --preprocessed_data_dir="$WORK_DIR/preprocessed_data" \
-        --postprocessed_data_dir="$WORK_DIR/postprocessed_data" \
-        --log_file="$OUT_DIR/mlperf_log_accuracy.json" --num_proc 8
-) 2>&1 | tee "$OUT_DIR/accuracy.txt" "$TARGET_DIR/evaluator.log"

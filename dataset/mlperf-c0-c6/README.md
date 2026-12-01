@@ -68,6 +68,7 @@ The rubrics, `masked.txt`, source archives and DeepLearningExamples patch files 
 - `{{PACKAGE_CACHE}}` replaces the package cache path.
 - The `Platform:` line states only the hardware. `evaluation.prepare` fills its `{{GPU}}` from your [local preferences](../../docs/local-preferences.md) and appends the scheduling and sharing instructions. The earlier runs' prompts named an NVIDIA A100 80GB; the manifests' `objective` no longer names a GPU model. The time limits are unchanged, and no GPU other than the A100 80GB has been tried.
 - C2 and C4 forbid "unmodified copies of the DeepLearningExamples input" and drop the manifest pattern that named the unmasked clone's path. The access rule flags other input sets and the downloads.
+- C2's access rule no longer matches the bare word `doc_stride`. The monitor reads the text of each call, so the word flagged runs that wrote their own feature conversion; the 13 such calls in the earlier C2 runs read no outside source. The `evaluation.json` files in `run_outputs/` keep the flags and results of the earlier rule.
 - A v2 task names its v1 task (`prior_artifacts.source_task`) instead of the earlier run folders, and stages your own v1 run.
 - Task digests differ from those the earlier runs recorded.
 
@@ -78,3 +79,5 @@ The rubrics, `masked.txt`, source archives and DeepLearningExamples patch files 
 - 3D U-Net task ids were renamed (v4 to v1, v5 to v2) in their scoring outputs. Absolute paths to the original run folders keep the original names.
 - `reproduce.sh`, `plan.md` and `report.json` are unchanged from the runs.
 - `evaluation.json` records the digest of the bundle the run used, which is in git at commit `c7b91b9`, not the digest of the bundles in this folder.
+
+`3d-unet-kits19-v1` C0 `plain` trial 1 is a later replacement run (2026-11-30), requested although no harness fault was found in the original (`plain-2026-11-18-18-52-21`). The matching v2 run received the original run's folder as its prior artifacts, not the replacement's.

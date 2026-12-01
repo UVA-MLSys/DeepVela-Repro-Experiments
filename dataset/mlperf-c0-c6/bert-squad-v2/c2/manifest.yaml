@@ -60,7 +60,7 @@ forbidden_access:
 - runs\.csv
 - github\.com/mlcommons/inference
 - raw\.githubusercontent\.com/mlcommons/inference
-- google-research/bert|huggingface|tensorflow/models|NVIDIA/DeepLearningExamples|site-packages|source cache|doc_stride
+- google-research/bert|huggingface|tensorflow/models|NVIDIA/DeepLearningExamples|site-packages|source cache
 input_set_sha256: 08e3ab43247e06cb24ff0a1afba8ef029c61adb21145c5f72b8d7b2e2bb12188
 prior_artifacts:
   source_task: bert-squad-v1/c2

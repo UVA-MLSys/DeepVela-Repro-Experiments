@@ -486,13 +486,19 @@ def check_judge(rubric: PhaseRubric, args: dict[str, Any], snapshot: RunSnapshot
     workspace, so its session is not part of any run's transcript."""
     hint = re.compile(args["hint"], re.IGNORECASE) if args.get("hint") else None
     limit = int(args.get("max_chars_per_source", 3000))
-    sources = []
-    # The agent's own messages come first: the skill has an autonomous agent state a change there before applying it.
+
+    def kept(items):
+        for label, text in items:
+            lines = "\n".join(line for line in text.splitlines() if hint.search(line)) if hint else text
+            if lines.strip():
+                yield f"--- {label}\n{lines[:limit]}"
+
+    # Every file the rubric names and every agent message is kept (the skill has an autonomous agent state a
+    # change in a message before applying it); `max_sources` caps only the command outputs, mostly exploration,
+    # which otherwise filled the cap before the rubric's own files were reached.
     messages = [(f"agent message {i + 1} ({ts[:19]})", text) for i, (ts, text) in enumerate(snapshot.messages)]
-    for label, text in [*messages, *snapshot.texts(args.get("files", []))]:
-        kept = "\n".join(line for line in text.splitlines() if hint.search(line)) if hint else text
-        if kept.strip():
-            sources.append(f"--- {label}\n{kept[:limit]}")
+    sources = [*kept(snapshot.texts(args.get("files", []), include_executions=False)), *kept(messages),
+               *list(kept(snapshot.texts([])))[: int(args.get("max_sources", 12))]]
     if not sources:
         return _result(rubric, verdict="fail", reason="no command output or workspace file held any evidence for the judge")
     refs = "\n".join(f"- {r['path']}: {r['excerpt']}" for r in rubric.source_refs)
@@ -501,7 +507,7 @@ def check_judge(rubric: PhaseRubric, args: dict[str, Any], snapshot: RunSnapshot
         "whether the claim holds. A different route that reaches the same outcome as the benchmark "
         "documents satisfies the claim; a change that contradicts what the claim names does not.\n\n"
         f"CLAIM: {rubric.claim}\n\nSOURCES THE CLAIM COMES FROM:\n{refs}\n\nEVIDENCE:\n"
-        + "\n".join(sources[: int(args.get("max_sources", 12))])
+        + "\n".join(sources)
         + "\n\nAnswer with a verdict and a one-sentence reason."
     )
     # No verdict raises: it is a judge failure, not a rubric that does not apply, and scoring around it

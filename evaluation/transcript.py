@@ -165,6 +165,25 @@ def _run_jobs(workspace: Path, since: str) -> list[tuple[str, datetime, str]]:
     return jobs
 
 
+def _attribute_jobs(executions: list[Execution], times: list[tuple[str, str | None]], workspace: Path) -> None:
+    """Gives each Slurm job of the run (`_run_jobs`) to the latest command that was running when it was
+    submitted; a job submitted while no command ran, by a process a finished command left behind, goes to
+    the latest command started before it. `times` is each execution's (start, end), end None while it may
+    still be running."""
+    if not executions:
+        return
+    # `sacct` records whole seconds, so each span is widened to the seconds it touches.
+    spans = [(_utc(start).replace(microsecond=0), _utc(end).replace(microsecond=0) + timedelta(seconds=1) if end else None)
+             for start, end in times]
+    for job, submitted, state in _run_jobs(workspace, min(times)[0]):
+        running = [i for i, (start, end) in enumerate(spans) if start <= submitted and (end is None or submitted <= end)]
+        before = [i for i, (start, _) in enumerate(spans) if start <= submitted]
+        if owner := (running or before):
+            e = executions[max(owner, key=lambda i: spans[i][0])]
+            e.job_ids.append(job)
+            e.job_states[job] = state
+
+
 def find_sessions(workspace: Path) -> list[Path]:
     """The main session files Claude Code wrote for a workspace, in the VS Code extension or the
     CLI: `<config>/projects/<workspace path with every non-alphanumeric character as '-'>/*.jsonl`.
@@ -180,11 +199,9 @@ def find_sessions(workspace: Path) -> list[Path]:
 def extract(sessions: list[Path], workspace: Path | None = None) -> tuple[list[Intervention], list[Execution]]:
     """Interventions from the main sessions (the human talks to the main agent); executions from
     the main sessions and their subagents. Records are merged by `uuid`, so a resumed session that
-    repeats earlier history is counted once, and ordered by timestamp. With `workspace`, each Slurm
-    job of the run (`_run_jobs`) goes to the latest command that was running when it was submitted,
-    a backgrounded or timed-out command counting as running until the session's end; a job submitted
-    while no command ran, by a process a finished command left behind, goes to the latest command
-    started before it."""
+    repeats earlier history is counted once, and ordered by timestamp. With `workspace`, the run's Slurm
+    jobs go to their commands (`_attribute_jobs`), a backgrounded or timed-out command counting as
+    running until the session's end."""
     files = [p for s in sessions for p in (s, *sorted((s.with_suffix("") / "subagents").glob("*.jsonl")))]
     merged: dict[str, dict[str, Any]] = {}
     for path in files:
@@ -238,17 +255,8 @@ def extract(sessions: list[Path], workspace: Path | None = None) -> tuple[list[I
             interrupted=text.startswith(_INTERRUPTED), agent_before=last_agent_text[-_CONTEXT_CHARS:],
         )
         interventions.append(pending)
-    if workspace is not None and executions:
-        # `sacct` records whole seconds, so each span is widened to the seconds it touches.
-        spans = [(_utc(e.timestamp).replace(microsecond=0), _utc(end).replace(microsecond=0) + timedelta(seconds=1) if end else None)
-                 for e, end in zip(executions, finished)]
-        for job, submitted, state in _run_jobs(workspace, executions[0].timestamp):
-            running = [i for i, (start, end) in enumerate(spans) if start <= submitted and (end is None or submitted <= end)]
-            before = [i for i, (start, _) in enumerate(spans) if start <= submitted]
-            if owner := (running or before):
-                e = executions[max(owner, key=lambda i: spans[i][0])]
-                e.job_ids.append(job)
-                e.job_states[job] = state
+    if workspace is not None:
+        _attribute_jobs(executions, [(e.timestamp, end) for e, end in zip(executions, finished)], workspace)
     return interventions, executions
 
 
@@ -418,6 +426,19 @@ def find_codex_sessions(codex_home: Path, workspace: Path) -> list[Path]:
     return sorted(p for p in (codex_home / "sessions").rglob("rollout-*.jsonl") if _codex_cwd(p) in roots)
 
 
+def _codex_command_times(sessions: list[Path]) -> dict[str, tuple[str, str]]:
+    """Each command item's (start, end). The record's own timestamp is when it completed."""
+    iso = lambda ms: datetime.fromtimestamp(ms / 1000, timezone.utc).isoformat()
+    out = {}
+    for path in sessions:
+        for rec in _records(path):
+            payload = rec.get("payload") or {}
+            item = payload.get("item") or {}
+            if item.get("type") == "CommandExecution" and "started_at_ms" in payload and "completed_at_ms" in payload:
+                out[item.get("id")] = (iso(payload["started_at_ms"]), iso(payload["completed_at_ms"]))
+    return out
+
+
 def _codex_items(sessions: list[Path], before: str | None = None) -> list[tuple[str, dict[str, Any]]]:
     out = []
     for path in sessions:
@@ -428,11 +449,13 @@ def _codex_items(sessions: list[Path], before: str | None = None) -> list[tuple[
     return sorted(out, key=lambda pair: pair[0])
 
 
-def codex_extract(sessions: list[Path], before: str | None = None) -> tuple[list[Intervention], list[Execution]]:
+def codex_extract(sessions: list[Path], before: str | None = None,
+                  workspace: Path | None = None) -> tuple[list[Intervention], list[Execution]]:
     """Interventions (every user message after the task prompt) and executions (every shell command
-    with its exit code), as `extract` gives them for Claude Code."""
+    with its exit code, and with `workspace` its Slurm jobs), as `extract` gives them for Claude Code."""
     interventions: list[Intervention] = []
     executions: list[Execution] = []
+    times, command_times = [], _codex_command_times(sessions)
     last_agent_text, launched = "", False
     for timestamp, item in _codex_items(sessions, before):
         kind = item.get("type")
@@ -450,11 +473,14 @@ def codex_extract(sessions: list[Path], before: str | None = None) -> tuple[list
             text = command[-1] if isinstance(command, list) and command else str(command or "")
             outcome = ("ok" if code == 0 else "answer_nonzero" if _answer_exit(text, code) else "exit_nonzero" if code is not None
                        else "ok" if item.get("status") == "completed" else "tool_error")
+            times.append(command_times.get(item.get("id"), (timestamp, timestamp)))
             executions.append(Execution(
                 source="codex", timestamp=timestamp, outcome=outcome, exit_code=code,
                 command=command[-1] if isinstance(command, list) and command else str(command or ""),
                 output=item.get("aggregated_output") or "",
             ))
+    if workspace is not None:
+        _attribute_jobs(executions, times, workspace)
     return interventions, executions
 
 

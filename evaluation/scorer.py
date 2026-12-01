@@ -190,7 +190,7 @@ def score_run(launch: dict[str, Any]) -> tuple[RunEvaluation, list[CheckResult],
     # workspace's sessions recorded afterwards.
     ended = _ended(launch)
     if harness == "codex":
-        interventions, executions = codex_extract(sessions, ended)
+        interventions, executions = codex_extract(sessions, ended, workspace)
         calls, slashed = codex_accesses(sessions, ended), set()
     else:
         interventions, executions = extract(sessions, workspace)

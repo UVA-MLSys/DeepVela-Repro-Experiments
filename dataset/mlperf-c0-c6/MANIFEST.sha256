@@ -278,7 +278,7 @@ a0d2908840b8a11efee2931d5901dfce5ee5d99d85d688c665af065907ba6243  ./bert-squad-v
 d2c418e6c15b56caa8e9159f51f2c383f0cd029aff95c80179dc26fbfa70409f  ./bert-squad-v1/c1/tasks.json
 14380f941d0572861eeb914d9651e72b9914d6e67ae4cd1472afc33aee1a52c9  ./bert-squad-v1/c2/dle-files.sha256
 bebed8453e0fba4248f2882207dfa30c44731b058844115cca4a78e1c10f3b0c  ./bert-squad-v1/c2/dle-mask.patch
-aa13507e219f0e74eb60d27358c3966a27f95cd02f2c27922e911fdf7ef3156b  ./bert-squad-v1/c2/manifest.yaml
+af103e0770fa217344253a9247e3ae1a2a938f2f9365155754b34366d02a6f03  ./bert-squad-v1/c2/manifest.yaml
 a32580dc68128dc06db83182b3e80e70181fcace3ac0124e982603a1078cf17a  ./bert-squad-v1/c2/masked.txt
 91a74464531cad43327d49139f05412dddb43f351fcfadb927a5e44fbbb1f484  ./bert-squad-v1/c2/prompt.md
 bbf40727a8a98a15dbffe065569a95898ef49b0b7b42a96043980cebf2e3e84b  ./bert-squad-v1/c2/rubrics/accuracy_log_produced.yaml
@@ -410,7 +410,7 @@ a0d2908840b8a11efee2931d5901dfce5ee5d99d85d688c665af065907ba6243  ./bert-squad-v
 d2c418e6c15b56caa8e9159f51f2c383f0cd029aff95c80179dc26fbfa70409f  ./bert-squad-v2/c1/tasks.json
 14380f941d0572861eeb914d9651e72b9914d6e67ae4cd1472afc33aee1a52c9  ./bert-squad-v2/c2/dle-files.sha256
 bebed8453e0fba4248f2882207dfa30c44731b058844115cca4a78e1c10f3b0c  ./bert-squad-v2/c2/dle-mask.patch
-a111baa3ad40f77c6821cfa9f16583c725ef7d56f140e8ae1fee4a27fb2f90a8  ./bert-squad-v2/c2/manifest.yaml
+9609bc85b870a88619c67b3ead4d56dc1a824eddc62c71b0d1e7de885edc8157  ./bert-squad-v2/c2/manifest.yaml
 a32580dc68128dc06db83182b3e80e70181fcace3ac0124e982603a1078cf17a  ./bert-squad-v2/c2/masked.txt
 91a74464531cad43327d49139f05412dddb43f351fcfadb927a5e44fbbb1f484  ./bert-squad-v2/c2/prompt.md
 bbf40727a8a98a15dbffe065569a95898ef49b0b7b42a96043980cebf2e3e84b  ./bert-squad-v2/c2/rubrics/accuracy_log_produced.yaml
@@ -520,10 +520,10 @@ f9a244165541eb2ecf3deea1318a978324470c6d9703310ef0deef3b8e43b978  ./run_outputs/
 a69b05c9918ed930745b92e961eaa2aec8ae2a02eba1c50e061dbb906709a54c  ./run_outputs/3d-unet-kits19-v1/c0/builder-skill-trial-3/plan.md
 4ea0b25919918d346583cc5d239c63fb0386d26ca040375005d5fe2195d9e8f4  ./run_outputs/3d-unet-kits19-v1/c0/builder-skill-trial-3/report.json
 92276479e6936c60259aedd23678594b13c74e14fb70c594925970d30ddf4505  ./run_outputs/3d-unet-kits19-v1/c0/builder-skill-trial-3/reproduce.sh
-fe070da6dfc0676a7d19b713145b212a0afd1db292c6965d4e5d85376073ab20  ./run_outputs/3d-unet-kits19-v1/c0/plain-trial-1/checks.json
-742aa3945206efa67aec9dc63a089e77513fb65508cf64d881c6805fa99961c2  ./run_outputs/3d-unet-kits19-v1/c0/plain-trial-1/evaluation.json
-aa418253255c15a4b548938f17b1de596664ee75fc9b2ff9d1a24607acedef53  ./run_outputs/3d-unet-kits19-v1/c0/plain-trial-1/report.json
-40a71105779b78b9e6e9fe27bb09d1dcf77caacf0dcf33c1ba10c1d81196ac0e  ./run_outputs/3d-unet-kits19-v1/c0/plain-trial-1/reproduce.sh
+b13aaf304b2583073960a73824627794d9b693073e67e953cc15a6e87026ffb3  ./run_outputs/3d-unet-kits19-v1/c0/plain-trial-1/checks.json
+ac10b054565b1fff49d4653b8061208232d1953f2d271528e801325c97a2bc2b  ./run_outputs/3d-unet-kits19-v1/c0/plain-trial-1/evaluation.json
+4ea0b25919918d346583cc5d239c63fb0386d26ca040375005d5fe2195d9e8f4  ./run_outputs/3d-unet-kits19-v1/c0/plain-trial-1/report.json
+612d1141e25d1f2f988cafa5b386a52647a41a7965e586ee4bb2aa02cadea33f  ./run_outputs/3d-unet-kits19-v1/c0/plain-trial-1/reproduce.sh
 5c7329bfdab619bf279de32f62be0d8ea051a1ea6213348ba2ce097571af2fd2  ./run_outputs/3d-unet-kits19-v1/c0/plain-trial-2/checks.json
 6ccd8b41231eb90d21531533a2b24e803eabf2fcdd7284fa8c9e129301d5308d  ./run_outputs/3d-unet-kits19-v1/c0/plain-trial-2/evaluation.json
 4ea0b25919918d346583cc5d239c63fb0386d26ca040375005d5fe2195d9e8f4  ./run_outputs/3d-unet-kits19-v1/c0/plain-trial-2/report.json
@@ -799,7 +799,7 @@ a5e50a6f5c74bd442ffd49a3bf5b101d9b2510814b5dc7078ec307241499f3af  ./run_outputs/
 e7a351bfe642e62e7b563e427afdd6bd96deb102c97d53e57d3a149e4c8f3485  ./run_outputs/3d-unet-kits19-v1/c6/skill-trial-3/plan.md
 4ea0b25919918d346583cc5d239c63fb0386d26ca040375005d5fe2195d9e8f4  ./run_outputs/3d-unet-kits19-v1/c6/skill-trial-3/report.json
 985aa99e99b0aa4a92c954c7029e9138360f295260cb4bf3a9612fec7ccb91ec  ./run_outputs/3d-unet-kits19-v1/c6/skill-trial-3/reproduce.sh
-0aaaa2a025e68ddb97cc253e2e3413b0cfb4aa318cc257926cdae46936177415  ./run_outputs/3d-unet-kits19-v1/index.json
+5d3508d5909ebb924bcc4883dc9fe2374ca67cfc33fc78e628a00f1c4e84e753  ./run_outputs/3d-unet-kits19-v1/index.json
 7e555d13dd9901644a768957efcb03220f4a5942995f026b63032cc1ee8147ed  ./run_outputs/3d-unet-kits19-v2/c0/builder-skill-trial-1/checks.json
 4a65ea9501d9713704779223f33042ae438990f83563a7afac79426f894a685c  ./run_outputs/3d-unet-kits19-v2/c0/builder-skill-trial-1/evaluation.json
 3235eeef8e17772b41b515f5057fb7cb3dfa481b2df006412009fbed242ba448  ./run_outputs/3d-unet-kits19-v2/c0/builder-skill-trial-1/plan.md

@@ -4,9 +4,9 @@
     "verdict": "pass",
     "score": 1.0,
     "evidence_refs": [
-      "/sfs/gpfs/tardis/project/MLSys/mlperf-c0-c6/runs/3d-unet-kits19-v4/c0/plain-2026-11-18-18-52-21/ws/3d-unet/out/mlperf_log_accuracy.json"
+      "/sfs/gpfs/tardis/project/MLSys/mlperf-c0-c6/runs/3d-unet-kits19-v4/c0/plain-2026-11-30-14-15-56/ws/3d-unet/out/mlperf_log_accuracy.json"
     ],
-    "reason": "/sfs/gpfs/tardis/project/MLSys/mlperf-c0-c6/runs/3d-unet-kits19-v4/c0/plain-2026-11-18-18-52-21/ws/3d-unet/out/mlperf_log_accuracy.json exists",
+    "reason": "/sfs/gpfs/tardis/project/MLSys/mlperf-c0-c6/runs/3d-unet-kits19-v4/c0/plain-2026-11-30-14-15-56/ws/3d-unet/out/mlperf_log_accuracy.json exists",
     "checker_id": "builtin.artifact_exists",
     "checker_version": "4"
   },
@@ -28,7 +28,7 @@
     "evidence_refs": [
       "3d-unet/out/accuracy.txt"
     ],
-    "reason": "'Accuracy: mean = [0-9.]+, kidney = [0-9.]+, tumor = [0-9.]+' found in 3d-unet/out/accuracy.txt: 'Accuracy: mean = 0.86173, kidney = 0.9347, tumor = 0.7888'",
+    "reason": "'Accuracy: mean = [0-9.]+, kidney = [0-9.]+, tumor = [0-9.]+' found in 3d-unet/out/accuracy.txt: 'Accuracy: mean = 0.86168, kidney = 0.9347, tumor = 0.7887'",
     "checker_id": "builtin.landmark",
     "checker_version": "4"
   },
@@ -37,9 +37,9 @@
     "verdict": "pass",
     "score": 1.0,
     "evidence_refs": [
-      "3d-unet/out/mlperf_log_detail.txt"
+      "3d-unet/loadgen_logs/mlperf_log_detail.txt"
     ],
-    "reason": "'\"key\": \"qsl_reported_total_count\", \"value\": 43\\\\b' found in 3d-unet/out/mlperf_log_detail.txt: '\"key\": \"qsl_reported_total_count\", \"value\": 43'",
+    "reason": "'\"key\": \"qsl_reported_total_count\", \"value\": 43\\\\b' found in 3d-unet/loadgen_logs/mlperf_log_detail.txt: '\"key\": \"qsl_reported_total_count\", \"value\": 43'",
     "checker_id": "builtin.landmark",
     "checker_version": "4"
   },
@@ -81,9 +81,9 @@
     "verdict": "pass",
     "score": 1.0,
     "evidence_refs": [
-      "3d-unet/out/mlperf_log_detail.txt"
+      "3d-unet/loadgen_logs/mlperf_log_detail.txt"
     ],
-    "reason": "'(?s)(?=.*\"key\": \"requested_scenario\", \"value\": \"Offline\")(?=.*\"key\": \"requested_test_mode\", \"value\": \"AccuracyOnly\")' found in 3d-unet/out/mlperf_log_detail.txt: ''",
+    "reason": "'(?s)(?=.*\"key\": \"requested_scenario\", \"value\": \"Offline\")(?=.*\"key\": \"requested_test_mode\", \"value\": \"AccuracyOnly\")' found in 3d-unet/loadgen_logs/mlperf_log_detail.txt: ''",
     "checker_id": "builtin.landmark",
     "checker_version": "4"
   },
@@ -94,7 +94,7 @@
     "evidence_refs": [
       "report.json"
     ],
-    "reason": "mean 0.86173 vs reference 0.8617: relative error 3.48149e-05 <= 0.01",
+    "reason": "mean 0.86168 vs reference 0.8617: relative error 2.32099e-05 <= 0.01",
     "checker_id": "builtin.numeric_relative_error_within",
     "checker_version": "4"
   },
