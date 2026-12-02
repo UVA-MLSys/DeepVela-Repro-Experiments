@@ -8,7 +8,7 @@ Agent skills for benchmark reproduction with Claude Code and Codex. A coding age
 
 The architecture has three layers. The knowledge layer holds the benchmark ontology: scientific domain, motif or kernel, and benchmark specification, which together yield a scientific contract. The reasoning layer is the agentic framework that turns the contract into parameterized skills, an implementation contract, stateful execution, and independent verification. The experience layer stores the resulting evidence in a standardized artifact repository.
 
-For a visual, step-by-step walkthrough of a run (windows, arms, workspace files, scoring and profiling), open [`docs/walkthrough.html`](docs/walkthrough.html) in a browser.
+For a visual, step-by-step walkthrough of a run (windows, arms, workspace files, scoring and profiling), see the [experiment walkthrough](https://uva-mlsys.github.io/DeepVela-Repro-Experiments/walkthrough.html) (source: [`docs/walkthrough.html`](docs/walkthrough.html)).
 
 ## Contents
 
