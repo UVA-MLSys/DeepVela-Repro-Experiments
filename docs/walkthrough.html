@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>DeepVELA-Repro Experiments: walkthrough</title>
+<title>DeepVELA-Repro Experiments</title>
 <style>
 :root{--bg:#f7f7f5;--fg:#1c1d1f;--mut:#5f646b;--line:#dcdee1;--card:#fff;--code:#eff0f2;
 --you:#2f6fb0;--p0:#4f6b85;--p1:#7a4fa3;--p2:#b5651d;--p3:#2e7d4f;--p4:#a8445a}
@@ -102,12 +102,24 @@ tr:last-child td{border-bottom:0}
 @media(max-width:760px){.tline{grid-template-columns:1fr}}
 .tline div{border-top:4px solid;padding:8px 10px 0 0;font-size:14px}
 .tline div b{display:block;font-size:12.5px}
+.fig{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;margin:12px 0}
+.fig img{display:block;width:100%;height:auto}
+.fig figcaption{font-size:14px;color:#5f646b;margin-top:8px}
+.hyp{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
+@media(max-width:760px){.hyp{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <div class="layout">
 <aside>
-  <div class="brand">Experiment walkthrough</div>
+  <div class="brand">DeepVELA-Repro Experiments</div>
+  <div class="grp mut">Introduction</div>
+  <a href="#intro">What this project is</a>
+  <a class="sub" href="#intro-question">The question</a>
+  <a class="sub" href="#intro-arch">Architecture</a>
+  <a class="sub" href="#intro-parts">Skills and harness</a>
+  <a class="sub" href="#intro-study">The C0–C6 study</a>
+  <a class="sub" href="#intro-repo">What is in the repository</a>
   <div class="grp c0">Start here</div>
   <a href="#overview">Overview</a>
   <a class="sub" href="#overview-phases">The phases</a>
@@ -136,6 +148,61 @@ tr:last-child td{border-bottom:0}
 </aside>
 
 <main>
+
+<!-- ============ INTRO ============ -->
+<section class="page" id="intro" data-title="What this project is">
+  <div class="kicker mut">Introduction</div>
+  <h1>DeepVELA-Repro Experiments</h1>
+  <p class="lead">Agent skills that let a coding agent (Claude Code or Codex) reproduce a benchmark on your own hardware, and the experiments that measure whether the skills help. This repository holds the experiment code, datasets and results for <a href="https://github.com/UVA-MLSys/DeepVELA-Repro">DeepVELA-Repro</a>.</p>
+
+  <h2 id="intro-question">The question</h2>
+  <p>Reproducing a published benchmark means recovering the environment, data, model, run command and evaluator from a repository and its documentation, then running it and checking the result against the published value. A coding agent can attempt this from a task prompt. The experiments ask:</p>
+  <div class="cards">
+    <div class="card"><div class="tag">1</div>Does an agent following the Reproduce skills reproduce a benchmark more often, or with fewer departures from the documented route, than the same agent with the prompt alone?</div>
+    <div class="card"><div class="tag">2</div>Does writing a benchmark contract first (Builder + Reproduce) help further?</div>
+    <div class="card"><div class="tag">3</div>When parts of the reference documentation are removed, which missing information can the agent recover, and which can it not?</div>
+  </div>
+
+  <h2 id="intro-arch">Architecture</h2>
+  <figure class="fig"><img src="images/vela-bench-architecture.png" alt="VELA Bench architecture: knowledge layer (ontology), reasoning layer (agentic framework), experience layer (evidence)">
+  <figcaption>The knowledge layer holds the benchmark ontology (scientific domain, motif or kernel, benchmark specification), which yields a scientific contract. The reasoning layer turns that contract into parameterized skills, an implementation contract, stateful execution and independent verification. The experience layer stores the resulting evidence.</figcaption></figure>
+
+  <h2 id="intro-parts">Skills and harness</h2>
+  <p>The repository has two parts. The skills are what the agent under test follows. The harness is what sets up, isolates and scores each run; the agent under test never sees it.</p>
+  <div class="cards">
+    <div class="card bd2"><div class="tag c2">Skills, used by the agent under test</div>
+      <ul><li><b>Reproduce</b>: preparation, preflight, execution, repair, verification and a measured report.</li>
+      <li><b>Builder + Reproduce</b>: first writes a source-grounded benchmark card and rates the reference against the MLCommons ontology, then hands off to Reproduce.</li></ul>
+      <p class="mut">Same procedure for Claude Code and Codex, in <code>skills/claude/</code> and <code>skills/codex/</code>.</p></div>
+    <div class="card bd1"><div class="tag c1">Harness, used by you through a repo chat</div>
+      <ul><li>The <code>agent-evaluation-profile</code> skill and the <code>evaluation/</code> package.</li>
+      <li>Freezes each task as a bundle (masked source, prompt, rubric), builds one workspace per arm, starts runs, and scores them against the rubric and a reference.</li></ul></div>
+  </div>
+  <p>An <b>arm</b> is one configuration of the agent under test: prompt only (<code>plain</code>), Reproduce (<code>skill</code>), or Builder + Reproduce (<code>builder-skill</code>). Every arm gets the same task, inputs, model and time cap.</p>
+
+  <h2 id="intro-study">The C0–C6 study</h2>
+  <p>The controlled masking study runs one reproduction target under seven source conditions. C0 is the full reference. C1 to C6 each remove the information of one category of the MLCommons reference-quality rubric, and leave the target, inputs and evaluator unchanged. It runs for 3D U-Net (KiTS19) and BERT (SQuAD) from MLPerf Inference, before (v1) and after (v2) the agent receives a previous attempt's files.</p>
+  <div class="hyp">
+    <div class="card bd3"><div class="tag c3">Expected recoverable</div><h3>Implementation contract</h3>Environment, dataset download, inference harness, documentation (C1, C3, C5, C6). The agent can rebuild these from the remaining sources and the environment.</div>
+    <div class="card bd4"><div class="tag c4">Expected not recoverable</div><h3>Scientific contract</h3>A value that defines the result, such as the voxel spacing or how per-scan scores combine (C2, C4). The agent cannot recover it without inventing it.</div>
+  </div>
+
+  <h2 id="intro-repo">What is in the repository</h2>
+  <table>
+    <tr><th>Path</th><th>Holds</th></tr>
+    <tr><td><code>skills/</code></td><td>Reproduce and Builder + Reproduce for Claude Code and Codex; the harness skill; <code>benchmark-runner</code></td></tr>
+    <tr><td><code>evaluation/</code></td><td>the harness: setup, warmup, prepare, launch, scorer, departures, table</td></tr>
+    <tr><td><code>dataset/tasks/</code></td><td>task records for MLPerf Inference and other benchmarks</td></tr>
+    <tr><td><code>dataset/mlperf-c0-c6/</code></td><td>the C0–C6 bundles and earlier run outputs; contains reference answers</td></tr>
+    <tr><td><code>docs/reports/</code></td><td>C0–C6 result sheets: tool-call counts and error incidents</td></tr>
+  </table>
+
+  <h2>Where to go next</h2>
+  <div class="cards">
+    <a class="card bd0" href="#overview"><div class="tag c0">Walkthrough</div><h3>How an experiment runs</h3>The phases, the windows you use, and your choices, step by step.</a>
+    <a class="card" href="https://github.com/UVA-MLSys/DeepVela-Repro-Experiments"><div class="tag">Source</div><h3>Repository on GitHub</h3>README, code, datasets and result sheets.</a>
+  </div>
+</section>
 
 <!-- ============ OVERVIEW ============ -->
 <section class="page" id="overview" data-title="Overview">
@@ -680,7 +747,7 @@ tr:last-child td{border-bottom:0}
 const pages=[...document.querySelectorAll('.page')];
 const links=[...document.querySelectorAll('aside a')];
 function show(){
-  let id=location.hash.slice(1)||'overview';
+  let id=location.hash.slice(1)||'intro';
   let el=document.getElementById(id);
   let page=el?(el.classList.contains('page')?el:el.closest('.page')):pages[0];
   if(!page) page=pages[0];
