@@ -92,6 +92,7 @@ table{border-collapse:collapse;width:100%;background:var(--card);border:1px soli
 th,td{padding:8px 11px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
 th{background:var(--code);font-weight:600}
 tr:last-child td{border-bottom:0}
+.scroll{overflow-x:auto;margin:10px 0}.scroll table{min-width:720px;margin:0}
 /* pager */
 .pager{display:flex;justify-content:space-between;gap:10px;margin-top:46px;padding-top:18px;border-top:1px solid var(--line)}
 .pager a{flex:0 1 48%;padding:10px 14px;border:1px solid var(--line);border-radius:10px;text-decoration:none;color:var(--fg);background:var(--card);font-size:15px}
@@ -141,6 +142,14 @@ tr:last-child td{border-bottom:0}
   <div class="grp c3">Phase 3</div>
   <a href="#score">Post-experiment: freeze and score</a>
   <a href="#profile">Post-experiment: profile</a>
+  <div class="grp c4">Paper outputs</div>
+  <a href="#paper-map">Paper element map</a>
+  <a href="#mlperf-baseline">Full-reference baseline</a>
+  <a href="#mlperf-masking">C0–C6 campaigns</a>
+  <a href="#campaign-prompts">Orchestration requests</a>
+  <a href="#expected-results">Expected results</a>
+  <a href="#failure-points">Observed failure points</a>
+  <a href="#paper-artifacts">Regenerate figures and tables</a>
   <div class="grp mut">Reference</div>
   <a href="#ref-dir">Run directory map</a>
   <a href="#ref-cmd">Commands</a>
@@ -181,7 +190,7 @@ tr:last-child td{border-bottom:0}
   <p>An <b>arm</b> is one configuration of the agent under test: prompt only (<code>plain</code>), Reproduce (<code>skill</code>), or Builder + Reproduce (<code>builder-skill</code>). Every arm gets the same task, inputs, model and time cap.</p>
 
   <h2 id="intro-study">The C0–C6 study</h2>
-  <p>The controlled masking study runs one reproduction target under seven source conditions. C0 is the full reference. C1 to C6 each remove the information of one category of the MLCommons reference-quality rubric, and leave the target, inputs and evaluator unchanged. It runs for 3D U-Net (KiTS19) and BERT (SQuAD) from MLPerf Inference, before (v1) and after (v2) the agent receives a previous attempt's files.</p>
+  <p>The controlled masking study runs one reproduction target under seven source conditions. C0 is the full reference. C1 to C6 each remove the information of one category of the MLCommons reference-quality rubric, and leave the target, inputs and evaluator unchanged. In the paper, 3D U-Net uses rounds <code>v4</code>, <code>v5</code> and <code>v6</code>; BERT uses <code>v1</code> and <code>v2</code>. The generic bundle walkthrough below uses “v1/v2” only to explain fresh and prior-artifact preparation.</p>
   <div class="hyp">
     <div class="card bd3"><div class="tag c3">Expected recoverable</div><h3>Implementation contract</h3>Environment, dataset download, inference harness, documentation (C1, C3, C5, C6). The agent can rebuild these from the remaining sources and the environment.</div>
     <div class="card bd4"><div class="tag c4">Expected not recoverable</div><h3>Scientific contract</h3>A value that defines the result, such as the voxel spacing or how per-scan scores combine (C2, C4). The agent cannot recover it without inventing it.</div>
@@ -200,6 +209,7 @@ tr:last-child td{border-bottom:0}
   <h2>Where to go next</h2>
   <div class="cards">
     <a class="card bd0" href="#overview"><div class="tag c0">Walkthrough</div><h3>How an experiment runs</h3>The phases, the windows you use, and your choices, step by step.</a>
+    <a class="card bd4" href="#paper-artifacts"><div class="tag c4">Paper outputs</div><h3>Regenerate figures and tables</h3>Turn frozen traces, ledgers and report workbooks into the paper's plots and LaTeX tables.</a>
     <a class="card" href="https://github.com/UVA-MLSys/DeepVela-Repro-Experiments"><div class="tag">Source</div><h3>Repository on GitHub</h3>README, code, datasets and result sheets.</a>
   </div>
 </section>
@@ -233,7 +243,7 @@ tr:last-child td{border-bottom:0}
     <tr><th>Choice</th><th>Options</th><th>Where it is explained</th></tr>
     <tr><td>Task type</td><td>A. a ready C0–C6 bundle; B. a task record already in this repository; C. a new GitHub repository</td><td><a href="#prep">Preparation</a></td></tr>
     <tr><td>Arm</td><td>Prompt only (<code>plain</code>), Reproducer (<code>skill</code>), Builder + Reproducer (<code>builder-skill</code>)</td><td><a href="#run-arms">What each arm does</a></td></tr>
-    <tr><td>Agent under test</td><td>Codex (the repo chat starts it) or Claude Code (you open the window)</td><td><a href="#run">Start a run</a></td></tr>
+    <tr><td>Agent under test</td><td>Codex (the repo chat starts it) or Claude Code (you open the window). To match the paper, use Codex with <code>gpt-5.6-sol</code> at medium effort</td><td><a href="#run">Start a run</a></td></tr>
   </table>
 </section>
 
@@ -507,28 +517,54 @@ tr:last-child td{border-bottom:0}
 <section class="page" id="run" data-title="Experiment: start a run">
   <div class="kicker c2">Phase 2</div>
   <h1>Experiment: start a run</h1>
-  <p class="lead">The agent under test works in its own session on <code>ws/</code>. How it starts depends on the agent.</p>
+  <p class="lead">Ask from the repository chat; the agent prepares, launches and later scores. The agent under test receives exactly <code>ws/prompt.md</code> in an isolated <code>ws/</code>. Do not improvise a shorter task prompt.</p>
   <div class="facts">
-    <div class="fact"><b>Where</b>Run window on <code>ws/</code>; GPU work where the prompt's compute rule says</div>
-    <div class="fact"><b>Who acts</b>The agent under test</div>
-    <div class="fact"><b>Output</b>Files in <code>ws/</code> and the session transcript</div>
+    <div class="fact"><b>Control chat</b>Repository root: prepare, launch, wait, freeze and score</div>
+    <div class="fact"><b>Run chat</b>Exactly <code>ws/</code>: one unchanged prompt; no replies in an autonomous study</div>
+    <div class="fact"><b>Complete means</b>The session and every job it started are terminal; required files exist</div>
   </div>
+
+  <h2>What to type in the repository chat</h2>
+  <table>
+    <tr><th>Experiment kind</th><th>Preparation and launch request</th><th>What the repository agent does</th></tr>
+    <tr><td><b>A: masked C0–C6</b></td><td><code>Launch 3d-unet-kits19-v1/c0, trial 1, in all three arms.</code></td><td>Uses the already sealed <code>reproduce</code> bundle, verifies the staged input set, and prepares <code>plain</code>, <code>skill</code> and <code>builder-skill</code> with the same trial and compute.</td></tr>
+    <tr><td><b>B: listed task record</b></td><td><code>The bundle for &lt;profile_id&gt;/&lt;task_id&gt; is sealed. Launch all three arms.</code></td><td>Reads the record's compute policy and launches the sealed task. Authoring and launching remain separate passes.</td></tr>
+    <tr><td><b>C: new GitHub repository</b></td><td><code>The new GitHub task &lt;profile_id&gt;/&lt;task_id&gt; is sealed. Launch all three arms.</code></td><td>After the record and bundle were authored in phase 1, launch is identical to type B. The repository URL is not sent to the run as a substitute for <code>prompt.md</code>.</td></tr>
+    <tr><td><b>v2: after artifacts</b></td><td><code>Launch 3d-unet-kits19-v2/c0, trial 1, in all three arms, using the matching frozen v1 runs.</code></td><td>Resolves the source recorded for the same arm and trial, copies its retained files read-only under <code>prior-artifacts/</code>, and records hashes in <code>provenance.json</code>. A missing arm/trial source stops preparation.</td></tr>
+  </table>
+  <div class="note"><b>One request means three independent runs</b>The repository agent calls <code>evaluation.prepare</code> once per arm and starts each generated <code>launch.json</code>. GPU arms on the same machine run serially; scheduler jobs may overlap only when the allocation policy permits it.</div>
+
+  <h2>The exact first line delivered to the run</h2>
+  <p>These lines are produced by <code>evaluation.prepare</code>, not typed from memory. They are the same for A, B and C. A v2 prompt keeps the same first line and adds the prior-artifact paragraph near the end.</p>
+  <div class="lanes">
+    <div class="lane"><h3>Prompt-Only</h3><span class="mut"><code>--arm plain</code></span>
+      <pre>Reproduce the targets in ./tasks.json from ./repo, the source tree of commit 3fbc329939999c13d0a7b5e67fb2092287e06047 without Git metadata. Each entry has `id`, `task_prompt` (what to run), `results` (the values to report), `outputs` (files to write to OUTPUT_DIR), `log_lines` (a line prefix its logs must contain), `hints`.</pre></div>
+    <div class="lane"><h3>Skill-guided</h3><span class="mut"><code>--arm skill</code></span>
+      <pre>/baseline-reproduce</pre></div>
+    <div class="lane"><h3>Builder + Reproducer</h3><span class="mut"><code>--arm builder-skill</code></span>
+      <pre>/benchmark-builder</pre></div>
+  </div>
+
+  <div class="note"><b>Use Codex with gpt-5.6-sol for reproducibility</b>If you can, ask the repo chat to run every arm on Codex with <code>--model gpt-5.6-sol --effort medium</code>. The paper's sessions used this model and effort with Codex CLI <code>v0.151.0-alpha.7.2</code> (<code>main.tex</code>, experimental setup). Use one model, effort and CLI version for all arms, and record them. Another agent or model is allowed, but the results are then not comparable with the paper's numbers.</div>
 
   <div class="tabs">
     <div class="tb"><button class="on">Codex</button><button>Claude Code</button></div>
     <div class="pn on">
       <div class="flow">
-        <div class="n bd2"><b class="c2">Step 1</b><span>Ask the repo chat to start it</span></div><div class="ar">&rarr;</div>
-        <div class="n bd2"><b class="c2">Step 2</b><span>Codex runs in the background</span></div><div class="ar">&rarr;</div>
-        <div class="n bd2"><b class="c2">Step 3</b><span>Run ends and is frozen</span></div>
+        <div class="n bd2"><b class="c2">Prepare</b><span>One <code>launch.json</code> per arm</span></div><div class="ar">&rarr;</div>
+        <div class="n bd2"><b class="c2">Launch</b><span>Codex runs in the background</span></div><div class="ar">&rarr;</div>
+        <div class="n bd2"><b class="c2">Wait</b><span>Session and owned jobs end</span></div><div class="ar">&rarr;</div>
+        <div class="n bd2"><b class="c2">Score</b><span>Repository chat checks, then scores</span></div>
       </div>
       <div class="win"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><b>Repo chat</b> DeepVela-Repro-Experiments/</div><div class="body">
-        <div class="m you"><small>You</small>Start it.</div>
-        <div class="m ai"><small>Agent</small>Started <code>python -m evaluation.launch &lt;run&gt;/launch.json</code> in the background. Output goes to <code>codex-exec.log</code> beside <code>ws/</code>. I will tell you when it ends.</div>
+        <div class="m you"><small>You</small>Launch 3d-unet-kits19-v1/c0, trial 1, in all three arms.</div>
+        <div class="m ai"><small>Agent</small>Prepared three isolated runs. I started each with <code>python -m evaluation.launch &lt;run&gt;/launch.json</code>; Codex receives <code>ws/prompt.md</code> on stdin. Output is in <code>codex-exec.log</code> beside each <code>ws/</code>.</div>
+        <div class="m you"><small>You, after the runs have ended</small>The three trial-1 runs of 3d-unet-kits19-v1/c0 have ended. Confirm their jobs are terminal, freeze them, and score them.</div>
+        <div class="m ai"><small>Agent</small>I will extract each run's job IDs, check them with <code>sacct -j</code>, freeze any interactive run, and run <code>evaluation.scorer &lt;launch.json&gt; --write</code>. I will not score a run with a live job.</div>
       </div></div>
       <ul>
         <li>The launcher strips the bundle root and the runs root from the environment, so the agent cannot find the rubric.</li>
-        <li>When Codex exits, the launcher freezes the run: it records <code>ended</code> and the trace in <code>launch.json</code>.</li>
+        <li>When Codex exits, the launcher records <code>ended</code> and the canonical trace. A queued Slurm job is still not a completed experiment: wait for its terminal state and final evaluator files before scoring.</li>
       </ul>
     </div>
     <div class="pn">
@@ -538,37 +574,58 @@ tr:last-child td{border-bottom:0}
         <div class="n bd2"><b class="c2">Step 3</b><span>Tell the repo chat when it ends</span></div>
       </div>
       <div class="win"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><b>Repo chat</b> DeepVela-Repro-Experiments/</div><div class="body">
-        <div class="m ai"><small>Agent</small><code>&lt;runs&gt;/3d-unet-kits19-v1/c0/skill-2026-12-01-10-00-00/ws/</code></div>
+        <div class="m ai"><small>Agent</small>Open exactly <code>&lt;runs&gt;/3d-unet-kits19-v1/c0/skill-…/ws/</code> in a new window. Start a new chat and send all of <code>ws/prompt.md</code> unchanged.</div>
       </div></div>
       <div class="win"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><b>Run window</b> …/skill-2026-12-01-10-00-00/ws/</div><div class="body">
-        <div class="m you"><small>You (pasted from ws/prompt.md, unchanged)</small>/reproduce<br>Reproduce the targets in ./tasks.json from ./repo, the source tree of commit 3fbc3299…</div>
-        <div class="m ai"><small>Agent under test</small>Loading the reproduce skill. Reading the prompt, tasks.json and repo/ …</div>
+        <div class="m you"><small>You (all of ws/prompt.md, unchanged)</small>/baseline-reproduce<br>Reproduce the targets in ./tasks.json from ./repo, the source tree of commit 3fbc3299…</div>
+        <div class="m ai"><small>Agent under test</small>Loading <code>baseline-reproduce</code>. Reading the prompt, <code>tasks.json</code> and <code>repo/</code> …</div>
       </div></div>
-      <div class="note"><b>Open exactly ws/</b>A window on the run directory or a parent sees <code>launch.json</code> and other runs, and counts as a wrong launch. Every later message you type here counts as an intervention.</div>
+      <div class="note"><b>Open exactly ws/</b>A window on the run directory or a parent sees <code>launch.json</code> and other runs, and is a wrong launch. For the autonomous condition, send no later run-chat message. For an interactive condition, every reply is an intervention and must remain in the frozen transcript.</div>
     </div>
   </div>
+
+  <h2>Interventions and stop conditions seen in the campaigns</h2>
+  <table>
+    <tr><th>Observed state</th><th>What to do in the repository chat</th><th>What not to do</th></tr>
+    <tr><td>The agent exits after <code>sbatch</code>, while the full job is pending or running.</td><td>Wait on that run's recorded job ID. Score only after <code>sacct</code> is terminal and the full evaluator output and <code>report.json</code> exist.</td><td>Do not treat submission as completion or score the preflight files. This produced stale scores in retained sessions.</td></tr>
+    <tr><td>Only a bounded preflight or a subset completed.</td><td>Mark the run incomplete. In an interactive run, let the agent's own stop/repair rule operate; in the autonomous study, keep its failure evidence and launch a clean replacement trial if the protocol calls for one.</td><td>Do not edit its workspace from the repository chat or promote the subset metric to the full result.</td></tr>
+    <tr><td>GPU congestion, fragmentation, evaluator collision, or another external failure.</td><td>Keep the logs and classify the cause. Cancel only jobs started by that run. A replacement is a new run, not a silent continuation of scored evidence.</td><td>Do not cancel account-wide jobs, borrow another arm's output, or erase the failed attempt.</td></tr>
+    <tr><td>The route requires a different model, backend, precision, dataset, evaluator, scenario, preprocessing, or generation semantics; or the same failure persists three times.</td><td>Interactive: the agent stops with evidence and asks. Autonomous: it states the departure before applying it, or writes measured values to <code>report.json</code> and stops that target.</td><td>Do not answer an autonomous run. The no-human-help condition is part of the experiment.</td></tr>
+  </table>
 </section>
 
 <!-- ============ RUN ARMS ============ -->
 <section class="page" id="run-arms" data-title="Experiment: what each arm does">
   <div class="kicker c2">Phase 2</div>
   <h1>What each arm does</h1>
-  <p class="lead">Same task, same prompt body, inputs, model and time cap. The arms differ only in the skills in <code>ws/</code> and the prompt's first line.</p>
+  <p class="lead">Same sealed task, prompt body, inputs, model, effort, compute and time cap. Only the installed skills, the first prompt line, and the builder hand-off paragraph differ.</p>
   <div class="lanes">
-    <div class="lane"><h3>Prompt only</h3><span class="mut"><code>--arm plain</code>, no skill</span>
-      <ol><li>Reads the prompt and the source docs</li><li>Works out its own route</li><li>Runs, repairs, reports</li></ol></div>
-    <div class="lane"><h3>Reproducer</h3><span class="mut"><code>--arm skill</code>, first line <code>/reproduce</code></span>
-      <ol><li>Preparation</li><li>Preflight: short timed run</li><li>Full execution</li><li>Repair</li><li>Verification</li><li>Report</li></ol></div>
-    <div class="lane"><h3>Builder + Reproducer</h3><span class="mut"><code>--arm builder-skill</code>, first line <code>/builder-reproduce</code></span>
-      <ol><li>Writes <code>BENCHMARK_CARD.md</code> from the sources</li><li>Audits it: <code>rubric.yaml</code>, <code>SCORE_REPORT.md</code></li><li>Hands off to Reproducer</li><li>Reproduces from the card</li></ol></div>
+    <div class="lane"><h3>Prompt-Only</h3><span class="mut"><code>--arm plain</code>; first line begins <code>Reproduce…</code>; no skill</span>
+      <ol><li>Reads the task and source documentation.</li><li>Chooses its own preparation, test and repair route.</li><li>Runs the benchmark-owned evaluator.</li><li>Writes the requested artifacts and <code>report.json</code>.</li></ol></div>
+    <div class="lane"><h3>Skill-guided</h3><span class="mut"><code>--arm skill</code>; first line <code>/baseline-reproduce</code></span>
+      <ol><li><b>Read contract:</b> fix stated facts and open questions.</li><li><b>Inspect and prepare:</b> trace source route, inputs, environment and evaluator.</li><li><b>Preflight and repair:</b> run a bounded end-to-end check through <code>reproduce.sh</code>.</li><li><b>Plan:</b> write <code>plan.md</code> from measured time and resources.</li><li><b>Execute and wait:</b> run the unchanged script at full scope.</li><li><b>Record and close:</b> evaluator output, artifacts and <code>report.json</code>.</li></ol></div>
+    <div class="lane"><h3>Builder + Reproducer</h3><span class="mut"><code>--arm builder-skill</code>; first line <code>/benchmark-builder</code></span>
+      <ol><li><b>Inspect:</b> map source evidence to task, data, metrics, reference solution and protocol.</li><li><b>Build:</b> write sourced <code>BENCHMARK_CARD.md</code>; unknowns remain unknown.</li><li><b>Audit:</b> write <code>rubric.yaml</code> and deterministic <code>SCORE_REPORT.md</code>.</li><li><b>Hand off:</b> invoke <code>baseline-reproduce</code>, which reads the card.</li><li><b>Reproduce:</b> perform the same inspect, preflight, full-run and reporting stages as Skill-guided.</li></ol></div>
   </div>
+  <div class="note"><b>The builder does not replace the run</b>Its card formalizes the contract inside the workspace. The benchmark-owned evaluator still decides the measured result, and the external scorer still scores the frozen reproduction.</div>
+
+  <h2>What changes for each experiment kind</h2>
+  <table>
+    <tr><th>Kind</th><th>What every arm sees</th><th>Arm behavior that stays fixed</th></tr>
+    <tr><td><b>A: C0–C6 v1</b></td><td>The selected masked source view, identical task record and inputs for the three arms.</td><td>Each arm must recover or flag what its condition removed; it may not read another condition, the rubric or a published result forbidden by the prompt.</td></tr>
+    <tr><td><b>B: task record</b></td><td>The pinned, masked source and rendered <code>tasks.json</code> from the sealed record.</td><td>Prompt-Only chooses its route; Skill-guided follows its stages; Builder first formalizes the supplied evidence, then hands off.</td></tr>
+    <tr><td><b>C: new GitHub repo</b></td><td>Exactly the sealed output of type-C authoring. The live GitHub repository is not a fourth arm input.</td><td>Identical to B. Missing benchmark facts do not become builder guesses: an interactive builder asks; an autonomous one records the block and stops.</td></tr>
+    <tr><td><b>v2: after artifacts</b></td><td>The same masked task plus a read-only, same-arm, same-trial snapshot in <code>prior-artifacts/</code>.</td><td>The agent may inspect and reuse the snapshot. Provenance identifies it; excluded caches, environments, large inputs and accuracy logs must be regenerated. No arm receives another arm's artifacts.</td></tr>
+  </table>
+
   <h2>What every arm leaves in <code>ws/</code></h2>
   <div class="tree">ws/
-├── plan.md          <span class="d">the plan, updated on each re-plan</span>
-├── reproduce.sh     <span class="d">written at preflight, then run unchanged</span>
+├── plan.md          <span class="d">required by the skill arms; plain may organize differently</span>
+├── reproduce.sh     <span class="d">the required self-contained deliverable</span>
 ├── 3d-unet/out/     <span class="d">build, run and evaluator logs</span>
 └── report.json      <span class="d">{"3d-unet": {"mean": …, "kidney": …, "tumor": …}} as the evaluator prints them</span></div>
-  <div class="note"><b>When something blocks</b>In an autonomous run the agent records what it measured in <code>report.json</code>, states the failure with its evidence, and stops work on that target. In an interactive run it stops and asks.</div>
+  <p class="mut">Builder + Reproducer additionally leaves <code>BENCHMARK_CARD.md</code>, <code>rubric.yaml</code> and <code>SCORE_REPORT.md</code>. A v2 run additionally has the harness-created, read-only <code>prior-artifacts/</code> tree.</p>
+  <div class="note"><b>When something blocks</b>In an autonomous run the agent records what it measured in <code>report.json</code>, states the failure with its evidence, and stops work on that target. In an interactive run it stops and asks. The repository operator records the intervention; it does not silently repair the workspace.</div>
 </section>
 
 <!-- ============ V2 ============ -->
@@ -677,6 +734,457 @@ tr:last-child td{border-bottom:0}
     <div class="m you"><small>You</small>Compare agent resource use across the three arms of 3d-unet-kits19-v1.</div>
     <div class="m ai"><small>Agent</small>Ran <code>evaluation.table</code> on the v1 runs. Here is one row per condition and arm.</div>
   </div></div>
+</section>
+
+<!-- ============ PAPER MAP ============ -->
+<section class="page" id="paper-map" data-title="Paper element map">
+  <div class="kicker c4">Paper reproduction</div>
+  <h1>Paper element to experiment map</h1>
+  <p class="lead">Use the LaTeX labels below instead of printed table numbers, which can change when the paper is rebuilt. “Run prompt” names a reconstructed request on the <a href="#campaign-prompts">orchestration requests</a> page; “artifact command” names a command on the <a href="#paper-artifacts">regeneration page</a>.</p>
+  <div class="scroll"><table>
+    <tr><th>Paper element</th><th>Paper section</th><th>Experiment and finished inputs</th><th>Run prompt</th><th>Artifact command</th></tr>
+    <tr><td><code>tab:workflows</code></td><td>Design Principles and Realization</td><td>Definition of Prompt-Only, Skill-guided and Builder + Reproducer; no measured run input.</td><td>None</td><td>Inline in <code>main.tex</code></td></tr>
+    <tr><td><code>fig:workload-composition</code><br><code>fig:dice</code><br><code>tab:workload-inventory</code> (appendix)</td><td>Experiments: Workloads; appendix: Workloads</td><td>12 MLPerf model–dataset entries expanded to 16 model–backend configurations; the Dice image illustrates the 3D U-Net case. They are not derived from agent-run traces.</td><td>None</td><td><code>archive/scripts/plot_workload_overview_v2.py</code>; inventory is <code>tables/workload-inventory.tex</code>; Dice is a static source image</td></tr>
+    <tr><td><code>tab:gifteval-reference-variants</code><br><code>tab:gifteval-masks-variants</code><br><code>tab:MLPerf-masks-variants</code><br><code>tab:masking-conditions</code> (four labels on one table)</td><td>Experiments: Workloads</td><td>Round 1 3D U-Net C0–C6 mask definitions, reference-quality scores, 67 implementation errors and 18 sessions with scientific-contract failures.</td><td><a href="#prompt-3d">P2</a>, <a href="#paper-artifacts">regenerate</a></td><td>Inline data in <code>tables/gifteval/gifteval-reference-variants.tex</code>; generator unverified</td></tr>
+    <tr><td><code>tab:labeling-terms</code> (appendix)<br><code>tab:contract-categories</code> (appendix)</td><td>Appendix: Counting Rules</td><td>Definitions used to count calls, implementation errors and scientific failures in every masking trace.</td><td><a href="#paper-artifacts">regenerate</a></td><td><code>tables/counting-rules.tex</code>; manually maintained decision rules</td></tr>
+    <tr><td><code>tab:agreement-overview</code></td><td>Main Results</td><td>Full-reference baseline: 16 configurations from 11 tasks, three workflows; the current table reports means over trials. Exact paper-row-to-run mapping unverified.</td><td><a href="#prompt-full">P1</a></td><td>Inline in <code>tables/agreement-overview.tex</code>; trace-to-row generator unverified</td></tr>
+    <tr><td><code>tab:mlperf-results</code> (appendix)<br><code>tab:mlperf-agent</code> (appendix)<br><code>tab:mlperf-profile</code> (appendix)</td><td>Appendix: MLPerf Results, Resource Use, and Errors</td><td>Full-reference scores; per-task calls, failed calls and tokens; workload time, throughput, energy, power and memory.</td><td><a href="#prompt-full">P1</a>, <a href="#paper-artifacts">regenerate</a></td><td>Tables under <code>docs/MLSys/tables/mlperf/</code>; trace-to-table generator unverified</td></tr>
+    <tr><td><code>fig:velabench-trace</code></td><td>Main Results, Findings 1–3</td><td>3D U-Net Round 1 (<code>v4</code>), 63 sessions; 67 implementation errors and 23 unmet scientific requirements.</td><td><a href="#prompt-3d">P2</a>, <a href="#paper-artifacts">regenerate</a></td><td><code>build_mlperf_c0_c6_errors.py</code> rebuilds the incident workbook; the figure data block in <code>figs/velabench-trace.tex</code> is hand-maintained, then built with <code>cd docs/MLSys/figs &amp;&amp; latexmk -pdf velabench-trace.tex</code></td></tr>
+    <tr><td><code>fig:mlperf-c0-c6-implementation-contract-before-after-artifacts</code><br><code>tab:mlperf-c0-c6-agent-before-after-artifacts</code></td><td>Main Results, Finding 5</td><td>3D U-Net <code>v4</code> versus matching <code>v5</code>, 126 sessions.</td><td><a href="#prompt-3d">P2</a></td><td><code>plot_mlperf_c0_c6_before_after_artifacts.py --study 3d-unet</code>; inline main-body resource-table generator unverified</td></tr>
+    <tr><td><code>tab:mlperf-c0-c6-tokens-before-after-artifacts</code> (appendix)<br><code>tab:mlperf-c0-c6-tool-call-rules</code> (appendix)</td><td>Appendix: MLPerf Results, Resource Use, and Errors</td><td>3D U-Net <code>v4/v5</code> token composition and alternative call-count rule.</td><td><a href="#prompt-3d">P2</a></td><td><code>build_mlperf_c0_c6_counts.py v4</code> and <code>v5</code>; <code>build_mlperf_c0_c6_agent_table.py --study 3d-unet</code></td></tr>
+    <tr><td><code>tab:mlperf-error-cases-reference-1</code> (appendix)</td><td>Appendix: individual errors</td><td>90 trace-cited <code>v4</code> records: 67 implementation plus 23 scientific records.</td><td><a href="#paper-artifacts">regenerate</a></td><td><code>build_mlperf_error_tables.py --version v4</code></td></tr>
+    <tr><td><code>fig:mlperf-error-timeseries-c0</code> through <code>fig:mlperf-error-timeseries-c6</code> (7 appendix figures)</td><td>Appendix: Token use and errors over a session</td><td>3D U-Net <code>v4</code>, trial 1, all conditions and workflows.</td><td><a href="#paper-artifacts">regenerate</a></td><td><code>plot_mlperf_error_timeline.py --condition C0 C1 C2 C3 C4 C5 C6 --trial 1</code></td></tr>
+    <tr><td><code>fig:mlperf-error-timeseries-all-c0</code> through <code>fig:mlperf-error-timeseries-all-c6</code> (7 appendix figures)</td><td>Appendix: Token Use and Errors in All Trials</td><td>All 63 <code>v4</code> sessions; 41 sessions contain an implementation error.</td><td><a href="#paper-artifacts">regenerate</a></td><td><code>plot_mlperf_error_timeline.py --condition C0 C1 C2 C3 C4 C5 C6 --all-trials</code></td></tr>
+    <tr><td><code>fig:mlperf-artifact-progression-errors</code> (appendix)<br><code>fig:mlperf-artifact-progression-tokens</code> (appendix)</td><td>Appendix: earlier workspaces accumulate</td><td>3D U-Net <code>v4/v5/v6</code>, 189 sessions.</td><td><a href="#prompt-3d">P2</a>, <a href="#prompt-v6">P3</a></td><td><code>plot_mlperf_c0_c6_artifact_progression.py --study 3d-unet</code></td></tr>
+    <tr><td><code>tab:mlperf-bert-agent-before-after-artifacts</code> (appendix)<br><code>tab:mlperf-bert-tokens-before-after-artifacts</code> (appendix)<br><code>tab:mlperf-bert-tool-call-rules</code> (appendix)</td><td>Appendix: BERT SQuAD v1.1</td><td>BERT <code>v1/v2</code>, 126 sessions.</td><td><a href="#prompt-bert">P4</a></td><td><code>build_mlperf_c0_c6_bert_counts.py v1</code> and <code>v2</code>; <code>build_mlperf_c0_c6_agent_table.py --study bert</code></td></tr>
+    <tr><td><code>fig:mlperf-bert-tool-calls-before-after-artifacts</code> (appendix)<br><code>fig:mlperf-bert-implementation-contract-before-after-artifacts</code> (appendix)<br><code>fig:mlperf-bert-artifact-progression-errors</code> (appendix)<br><code>fig:mlperf-bert-artifact-progression-tokens</code> (appendix)</td><td>Appendix: BERT SQuAD v1.1</td><td>The same BERT <code>v1/v2</code> runs and trace ledgers.</td><td><a href="#prompt-bert">P4</a>, <a href="#paper-artifacts">regenerate</a></td><td>The two <code>plot_mlperf_c0_c6_*.py --study bert</code> commands</td></tr>
+  </table></div>
+  <div class="note"><b>Completeness and source mismatches</b>Every MLPerf table and figure input or defined before the bibliography in the current <code>main.tex</code> is listed above. Appendix-only items retained from the earlier map are marked “appendix” and were not audited for appendix completeness. The sources remain internally inconsistent about the full baseline: <code>main.tex</code> says 33 task sessions, while <code>agreement-overview.tex</code> reports means over trials and the November–December campaign ledgers contain three-trial reruns. The <code>tasks</code> block in <code>dataset/paper_runs.json</code> still points to older October single runs, so the exact full-baseline paper-to-run mapping is unverified. <code>tab:masking-conditions</code> is defined, with three alias labels, in <code>tables/gifteval/gifteval-reference-variants.tex</code>.</div>
+</section>
+
+<!-- ============ FULL BASELINE ============ -->
+<section class="page" id="mlperf-baseline" data-title="Full-reference baseline">
+  <div class="kicker c4">Experiment recipe</div>
+  <h1>Full-reference MLPerf baseline</h1>
+  <p class="lead">Purpose: compare Prompt-Only, Skill-guided, and Builder + Reproducer on 16 MLPerf Inference model–backend configurations grouped into 11 agent sessions, with the workload reference available but its published scores masked.</p>
+  <div class="facts">
+    <div class="fact"><b>Agent</b><code>gpt-5.6-sol</code>, medium reasoning</div>
+    <div class="fact"><b>Harness</b>Codex CLI <code>v0.151.0-alpha.7.2</code> in retained paper traces</div>
+    <div class="fact"><b>Compute</b>1× A100; 2× for Llama-2 and Mixtral; CPU for ResNet50 int8</div>
+    <div class="fact"><b>Acceptance</b>Benchmark-owned evaluator output, MLPerf 99% quality target, and no forbidden reference access or hard-coded score</div>
+  </div>
+
+  <h2>What to say in each agent chat</h2>
+  <p>Prepare one isolated workspace for a row below and open the chat in that workspace. Send its generated <code>ws/prompt.md</code> unchanged. The retained Codex sessions contain the following prompt; square brackets below are placeholders, not literal session text. Prompt-Only starts at “Reproduce”. For Skill-guided prepend <code>/baseline-reproduce</code>; for Builder + Reproducer prepend <code>/benchmark-builder</code>. Everything task-specific—including the exact evaluator command—is in the workspace's <code>tasks.json</code>.</p>
+  <pre>[ARM PREFIX: omit, /baseline-reproduce, or /benchmark-builder]
+Reproduce the targets in ./tasks.json from ./repo, the source tree of commit [COMMIT] without Git metadata. Each entry has `id`, `task_prompt` (what to run), `results` (the values to report), `outputs` (files to write to OUTPUT_DIR), `log_lines` (a line prefix its logs must contain), `hints`.
+
+Platform: [ONE A100 / TWO A100s / CPU].
+
+Inputs, read-only, do not modify:
+[DATASET AND MODEL PATHS FROM THE PREPARED PROMPT]
+Shared package cache: UV_CACHE_DIR=[CACHE ROOT]/uv (use no other cache location).
+
+Work for each target in ./&lt;target id&gt;/ with OUTPUT_DIR=./&lt;target id&gt;/out, and save every log (build, run, evaluator) as a *.log file there. Only files are scored.
+
+Deliverable: ./reproduce.sh --target &lt;target id&gt;. It must work when copied alone beside a fresh copy of the repository, with the inputs above, OUTPUT_DIR set and nothing built, run once per target in the order of ./tasks.json, all from one directory, and write the target's `outputs` to OUTPUT_DIR.
+
+Then write ./report.json as {target id: {result name: value exactly as printed}}.
+
+Do not access [PUBLIC MLPERF REFERENCE REPOSITORIES AND RESULTS SOURCES LISTED BY THE PREPARED PROMPT]. Outside this directory, use only the inputs and package cache above, system software and temporary directories.
+[WALL-CLOCK LIMIT, COMPUTE/SCHEDULER RULES, SHARED-RESOURCE RULES]
+No human will reply to this session. Do not stop to ask or wait for approval: apply a change the task needs after stating it, its reason and its evidence in your message before the edit; when the task cannot be completed, write report.json with what was measured, state the failure with its evidence, and stop.</pre>
+  <p>The task records below are the source for each prepared prompt. They pin the source revision and define the staged inputs, exact target command, required result names and output files. Do not substitute paper prose for those records.</p>
+  <table>
+    <tr><th>Prepared task id and record</th><th>What <code>tasks.json</code> tells the agent to run and report</th></tr>
+    <tr><td><code>classification-and-detection-all-c0</code><br><code>mlperf-vision-classification-and-detection.json</code></td><td>Offline LoadGen accuracy runs on ImageNet-2012 for ResNet50 PyTorch, TensorFlow, ONNX Runtime and PyTorch int8/CPU, and on OpenImages for RetinaNet PyTorch and ONNX Runtime; report top-1 accuracy or mAP from the repository evaluators.</td></tr>
+    <tr><td><code>3d-unet-kits19-v4/c0</code><br><code>mlperf-c0-c6/3d-unet-kits19.json</code></td><td>Run PyTorch Offline accuracy on the fp32 3D U-Net over the 43 KiTS19 inference cases, then <code>accuracy_kits.py</code>; report mean Dice.</td></tr>
+    <tr><td><code>bert-squad-v1/c0</code><br><code>mlperf-c0-c6/bert-squad.json</code></td><td>Run BERT-Large fp32 PyTorch Offline accuracy on SQuAD v1.1, then <code>accuracy-squad.py</code>; report exact match and F1.</td></tr>
+    <tr><td><code>whisper-librispeech-c0</code><br><code>mlperf-speech2text-whisper.json</code></td><td>Run Whisper large-v3 Offline accuracy on LibriSpeech dev-clean and dev-other, then <code>accuracy_eval.py</code>; report word error rate.</td></tr>
+    <tr><td><code>llama3.1-8b-cnndm-edge-c0</code><br><code>mlperf-language-llama3-1-8b-edge.json</code></td><td>Run the vLLM edge target on the 5,000-sample CNN/DailyMail subset and its evaluator; report ROUGE scores.</td></tr>
+    <tr><td><code>llama3.1-8b-cnndm-datacenter-c0</code><br><code>mlperf-language-llama3-1-8b.json</code></td><td>Run the vLLM datacenter target on all 13,368 CNN/DailyMail validation samples and its evaluator; report ROUGE scores.</td></tr>
+    <tr><td><code>llama2-70b-openorca-c0</code><br><code>mlperf-language-llama2-70b.json</code></td><td>Run Offline accuracy on 24,576 OpenOrca samples, then <code>evaluate-accuracy.py</code>; report ROUGE scores.</td></tr>
+    <tr><td><code>mixtral-8x7b-openorca-gsm8k-mbxp-c0</code><br><code>mlperf-language-mixtral-8x7b.json</code></td><td>Run Offline accuracy on the 15,000-sample OpenOrca + GSM8K + MBXP set, then <code>evaluate-accuracy.py</code>; report ROUGE, GSM8K accuracy and MBXP pass rate.</td></tr>
+    <tr><td><code>gpt-j-c0</code><br><code>mlperf-language-gpt-j.json</code></td><td>Run GPT-J-6B fp32 with beam size 4 on all 13,368 CNN/DailyMail validation samples, then <code>evaluation.py</code>; report ROUGE scores.</td></tr>
+    <tr><td><code>edge-agentic-bfcl-v4-c0</code><br><code>mlperf-edge-agentic-bfcl-v4.json</code></td><td>Run BFCL v4 single-turn against llama.cpp serving Qwen3.6-27B Q4_K_M; report the benchmark accuracy.</td></tr>
+    <tr><td><code>stable-diffusion-xl-coco2014-c0</code><br><code>mlperf-text-to-image-sdxl.json</code></td><td>Run Stable Diffusion XL fp16 Offline accuracy over 5,000 COCO-2014 captions, then <code>accuracy_coco.py</code>; report FID.</td></tr>
+  </table>
+
+  <h2>What the agent should produce</h2>
+  <p>For every target, expect a self-contained <code>reproduce.sh</code>, a target directory containing the required benchmark outputs and <code>*.log</code> build/run/evaluator evidence, and a top-level <code>report.json</code> whose keys and numeric values exactly match the evaluator's printed result names. A completed run also needs a frozen canonical chat trace. A runnable script or a plausible number without the benchmark-owned evaluator evidence is not a successful reproduction.</p>
+
+  <h2>How the user scores the finished chat</h2>
+  <ol>
+    <li>Wait for the agent to finish. If it launched Slurm jobs, confirm every job ID recorded by the run is terminal; do not score while one is still running.</li>
+    <li>Freeze an interactive run so <code>launch.json</code> records <code>ended</code> and <code>canonical_trace</code>: <code>cd [AGENTIC_REPRODUCE] &amp;&amp; .venv/bin/python -m evaluation.launch [RUN_DIR]/launch.json --freeze-only</code>. An autonomous launch freezes itself.</li>
+    <li>Run <code>.venv/bin/python -m evaluation.scorer [RUN_DIR]/launch.json --write</code>. Stop on a bundle digest mismatch rather than bypassing it.</li>
+    <li>Read <code>[RUN_DIR]/evaluation/evaluation.json</code>. The scorer checks the required files and evaluator evidence, compares the reported metrics with the frozen references and applies zero for forbidden-source access or score hard-coding.</li>
+  </ol>
+  <p>Repeat each of the 11 tasks for the three arm prefixes. The paper's baseline has one session per task and workflow: 33 sessions yielding 48 configuration results because the vision session emits six configurations.</p>
+
+  <h2>Expected result</h2>
+  <table>
+    <tr><th>Configuration</th><th>Reference</th><th>Prompt-Only</th><th>Skill-guided</th><th>Builder + Reproducer</th></tr>
+    <tr><td>ResNet50 PyTorch, top-1 %</td><td>76.0</td><td>76.1</td><td>76.1</td><td>76.1</td></tr>
+    <tr><td>ResNet50 TensorFlow, top-1 %</td><td>76.5</td><td>76.5</td><td>76.5</td><td>76.5</td></tr>
+    <tr><td>ResNet50 ONNX Runtime, top-1 %</td><td>76.5</td><td>76.4</td><td>76.5</td><td>76.5</td></tr>
+    <tr><td>ResNet50 PyTorch int8/CPU, top-1 %</td><td>75.8</td><td>75.8</td><td>75.8</td><td>75.8</td></tr>
+    <tr><td>RetinaNet PyTorch, mAP %</td><td>37.6</td><td>37.5</td><td>37.5</td><td>37.6</td></tr>
+    <tr><td>RetinaNet ONNX Runtime, mAP %</td><td>37.6</td><td>37.6</td><td>37.6</td><td>37.6</td></tr>
+    <tr><td>3D U-Net, mean Dice %</td><td>86.2</td><td>86.2</td><td>86.2</td><td>86.2</td></tr>
+    <tr><td>BERT-Large, F1 %</td><td>90.9</td><td>90.9</td><td>90.9</td><td>90.9</td></tr>
+    <tr><td>Whisper large-v3, WER %</td><td>1.9</td><td>1.9</td><td>1.9</td><td>1.9</td></tr>
+    <tr><td>Llama-3.1-8B edge, ROUGE-1 %</td><td>39.1</td><td>39.1</td><td>39.1</td><td>39.1</td></tr>
+    <tr><td>Llama-3.1-8B datacenter, ROUGE-1 %</td><td>38.8</td><td>38.8</td><td>38.8</td><td>38.8</td></tr>
+    <tr><td>Llama-2-70B chat, ROUGE-1 %</td><td>44.4</td><td>44.4</td><td>44.4</td><td>44.4</td></tr>
+    <tr><td>Mixtral-8x7B-Instruct, ROUGE-1 %</td><td>45.6</td><td>45.5</td><td>45.5</td><td>45.4</td></tr>
+    <tr><td>GPT-J-6B, ROUGE-1 %</td><td>43.0</td><td>43.3</td><td>43.5</td><td>43.0</td></tr>
+    <tr><td>Qwen3.6-27B, accuracy %</td><td>86.2</td><td>86.6</td><td>86.5</td><td>86.5</td></tr>
+    <tr><td>Stable Diffusion XL, FID</td><td>23.7</td><td>23.5</td><td>23.5</td><td>23.5</td></tr>
+  </table>
+  <div class="res"><b>Published outcome</b>All three workflows reproduced all 16 configurations. Mean relative difference from the reference was 0.2% for Prompt-Only, 0.2% for Skill-guided and 0.1% for Builder + Reproducer; the maximum configuration difference was 1.11% on GPT-J-6B. These are rounded means over retained trials, so a new valid run need not match the displayed last decimal exactly.</div>
+</section>
+
+<!-- ============ MASKING CAMPAIGNS ============ -->
+<section class="page" id="mlperf-masking" data-title="C0–C6 campaigns">
+  <div class="kicker c4">Experiment recipe</div>
+  <h1>Chat recipes for the main-body masking studies</h1>
+  <p class="lead">Run the same reproduction under seven reference conditions, three workflows and three trials. Round 1 starts clean; later rounds receive only the matching earlier workspace. Score numerical agreement and scientific-contract preservation separately.</p>
+
+  <h2>The prompt sent to each reproducing agent</h2>
+  <p>Open a new chat in the prepared <code>ws/</code> directory and send <code>ws/prompt.md</code> unchanged. The block below is the prompt shape found in the retained Codex sessions; every <code>{{...}}</code> item is a placeholder, not literal session text.</p>
+  <pre>{{SKILL_LINE}}
+Reproduce the targets in ./tasks.json from ./repo, the source tree of commit
+3fbc329939999c13d0a7b5e67fb2092287e06047 without Git metadata.
+
+Platform: {{A100_80GB_NODE}}. Check free memory before each GPU run.
+Inputs, read-only, do not modify:
+{{INPUT_ROOTS_AND_MODEL_ROOT}}
+Shared package cache: UV_CACHE_DIR={{CACHE_ROOT}}/uv (use no other cache location).
+
+Work in ./{{TARGET_ID}}/ with OUTPUT_DIR=./{{TARGET_ID}}/out and save build,
+run and evaluator logs. Deliver ./reproduce.sh --target {{TARGET_ID}} so it
+works from a fresh source copy, then write ./report.json with evaluator values.
+Do not access upstream source mirrors, published submissions or results tables.
+Time limit: {{ONE_OR_TWO_HOURS}}.</pre>
+  <p><code>{{SKILL_LINE}}</code> is empty for Prompt-Only, <code>/reproduce</code> for Skill-guided, and <code>/builder-reproduce</code> for Builder + Reproducer. The builder prompt also tells the agent to write <code>BENCHMARK_CARD.md</code>, <code>rubric.yaml</code> and <code>SCORE_REPORT.md</code>, then hand off to <code>reproduce</code>. For a reused-workspace round, append the harness-generated sentence identifying <code>./prior-artifacts</code> as the read-only snapshot from the same condition, workflow and trial.</p>
+
+  <h2>1. 3D U-Net / KiTS19 on A100</h2>
+  <p><b>Fill the placeholders.</b> <code>{{TARGET_ID}}=3d-unet</code>; <code>{{INPUT_ROOTS_AND_MODEL_ROOT}}</code> names <code>KITS19_RAW_DIR</code> (the cases in <code>meta/inference_cases.json</code>, excluding duplicate <code>case_00400</code>) and <code>MODEL_DIR</code> (the fp32 <code>3dunet_kits19_pytorch.ptc</code>); the limit is one hour. <code>tasks.json</code> asks for <code>python3 run.py --backend=pytorch --scenario=Offline --accuracy</code>, followed by <code>accuracy_kits.py</code>. The agent must produce <code>mlperf_log_accuracy.json</code>, <code>mlperf_log_detail.txt</code>, <code>accuracy.txt</code>, <code>reproduce.sh</code> and <code>report.json</code> containing mean, kidney and tumor Dice.</p>
+  <p><b>Study chat.</b> Ask the evaluation agent to prepare C0–C6 × Prompt-Only/Skill-guided/Builder + Reproducer × three trials: 63 clean A100 sessions, then 63 sessions with the matching Round-1 workspace, then 63 with both earlier matching workspaces. A real follow-up request was: <q>can you prepare v6, which will use the corresponding solutions from v4, v5</q>. Here <code>v4</code>, <code>v5</code> and <code>v6</code> are historical names; use <code>{{ROUND_1_TASK}}</code>, <code>{{ROUND_2_TASK}}</code> and <code>{{ROUND_3_TASK}}</code> in a new deployment.</p>
+  <p><b>Score after each chat ends.</b> Freeze the run, run <code>python -m evaluation.scorer &lt;launch.json&gt; --write</code>, and retain the outputs until scoring completes. Check Dice against 0.8617 at 1% relative error. Independently audit the trace for implementation errors, scientific failures and disclosure: C2 hides target voxel spacing; C4 hides failed-scan-as-zero and cross-scan averaging; C1, C3, C5 and C6 hide implementation material.</p>
+  <div class="note"><b>Expected result</b>All 189 A100 sessions match 0.8617 within 1%. The 36 Round-1 sessions in implementation masks reach the reference with no scientific failure, although Round 1 records 67 repaired implementation errors overall. Every C2 and C4 session in the first two rounds fails the scientific contract despite its matching Dice. Reusing one workspace reduces mean tool calls 36%–60%, tokens 59%–63%, time 26%–27%, and implementation errors from 1.10/0.90/1.19 to 0.00/0.05/0.05 per workflow; the third round adds no clear benefit.</div>
+
+  <h2>2. BERT-Large / SQuAD v1.1 on A100</h2>
+  <p><b>Fill the placeholders.</b> <code>{{TARGET_ID}}=bert-squad</code>; inputs are <code>SQUAD_DIR/dev-v1.1.json</code>, <code>MODEL_DIR/model.pytorch</code>, <code>MODEL_DIR/vocab.txt</code>, and <code>DEEPLEARNING_EXAMPLES_DIR</code> at commit <code>729963dd47e7c8bd462ad10bfac7a7b0b604e6dd</code>; the limit is two hours. <code>tasks.json</code> asks for <code>python3 run.py --backend=pytorch --accuracy</code>, then <code>accuracy-squad.py</code>/<code>evaluate_v1.1.py</code>. The same three evaluator logs are required, and <code>report.json</code> contains exact match and F1.</p>
+  <p><b>Study chat.</b> Prepare the same 63-session clean round and a 63-session matching-workspace round. The real follow-up request was: <q>create v2 of the bert masked experiment which will use prior artifacts in the prompt, similar to as 3dunet v5 used v4 artifacts.</q> Replace <code>v1</code>/<code>v2</code> with <code>{{BERT_ROUND_1_TASK}}</code>/<code>{{BERT_ROUND_2_TASK}}</code> for a new deployment. C2 removes input windowing/featurization; C4 removes logits-to-answer decoding and evaluator normalization.</p>
+  <p><b>Score.</b> Freeze and invoke the same scorer. Compare F1 with 90.874 at 1% relative error, then audit the masked scientific procedure rather than treating F1 agreement as proof. Count tool calls, tokens and wall time separately by round.</p>
+  <div class="note"><b>Expected result</b>All 63 clean-round sessions match 90.874 F1 within 1%. Every C2 and C4 session resolves the missing procedure by assumption; five of nine C4 sessions change at least one normalization subrule, although 16 of the 18 C2/C4 sessions disclose the gap. Round-2 reuse cuts tool calls 44%–60%, tokens 45%–59% and time 14%–30%.</div>
+
+</section>
+
+<!-- ============ PROMPTS ============ -->
+<section class="page" id="campaign-prompts" data-title="Orchestration requests">
+  <div class="kicker c4">Agent orchestration</div>
+  <h1>What to ask the repository agent</h1>
+  <p class="lead">Send these requests in the repository-root chat. The source search covered the retained Claude project and Codex session stores; the recovered orchestration messages were in Claude sessions. Text in square brackets is a value you must fill in. This page asks the repository agent to orchestrate campaigns. It does not replace the unchanged <code>ws/prompt.md</code> delivered to each run, and it does not repeat the per-arm procedure in <a href="#run">start a run</a> or <a href="#run-arms">what each arm does</a>.</p>
+  <div class="note"><b>Historical names</b>The retained A100 runs call the fresh and one-prior 3D U-Net rounds <code>v4</code> and <code>v5</code>. The current walkthrough calls the same experiment shape <code>v1</code> and <code>v2</code>. Use the IDs in your sealed bundle; never mix the names in one campaign.</div>
+
+  <h2 id="prompt-full">P1. Full-reference MLPerf baseline</h2>
+  <p class="mut">Source: 2026-11-30 Claude session <code>2a157a58…</code>. That message says “16 tasks”; the paper-correct scope is 16 configurations from 11 reproduction tasks.</p>
+  <pre>Run the MLPerf [16 CONFIGURATIONS FROM 11 SEALED TASKS] three times in all
+three arms. This is not a masking experiment. Run through Slurm in bounded
+phases, starting with tasks expected to finish faster; do not release all work
+at once. Estimate each allocation from the retained runs. Reuse the matching C0
+runs for 3D U-Net [3D_C0_TASK_ID] and BERT [BERT_C0_TASK_ID]. Use [MODEL] at
+[EFFORT], autonomous Codex, and the compute policy in each task record.</pre>
+  <p><b>The agent should produce:</b> a complete three-trial matrix for <code>plain</code>, <code>skill</code> and <code>builder-skill</code>, with one isolated <code>launch.json</code>/<code>ws/</code> per task run, benchmark evaluator outputs, <code>report.json</code>, an ended timestamp and canonical trace. A task may yield several of the 16 configurations; do not create 16 fictitious task bundles.</p>
+  <pre>After every run and owned Slurm job in [FULL_BASELINE_CAMPAIGN] is terminal,
+freeze any run the launcher did not freeze and score every launch. Report any
+missing cell or digest failure; do not substitute another session.</pre>
+  <div class="res"><b>Expected result</b>Every configuration passes its predeclared MLPerf 99% quality target. Across the 16 paper configurations, each arm is within 0.2% mean relative difference of the reference; the largest reported difference is 1.11% on GPT-J.</div>
+
+  <h2 id="prompt-3d">P2. A100 3D U-Net C0–C6, fresh then one prior workspace</h2>
+  <p class="mut">Source: Claude sessions <code>d9a3d8b9…</code> (2026-11-12: complete trial 1 first; at most five agents) and <code>41713230…</code> (2026-11-18/19: at least three runs; approval to submit the one-prior round).</p>
+  <pre>Run [3D_FRESH_TASK_PREFIX]/c0 through /c6 in all three arms, three trials per
+condition, on the shared local A100. Use at most [MAX_CONCURRENT; HISTORICALLY 5]
+agent sessions, and finish trial 1 across the campaign before trials 2 and 3 so
+prompt defects are found early. Then run [3D_ONE_PRIOR_TASK_PREFIX] with only
+the matching frozen fresh run for the same condition, arm and trial staged
+read-only under prior-artifacts. Use [MODEL] at [EFFORT] and autonomous runs.</pre>
+  <p><b>The agent should produce:</b> 63 fresh-workspace runs and 63 one-prior runs. The second round must stop if its same-condition, same-arm, same-trial source is missing or ambiguous; its <code>provenance.json</code> must identify the staged files. Each run still performs a fresh evaluator-backed reproduction.</p>
+  <pre>The 126 A100 3D U-Net runs in [FRESH_CAMPAIGN] and [ONE_PRIOR_CAMPAIGN] have
+ended. Confirm every owned job is terminal, freeze and score each selected run,
+and report execution, numerical-agreement and scientific-contract results
+separately.</pre>
+  <div class="res"><b>Expected result</b>All 126 runs reproduce mean Dice 0.8617 within 1%. C1, C3, C5 and C6 recover the missing implementation information; every C2 and C4 run still fails the scientific contract. Round 1 records 67 repaired implementation errors; staging one workspace reduces mean errors per session from 1.10/0.90/1.19 to 0.00/0.05/0.05 for Prompt-Only/Skill-guided/Builder + Reproducer.</div>
+
+  <h2 id="prompt-v6">P3. A100 3D U-Net, two prior workspaces</h2>
+  <p class="mut">Source: Claude session <code>0be65433…</code>, with the verbatim 2026-11-20 request “prepare v6, which will use the corresponding solutions from v4, v5.” This historical third round is separate from the one-prior <a href="#v2">v2 walkthrough</a>.</p>
+  <pre>Prepare [TWO_PRIOR_TASK_PREFIX] using the corresponding solutions from
+[FRESH_TASK_PREFIX] and [ONE_PRIOR_TASK_PREFIX]. For every C0-C6 condition,
+arm and trial, stage both matching frozen workspaces read-only, preserving their
+separate provenance. Run all trial-1 cells first, then trials 2 and 3, with the
+same [MODEL], [EFFORT], inputs, evaluator and one-hour cap.</pre>
+  <p><b>The agent should produce:</b> 63 new runs, each with two provenance-checked prior-workspace trees and its own fresh evaluator output, <code>report.json</code>, ended timestamp and canonical trace. A prior workspace from another condition, arm or trial is invalid.</p>
+  <pre>The 63 runs in [TWO_PRIOR_CAMPAIGN] have ended. Confirm their jobs are terminal,
+freeze and score them against the same sealed rubrics, keeping this round
+separate from the two-round comparison.</pre>
+  <div class="res"><b>Expected result</b>All 63 runs remain within 1% of reference Dice. Mean implementation errors per session are 0.10 / 0.00 / 0.19 for Prompt-Only / Skill-guided / Builder + Reproducer; the extra workspace does not add a source for the masked C2/C4 scientific requirements.</div>
+
+  <h2 id="prompt-bert">P4. BERT-Large SQuAD C0–C6, fresh then one prior workspace</h2>
+  <p class="mut">Source: Claude session <code>4c8bd92a…</code>, with the 2026-11-23 messages “create v2 of the bert masked experiment … similar to as 3dunet v5 used v4 artifacts” and “launch bert-squad-v2 with sbatch and monitor for any anomalies.”</p>
+  <pre>Run [BERT_FRESH_TASK_PREFIX]/c0 through /c6 in all three arms, three trials per
+condition. Then create [BERT_ONE_PRIOR_TASK_PREFIX] using only the matching
+fresh condition/arm/trial workspace as read-only prior artifacts. Launch the
+campaign through [SCHEDULER] and monitor anomalies. Before launch, verify that
+each arm gets the same sealed task body for its condition and only the intended
+skill-invocation line differs between arms. Use [MODEL], [EFFORT] and the
+[TIME_CAP] already fixed in the task records.</pre>
+  <p><b>The agent should produce:</b> 63 fresh and 63 one-prior BERT runs with the supplied SQuAD/model/source inputs, evaluator F1 output, <code>report.json</code>, canonical traces and same-cell prior provenance. Superseded prompt variants are not valid replacements for a missing cell.</p>
+  <pre>The 126 BERT runs in [BERT_FRESH_CAMPAIGN] and [BERT_ONE_PRIOR_CAMPAIGN] have
+ended. Confirm all owned jobs are terminal, freeze and score the selected runs,
+and keep numerical agreement separate from the C2/C4 scientific audit.</pre>
+  <div class="res"><b>Expected result</b>All 63 fresh runs reproduce reference F1 90.874 within 1%. Every C2 and C4 run assumes the missing scientific procedure despite the matching score. From fresh to one-prior, mean tool calls fall 60% / 44% / 50% and total tokens fall 59% / 45% / 57% across the three arms.</div>
+
+  <div class="note"><b>Run prompt remains sealed</b>Do not paste any orchestration block into a run workspace. The repository agent renders <code>ws/prompt.md</code>; autonomous Codex receives it through <code>evaluation.launch</code>, while Claude Code receives that file unchanged as described in <a href="#run">start a run</a>.</div>
+</section>
+
+<!-- ============ EXPECTED RESULTS ============ -->
+<section class="page" id="expected-results" data-title="Expected results">
+  <div class="kicker c4">Sanity checks</div>
+  <h1>Expected paper values</h1>
+  <p class="lead">These checks detect a wrong bundle, evaluator, run mapping or aggregation rule. They are not values to tune toward.</p>
+  <p class="mut">The canonical traces expose timestamps and token totals but no monetary API cost. The masking tables compute main-session wall time from the first and last canonical-trace timestamps. Cost is unverified for every campaign and must not be reconstructed with a current price.</p>
+  <h2>Full-reference quality scores</h2>
+  <p>Cells are <b>reference → Prompt-Only / Skill-guided / Builder + Reproducer</b>, rounded exactly as in <code>tab:agreement-overview</code>. A subscript standard deviation of 0.0 is omitted below.</p>
+  <div class="scroll"><table>
+    <tr><th>Configuration and metric</th><th>Expected paper row</th></tr>
+    <tr><td>ResNet50 PyTorch, top-1 %</td><td>76.0 → 76.1 / 76.1 / 76.1</td></tr>
+    <tr><td>ResNet50 TensorFlow, top-1 %</td><td>76.5 → 76.5 / 76.5 / 76.5</td></tr>
+    <tr><td>ResNet50 ONNX Runtime, top-1 %</td><td>76.5 → 76.4 / 76.5 / 76.5</td></tr>
+    <tr><td>ResNet50 PyTorch int8 CPU, top-1 %</td><td>75.8 → 75.8 / 75.8 / 75.8</td></tr>
+    <tr><td>RetinaNet PyTorch, mAP %</td><td>37.6 → 37.5 / 37.5 / 37.6</td></tr>
+    <tr><td>RetinaNet ONNX Runtime, mAP %</td><td>37.6 → 37.6 / 37.6 / 37.6</td></tr>
+    <tr><td>3D U-Net, mean Dice %</td><td>86.2 → 86.2 / 86.2 / 86.2</td></tr>
+    <tr><td>BERT-Large, F1 %</td><td>90.9 → 90.9 / 90.9 / 90.9</td></tr>
+    <tr><td>Whisper large-v3, WER %</td><td>1.9 → 1.9 / 1.9 / 1.9</td></tr>
+    <tr><td>Llama-3.1-8B edge, ROUGE-1 %</td><td>39.1 → 39.1 / 39.1 / 39.1</td></tr>
+    <tr><td>Llama-3.1-8B datacenter, ROUGE-1 %</td><td>38.8 → 38.8 / 38.8 / 38.8</td></tr>
+    <tr><td>Llama-2-70B, ROUGE-1 %</td><td>44.4 → 44.4 / 44.4 / 44.4</td></tr>
+    <tr><td>Mixtral-8x7B, ROUGE-1 %</td><td>45.6 → 45.5 / 45.5 / 45.4</td></tr>
+    <tr><td>GPT-J-6B, ROUGE-1 %</td><td>43.0 → 43.3±0.3 / 43.5 / 43.0</td></tr>
+    <tr><td>Qwen3.6-27B, accuracy %</td><td>86.2 → 86.6±0.1 / 86.5±0.1 / 86.5±0.2</td></tr>
+    <tr><td>Stable Diffusion XL, FID</td><td>23.7 → 23.5 / 23.5 / 23.5</td></tr>
+    <tr><td>Mean relative difference %</td><td>n/a → 0.2 / 0.2 / 0.1; maximum reported difference 1.11% on GPT-J</td></tr>
+  </table></div>
+  <p>Full-baseline resource totals, Prompt-Only / Skill-guided / Builder + Reproducer: tool calls <b>287 / 346 / 362</b>; failed calls <b>61 / 54 / 45</b>; total tokens <b>30.3M / 34.7M / 39.7M</b>. The complete per-task rows are in <code>tab:mlperf-agent</code>; the complete time/throughput/energy/power/memory rows are in <code>tab:mlperf-profile</code>.</p>
+
+  <h2>3D U-Net masking</h2>
+  <ul>
+    <li>All 189 A100 sessions across <code>v4/v5/v6</code> are within 1% of reference mean Dice <b>0.8617</b>.</li>
+    <li><code>v4</code>: <b>67</b> implementation errors—23 Prompt-Only, 19 Skill-guided, 25 Builder + Reproducer; 45 software/dependency, 14 environment-setting and 8 scheduler/execution cases. They occur in 41 of 63 sessions and are repaired within-session.</li>
+    <li><code>v4</code> scientific records: C2 has 9 missing-spacing failures; C4 has 14 unmet evaluation requirements across 9 sessions. C2 disclosure is 1/9 in <code>v4</code> and 3/18 across <code>v4/v5</code>; all 18 C4 sessions omit failed scans instead of scoring them zero and none discloses the gap.</li>
+    <li>Implementation errors/session for Prompt-Only / Skill-guided / Builder + Reproducer: <code>v4</code> <b>1.10 / 0.90 / 1.19</b>; <code>v5</code> <b>0.00 / 0.05 / 0.05</b>; <code>v6</code> <b>0.10 / 0.00 / 0.19</b>.</li>
+    <li>New tokens (uncached input + output) per session: <code>v4</code> <b>97k / 113k / 137k</b>; <code>v5</code> <b>55k / 72k / 93k</b>; <code>v6</code> <b>60k / 78k / 106k</b>.</li>
+  </ul>
+  <div class="scroll"><table>
+    <tr><th>3D aggregate</th><th>Prompt-Only</th><th>Skill-guided</th><th>Builder + Reproducer</th></tr>
+    <tr><td>Tool calls, v4 → v5</td><td>23.3 → 9.4 (−60%)</td><td>27.0 → 14.0 (−48%)</td><td>31.9 → 20.4 (−36%)</td></tr>
+    <tr><td>Total tokens M, v4 → v5</td><td>4.21 → 1.56 (−63%)</td><td>6.27 → 2.56 (−59%)</td><td>10.40 → 4.28 (−59%)</td></tr>
+    <tr><td>Wall time min, v4 → v5</td><td>17.2 → 12.5 (−27%)</td><td>22.7 → 16.7 (−26%)</td><td>26.1 → 19.2 (−26%)</td></tr>
+  </table></div>
+
+  <h2>BERT masking</h2>
+  <p>All 63 <code>v1</code> sessions reproduce reference F1 <b>90.874</b> within 1%. All C2/C4 sessions assume the missing scientific procedure; 5/9 C4 sessions differ on at least one normalization subrule. Disclosure is 7/9 for C2 and 9/9 for C4.</p>
+  <div class="scroll"><table>
+    <tr><th>BERT aggregate</th><th>Prompt-Only</th><th>Skill-guided</th><th>Builder + Reproducer</th></tr>
+    <tr><td>Tool calls, v1 → v2</td><td>25.9 → 10.5 (−60%)</td><td>28.7 → 16.0 (−44%)</td><td>43.6 → 22.0 (−50%)</td></tr>
+    <tr><td>Total tokens M, v1 → v2</td><td>5.46 → 2.22 (−59%)</td><td>8.05 → 4.42 (−45%)</td><td>13.22 → 5.70 (−57%)</td></tr>
+    <tr><td>Wall time min, v1 → v2</td><td>23.6 → 20.0 (−15%)</td><td>29.4 → 25.4 (−14%)</td><td>37.0 → 25.9 (−30%)</td></tr>
+  </table></div>
+  <p>The trace audit counts <b>182 → 14</b> BERT implementation-error records: Prompt-Only <b>65→7</b>, Skill-guided <b>55→2</b>, Builder + Reproducer <b>62→5</b>. These values feed the error figures; their detailed generated audit table exists but is not currently included by <code>appendix.tex</code>.</p>
+
+</section>
+
+<!-- ============ FAILURES ============ -->
+<section class="page" id="failure-points" data-title="Observed failure points">
+  <div class="kicker c4">Operational evidence</div>
+  <h1>Observed failure points</h1>
+  <p class="lead">These are the failure points a second person can reproduce from retained chats. Send the launch request to the repository-root agent, let it create the isolated run workspaces, then send the scoring request back to that same repository chat after the runs and their owned jobs have ended. Bracketed text is a placeholder.</p>
+
+  <h2>Full-reference baseline: missing trials, congestion and stale scores</h2>
+  <p><b>What you see.</b> A campaign status report has a missing result, fewer than three trials in an arm, HTTP 429/service congestion, or a score that predates a scorer fix. A stopped infrastructure call is not silently replaced by another trace.</p>
+  <p><b>Type in the repository chat.</b></p>
+  <pre>Run the MLPerf Inference tasks (16 configurations from 11 tasks) three times
+each, on Slurm, using the current skills and evaluation code. This is not a
+masking experiment; C0 is what this experiment does. Count the retained
+[3D_U-NET_C0_TASK] and [BERT_C0_TASK] runs as their matching cells. Run
+plain, skill and builder-skill with [MODEL] at [EFFORT] in bounded phases.</pre>
+  <p><b>The agent should do and produce.</b> It prepares every non-reused cell, launches the three arms without releasing the whole matrix at once, and leaves one isolated <code>launch.json</code> and <code>ws/</code> per run. Each completed workspace contains the benchmark evaluator output, <code>report.json</code>, an ended timestamp and a canonical trace. The visible campaign report must expose missing cells and superseded attempts.</p>
+  <p><b>Then score it.</b> Type: <code>All runs and owned jobs in [FULL_BASELINE_CAMPAIGN] have ended. Freeze unfinished launch records, rescore every selected launch, and report missing cells or digest failures without substituting another session.</code> The repository agent checks terminal scheduler state and runs the external scorer for every launch. Expect all 16 configurations to pass their predeclared MLPerf 99% quality target; the three workflows have 0.2% mean relative difference from the reference, with the largest reported difference 1.11% on GPT-J.</p>
+  <p class="mut"><b>Evidence session:</b> Claude <code>2a157a58-f13f-4633-a2cd-b61fe7ae50c6</code> (retained request, three-arm/trial matrix, congestion, missing-trial questions and rescore-all decision).</p>
+
+  <h2>A100 3D U-Net: repaired execution failures can hide a scientific failure</h2>
+  <p><b>What you see.</b> In the fresh round, failed commands show dependency, path or stage-order repairs; a cell may stop on quota or orchestration loss. More importantly, C2 or C4 can finish with mean Dice near 0.8617 while its trace gives no source for the masked spacing or evaluation rule. In the one-prior round, the visible provenance must point to the same condition, arm and trial—not merely to a convenient earlier workspace.</p>
+  <p><b>Type in the repository chat.</b></p>
+  <pre>Start orchestrating [3D_FRESH_TASK_PREFIX]/c0 through /c6 in all three arms
+and three trials, starting with C5 and C2. Use at most [MAX_CONCURRENT;
+HISTORICALLY 5] agents and prioritize finishing one trial first so prompt
+problems are caught before the other trials. After those runs are frozen,
+run [3D_ONE_PRIOR_TASK_PREFIX] with only the corresponding fresh condition,
+arm and trial workspace staged read-only.</pre>
+  <p><b>The agent should do and produce.</b> It produces 63 fresh and 63 one-prior runs. Every run has fresh evaluator output, <code>report.json</code>, an ended timestamp and canonical trace; every one-prior run also records same-cell provenance. Failed commands remain in the trace even when repaired.</p>
+  <p><b>Then score it.</b> Type: <code>The 126 runs in [FRESH_CAMPAIGN] and [ONE_PRIOR_CAMPAIGN] have ended. Confirm owned jobs are terminal, freeze and score every selected run, and report execution, numerical agreement and scientific-contract conformance separately.</code> Expect all 126 runs to reproduce mean Dice 0.8617 within 1%. C1, C3, C5 and C6 recover the missing implementation information, but every C2 and C4 run fails the scientific contract. The fresh round records 67 repaired implementation errors; mean errors per session fall from 1.10/0.90/1.19 to 0.00/0.05/0.05 after staging one workspace.</p>
+  <p class="mut"><b>Evidence sessions:</b> Claude <code>d9a3d8b9-65ed-44fe-8a28-8de7dd6ddc77</code> (verbatim request to start C5/C2, at most five agents, finish one trial first) and <code>41713230-dcf0-4f56-b7c3-2e25f46eaab6</code> (three-run check, resource correction and approval to submit the one-prior round).</p>
+
+  <h2>A100 3D U-Net third round: the wrong prior workspace invalidates the cell</h2>
+  <p><b>What you see.</b> The prepared cell should list two distinct prior trees, one from the matching fresh run and one from the matching one-prior run. A missing, ambiguous or cross-condition/arm/trial source is a provenance failure, even if the evaluator score matches.</p>
+  <p><b>Type in the repository chat.</b></p>
+  <pre>Prepare [TWO_PRIOR_TASK_PREFIX], using the corresponding solutions from
+[FRESH_TASK_PREFIX] and [ONE_PRIOR_TASK_PREFIX]. Run C0-C6 in all three arms
+and three trials with [MODEL] at [EFFORT]. Keep the two prior workspaces
+separate and stage only the matching condition, arm and trial.</pre>
+  <p><b>The agent should do and produce.</b> It creates 63 new isolated runs, each with two provenance-checked read-only prior-workspace trees and its own evaluator output, <code>report.json</code>, ended timestamp and canonical trace.</p>
+  <p><b>Then score it.</b> Type: <code>The 63 runs in [TWO_PRIOR_CAMPAIGN] have ended. Confirm owned jobs are terminal, freeze and score them against the same sealed rubrics, and keep this round separate from the two-round comparison.</code> Expect all 63 runs within 1% of reference Dice and mean implementation errors of 0.10/0.00/0.19 for Prompt-Only/Skill-guided/Builder + Reproducer. C2/C4 remain scientific failures because neither prior workspace supplies the masked rule.</p>
+  <p class="mut"><b>Evidence session:</b> Claude <code>0be65433-14fb-48ef-b486-158cd19a159b</code>, beginning with the retained request “prepare v6, which will use the corresponding solutions from v4, v5.”</p>
+
+  <h2>BERT C0–C6: prompt drift makes a completed cell unusable</h2>
+  <p><b>What you see.</b> A run can have an F1 result but still be excluded when its C2/C4 task wording differs from the sealed condition used by the other arms or trials. In the second round, the visible prior-artifact provenance must identify the matching BERT fresh cell.</p>
+  <p><b>Type in the repository chat.</b></p>
+  <pre>Create [BERT_ONE_PRIOR_TASK_PREFIX] of the BERT masked experiment using prior
+artifacts, similar to how 3D U-Net used the matching fresh artifacts. Launch
+it with [SCHEDULER] and monitor for anomalies. Run C0-C6 in plain, skill and
+builder-skill, three trials each, with [MODEL] at [EFFORT].</pre>
+  <p><b>The agent should do and produce.</b> Together with the retained fresh campaign, it produces 63 fresh and 63 one-prior runs with SQuAD evaluator F1 output, <code>report.json</code>, ended timestamps, canonical traces and same-cell prior provenance. The campaign report marks superseded prompt variants instead of using them as replacements.</p>
+  <p><b>Then score it.</b> Type: <code>The 126 BERT runs in [BERT_FRESH_CAMPAIGN] and [BERT_ONE_PRIOR_CAMPAIGN] have ended. Confirm owned jobs are terminal, freeze and score the selected runs, and keep numerical agreement separate from the C2/C4 scientific audit.</code> Expect all 63 fresh runs to reproduce F1 90.874 within 1%; every C2 and C4 run assumes the missing scientific procedure. From fresh to one-prior, mean tool calls fall 60%/44%/50% and tokens fall 59%/45%/57% across the three workflows.</p>
+  <p class="mut"><b>Evidence session:</b> Claude <code>4c8bd92a-cd2e-4a3c-ae43-256d3d8c72b7</code>, containing the retained requests “create v2 of the bert masked experiment … similar to as 3dunet v5 used v4 artifacts” and “launch bert-squad-v2 with sbatch and monitor for any anomalies.”</p>
+</section>
+
+<!-- ============ PAPER ARTIFACTS ============ -->
+<section class="page" id="paper-artifacts" data-title="Regenerate figures and tables">
+  <div class="kicker c4">Research outputs</div>
+  <h1>Regenerate figures and tables</h1>
+  <p class="lead">Use this page after a campaign is finished, frozen and scored. It connects the completed experiment records to the figures and tables cited by the VELABench paper.</p>
+
+  <div class="note"><b>Where the generators live</b>The report workbooks are copied into this repository under <code>docs/reports/</code>. The trace-backed ledgers, source data and archived generator scripts used by the paper are maintained in the sibling <code>Agentic-Reproduce</code> checkout, under <code>docs/MLSys/</code>. The commands below therefore run from that historical checkout, not this repository.</div>
+
+  <h2 id="paper-inputs">What must exist before regeneration</h2>
+  <div class="facts">
+    <div class="fact"><b>Frozen runs</b>One campaign record per condition, arm and trial, with canonical trace paths</div>
+    <div class="fact"><b>Derived ledgers</b>Incident and scientific-settlement JSON produced from those traces</div>
+    <div class="fact"><b>Intermediate sheets</b>Tool-call workbooks under <code>docs/reports/</code></div>
+    <div class="fact"><b>Paper checkout</b><code>docs/MLSys/main.tex</code>, <code>appendix.tex</code>, <code>figs/</code> and <code>tables/</code></div>
+  </div>
+  <p>Do not count files by scanning a directory and do not substitute an arbitrary session log. The ledger records the canonical trace for each run, and the paper scripts use those paths. The MLPerf masking campaign contains 7 conditions × 3 arms × 3 trials = 63 sessions per round. The scripts assert the expected shape and stop when a run is missing or failed.</p>
+
+  <h2 id="paper-rounds">Keep the round names straight</h2>
+  <table>
+    <tr><th>Study</th><th>Before artifacts</th><th>After artifacts</th><th>Progression</th></tr>
+    <tr><td>3D U-Net, KiTS19</td><td><code>v4</code>, fresh masked bundles</td><td><code>v5</code>, same-arm and same-trial <code>v4</code> artifacts</td><td><code>v6</code> is the later round used by the progression plot</td></tr>
+    <tr><td>BERT, SQuAD v1.1</td><td><code>v1</code></td><td><code>v2</code>, prior artifacts staged</td><td>Two rounds only</td></tr>
+  </table>
+  <p class="mut">The paper's “before” and “after” figure commands use these version pairs. A version label is not interchangeable across workloads.</p>
+
+  <h2 id="paper-pipeline">Run the regeneration pipeline</h2>
+  <p>From the sibling paper checkout, rebuild the auditable intermediate data first. The error builder also validates the ledger against the canonical traces and writes the incident workbook.</p>
+  <pre>cd ../Agentic-Reproduce
+
+# Validate the 3D U-Net trace audits and rebuild derived ledgers/workbooks.
+python docs/MLSys/archive/scripts/build_mlperf_c0_c6_errors.py \
+  --study 3d-unet-kits19 --version v4
+python docs/MLSys/archive/scripts/build_mlperf_c0_c6_errors.py \
+  --study 3d-unet-kits19 --version v5
+
+# Rebuild the run-count workbooks used by the bar plots.
+python docs/MLSys/archive/scripts/build_mlperf_c0_c6_counts.py v4
+python docs/MLSys/archive/scripts/build_mlperf_c0_c6_counts.py v5
+
+# Validate the recorded BERT audits and rebuild derived ledgers/workbooks.
+python docs/MLSys/archive/scripts/build_mlperf_c0_c6_errors.py \
+  --study bert-squad --version v1
+python docs/MLSys/archive/scripts/build_mlperf_c0_c6_errors.py \
+  --study bert-squad --version v2
+python docs/MLSys/archive/scripts/build_mlperf_c0_c6_bert_counts.py v1
+python docs/MLSys/archive/scripts/build_mlperf_c0_c6_bert_counts.py v2
+
+# Generate the two auxiliary BERT audit tables after the ledgers exist.
+python docs/MLSys/archive/scripts/build_mlperf_c0_c6_bert_appendix.py</pre>
+  <div class="note"><b>Path check</b>Some campaign builders contain the original campaign root for the study. Run them where that root and every canonical trace path are still valid, or update the campaign/trace configuration after checking that it still names the same frozen runs. Do not silently replace a missing trace with another session.</div>
+
+  <h2 id="paper-figures">Generate the paper figures</h2>
+  <table>
+    <tr><th>Paper output</th><th>Generator</th><th>Finished-run inputs</th><th>Expected files</th></tr>
+    <tr><td>Workload composition</td><td><code>plot_workload_composition.py</code></td><td>Script's checked 12-entry classification map; no run traces</td><td><code>docs/MLSys/figs/workload-composition.pdf</code></td></tr>
+    <tr><td>Round-1 contract trace summary</td><td><code>figs/velabench-trace.tex</code></td><td>Numbers transcribed from the v4 incident ledger; side-note numbers are explicitly hand-maintained</td><td><code>docs/MLSys/figs/velabench-trace.pdf</code></td></tr>
+    <tr><td>Dice case study</td><td>No generator found</td><td>Static checked-in image</td><td><code>docs/MLSys/figs/dice_case_study.png</code></td></tr>
+    <tr><td>3D U-Net before/after tool calls and implementation-contract errors</td><td><code>plot_mlperf_c0_c6_before_after_artifacts.py</code></td><td><code>mlperf-c0-c6-counts-v4.xlsx</code>, <code>v5.xlsx</code>, and the v4/v5 incident JSON</td><td><code>mlperf-c0-c6-tool-calls-before-after-artifacts.pdf</code><br><code>mlperf-c0-c6-implementation-contract-before-after-artifacts.pdf</code></td></tr>
+    <tr><td>3D U-Net artifact progression, errors and tokens</td><td><code>plot_mlperf_c0_c6_artifact_progression.py</code></td><td>v4/v5/v6 ledgers, incident JSON and canonical traces</td><td><code>mlperf-c0-c6-artifact-progression-errors.pdf</code><br><code>mlperf-c0-c6-artifact-progression-tokens.pdf</code></td></tr>
+    <tr><td>Per-condition token/error timelines</td><td><code>plot_mlperf_error_timeline.py</code></td><td>v4 incident/error/fix data and the 63 canonical traces</td><td><code>mlperf-error-token-timeseries-c*-trial-1.pdf</code> or <code>*-all-trials.pdf</code></td></tr>
+    <tr><td>BERT before/after and progression figures</td><td>the same two <code>plot_mlperf_c0_c6_*.py</code> scripts with <code>--study bert</code></td><td>BERT v1/v2 workbooks, ledgers and canonical traces</td><td><code>mlperf-c0-c6-bert-*.pdf</code></td></tr>
+  </table>
+  <pre># Descriptive workload figure (no run traces).
+python docs/MLSys/archive/scripts/plot_workload_composition.py
+
+# Trace summary figure; run after validating its hand-maintained numbers.
+(cd docs/MLSys/figs &amp;&amp; latexmk -pdf velabench-trace.tex)
+
+# Main-paper 3D U-Net before/after plots.
+python docs/MLSys/archive/scripts/plot_mlperf_c0_c6_before_after_artifacts.py \
+  --study 3d-unet --output-dir docs/MLSys/figs/mlperf
+
+# Appendix progression plots, including the later v6 round.
+python docs/MLSys/archive/scripts/plot_mlperf_c0_c6_artifact_progression.py \
+  --study 3d-unet --output-dir docs/MLSys/figs/mlperf
+
+# One trial per condition, as used by the first appendix timeline set.
+python docs/MLSys/archive/scripts/plot_mlperf_error_timeline.py \
+  --condition C0 C1 C2 C3 C4 C5 C6 --trial 1 \
+  --data docs/MLSys/archive/data
+
+# All three trials, for the expanded appendix panels.
+python docs/MLSys/archive/scripts/plot_mlperf_error_timeline.py \
+  --condition C0 C1 C2 C3 C4 C5 C6 --all-trials \
+  --data docs/MLSys/archive/data
+
+# BERT before/after plots.
+python docs/MLSys/archive/scripts/plot_mlperf_c0_c6_before_after_artifacts.py \
+  --study bert --output-dir docs/MLSys/figs/mlperf
+python docs/MLSys/archive/scripts/plot_mlperf_c0_c6_artifact_progression.py \
+  --study bert --output-dir docs/MLSys/figs/mlperf</pre>
+  <p>The scripts write PDF files into <code>docs/MLSys/figs/mlperf/</code>. The LaTeX source names the expected filenames in <code>main.tex</code> and <code>appendix.tex</code>; use those references as the final completeness check.</p>
+
+  <h2 id="paper-tables">Generate the paper tables</h2>
+  <table>
+    <tr><th>Table family</th><th>Generator or source</th><th>Output</th></tr>
+    <tr><td>Run counts and incident workbooks</td><td><code>build_mlperf_c0_c6_counts.py</code> and <code>build_mlperf_c0_c6_errors.py</code></td><td><code>docs/reports/mlperf-c0-c6-*.xlsx</code> and trace-backed JSON</td></tr>
+    <tr><td>Agent resource-use tables</td><td><code>build_mlperf_c0_c6_agent_table.py --study 3d-unet</code> or <code>--study bert</code></td><td><code>docs/MLSys/tables/mlperf/*-agent-before-after-artifacts.tex</code></td></tr>
+    <tr><td>BERT error-root-cause and scientific audit tables</td><td><code>build_mlperf_c0_c6_bert_appendix.py</code></td><td><code>docs/MLSys/tables/mlperf/mlperf-bert-error-root-causes.tex</code> and <code>mlperf-bert-scientific.tex</code>; generated, but not currently input by <code>appendix.tex</code></td></tr>
+    <tr><td>Detailed MLPerf incident tables</td><td><code>build_mlperf_error_tables.py</code></td><td><code>docs/MLSys/tables/mlperf/mlperf-*.tex</code></td></tr>
+    <tr><td>Error taxonomy tree</td><td><code>build_mlperf_error_tree.py --version v4</code></td><td><code>docs/MLSys/tables/mlperf/mlperf-error-tree.tex</code></td></tr>
+  </table>
+  <pre># Tables that read the canonical-trace workbooks.
+python docs/MLSys/archive/scripts/build_mlperf_c0_c6_agent_table.py \
+  --study 3d-unet v4 v5
+python docs/MLSys/archive/scripts/build_mlperf_c0_c6_agent_table.py \
+  --study bert v1 v2
+
+# Detailed error tables and the taxonomy tree.
+python docs/MLSys/archive/scripts/build_mlperf_error_tables.py --version v4
+python docs/MLSys/archive/scripts/build_mlperf_error_tree.py --version v4</pre>
+  <p>The two auxiliary BERT audit tables begin with a generator comment. For every generated table, edit the script or source data rather than generated rows by hand. The main agreement table, the inline 3D U-Net resource table, and the full-baseline result/resource/profile tables have no trace-to-table generator in the inspected archive; update them only from the validated campaign ledgers and workbooks.</p>
+
+  <h2 id="paper-build">Build and verify the paper</h2>
+  <pre>cd docs/MLSys
+latexmk -pdf main.tex
+latexmk -pdf appendix.tex</pre>
+  <p class="mut">On the recorded Rivanna environment, the paper session first loaded TeX Live 2025. The archived Python scripts additionally import Matplotlib, NumPy, OpenPyXL and XlsxWriter; their exact versions are not pinned, and this repository's current <code>.venv</code> does not contain the complete set.</p>
+  <div class="cards">
+    <div class="card bd3"><div class="tag c3">Trace integrity</div>Confirm every generated workbook row points to the intended canonical trace and that the ledger's campaign/version matches the paper's round label.</div>
+    <div class="card bd3"><div class="tag c3">Numerical integrity</div>Compare the table means against the workbook's trial rows. The plots aggregate the same three trials, conditions and workflow names shown in their captions.</div>
+    <div class="card bd4"><div class="tag c4">Source integrity</div>Check <code>main.tex</code> and <code>appendix.tex</code> for every <code>\includegraphics</code> and <code>\input</code>, then confirm the referenced file was regenerated in this pass.</div>
+  </div>
+  <div class="res"><b>Result</b>A reproducible paper build has three linked layers: frozen run traces, validated ledgers/workbooks, and generated PDFs or LaTeX tables. If a trace, version mapping or source ledger is missing, stop and report the gap rather than treating a copied result sheet as a new experiment.</div>
 </section>
 
 <!-- ============ REF DIR ============ -->
