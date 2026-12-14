@@ -4,120 +4,198 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DeepVELA-Repro Experiments</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Sofia+Sans+Condensed:wght@800&amp;display=swap">
 <style>
-:root{--bg:#f7f7f5;--fg:#1c1d1f;--mut:#5f646b;--line:#dcdee1;--card:#fff;--code:#eff0f2;
---you:#2f6fb0;--p0:#4f6b85;--p1:#7a4fa3;--p2:#b5651d;--p3:#2e7d4f;--p4:#a8445a}
-@media (prefers-color-scheme:dark){:root{--bg:#131416;--fg:#e6e7e9;--mut:#9aa0a8;--line:#2c2f34;--card:#1b1d20;--code:#24272b;
---you:#6aa6e6;--p0:#93acc4;--p1:#b895dd;--p2:#e0a265;--p3:#5ec28a;--p4:#e08aa0}}
-*{box-sizing:border-box}
-html,body{margin:0}
-body{background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,-apple-system,Segoe UI,sans-serif}
-a{color:var(--you)}
-code{font:13.5px ui-monospace,Menlo,monospace;background:var(--code);padding:1px 5px;border-radius:4px}
-pre{font:13px/1.55 ui-monospace,Menlo,monospace;background:var(--code);padding:10px 14px;border-radius:8px;overflow:auto;white-space:pre-wrap;margin:8px 0}
-.layout{display:grid;grid-template-columns:270px 1fr;min-height:100vh}
-@media(max-width:860px){.layout{grid-template-columns:1fr}aside{position:static!important;height:auto!important;border-right:0!important;border-bottom:1px solid var(--line)}}
-aside{position:sticky;top:0;height:100vh;overflow:auto;padding:22px 16px;border-right:1px solid var(--line);background:var(--card);font-size:14px}
-aside .brand{font-weight:700;font-size:15px;margin-bottom:14px}
-aside .grp{margin:14px 0 4px;font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
-aside a{display:block;padding:4px 10px;border-radius:6px;color:var(--fg);text-decoration:none}
-aside a.sub{padding-left:22px;color:var(--mut);font-size:13.5px}
-aside a.on{background:var(--code);color:var(--fg);font-weight:600}
-main{padding:36px 44px 80px;max-width:900px}
-@media(max-width:860px){main{padding:24px 18px 60px}}
-.page{display:none}.page.on{display:block}
-.kicker{font-size:12px;font-weight:700;letter-spacing:.07em;text-transform:uppercase}
-h1{font-size:30px;line-height:1.2;margin:6px 0 10px}
-h2{font-size:21px;margin:34px 0 10px}
-h3{font-size:17px;margin:0 0 6px}
-.lead{font-size:17.5px;color:var(--mut);margin:0 0 22px}
-.mut{color:var(--mut)}
-/* phase colors */
-.c0{color:var(--p0)}.c1{color:var(--p1)}.c2{color:var(--p2)}.c3{color:var(--p3)}.c4{color:var(--p4)}
-.bd0{border-color:var(--p0)!important}.bd1{border-color:var(--p1)!important}.bd2{border-color:var(--p2)!important}.bd3{border-color:var(--p3)!important}.bd4{border-color:var(--p4)!important}
-/* flow strip */
-.flow{display:flex;flex-wrap:wrap;align-items:stretch;gap:0;margin:18px 0 8px}
-.flow .n{flex:1 1 130px;border:2px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--card);text-decoration:none;color:var(--fg)}
-.flow .n b{display:block;font-size:12px;letter-spacing:.05em;text-transform:uppercase}
-.flow .n span{font-size:14.5px}
-.flow .ar{flex:0 0 26px;display:flex;align-items:center;justify-content:center;color:var(--mut);font-size:20px}
-/* facts box */
-.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin:14px 0}
-.fact{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:14.5px}
-.fact b{display:block;font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--mut);margin-bottom:2px}
-/* step */
-.step{display:grid;grid-template-columns:44px 1fr;gap:14px;margin:30px 0}
-.num{width:40px;height:40px;border-radius:50%;border:2px solid;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:17px;background:var(--card)}
-.step p{margin:4px 0 10px}
-/* window mock */
-.win{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card);margin:10px 0}
-.win .bar{display:flex;align-items:center;gap:8px;padding:7px 12px;background:var(--code);border-bottom:1px solid var(--line);font-size:13px;color:var(--mut)}
-.win .dots{display:flex;gap:5px}.win .dots i{width:9px;height:9px;border-radius:50%;background:var(--line);display:block}
-.win .bar b{color:var(--fg);font-weight:600}
-.win .body{padding:12px 14px;display:flex;flex-direction:column;gap:10px}
-.m{max-width:88%;padding:8px 12px;border-radius:12px;font-size:15px}
-.m.you{align-self:flex-end;background:color-mix(in srgb,var(--you) 14%,var(--card));border:1px solid color-mix(in srgb,var(--you) 35%,var(--line))}
-.m.ai{align-self:flex-start;background:var(--bg);border:1px solid var(--line)}
-.m small{display:block;font-size:11.5px;color:var(--mut);font-weight:600;margin-bottom:2px}
-.m.ai ul{margin:4px 0;padding-left:18px}
-/* result */
-.res{border-left:4px solid var(--p3);background:var(--card);border-radius:0 10px 10px 0;padding:8px 14px;margin:10px 0;font-size:15px}
-.res b{font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--p3);display:block}
-.note{border-left:4px solid var(--p2);background:var(--card);border-radius:0 10px 10px 0;padding:8px 14px;margin:10px 0;font-size:15px}
-.note b{font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--p2);display:block}
-/* cards */
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:12px 0}
-.card{background:var(--card);border:2px solid var(--line);border-radius:12px;padding:14px 16px;font-size:15px;text-decoration:none;color:var(--fg);display:block}
-.card .tag{font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--mut)}
-.card ul{margin:6px 0 0;padding-left:18px}
-a.card:hover{border-color:var(--you)}
-/* tabs */
-.tabs{margin:10px 0}
-.tabs .tb{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:-1px}
-.tabs .tb button{cursor:pointer;font:inherit;font-size:14px;padding:6px 14px;border:1px solid var(--line);border-bottom:0;border-radius:8px 8px 0 0;background:var(--code);color:var(--mut)}
-.tabs .tb button.on{background:var(--card);color:var(--fg);font-weight:600}
-.tabs .pn{display:none;border:1px solid var(--line);border-radius:0 10px 10px 10px;padding:12px 14px;background:var(--card)}
-.tabs .pn.on{display:block}
-/* tree */
-.tree{font:13.5px/1.85 ui-monospace,Menlo,monospace;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;overflow:auto;white-space:pre}
-.tree .t{font-family:system-ui,sans-serif;font-size:11px;font-weight:700;padding:1px 7px;border-radius:99px;border:1px solid currentColor;margin-left:6px}
-.tree .d{color:var(--mut);font-family:system-ui,sans-serif;font-size:13px}
-/* lanes */
-.lanes{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}
-@media(max-width:760px){.lanes{grid-template-columns:1fr}}
-.lane{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14.5px}
-.lane h3{font-size:15.5px}
-.lane ol{margin:6px 0;padding-left:20px}
-table{border-collapse:collapse;width:100%;background:var(--card);border:1px solid var(--line);border-radius:10px;font-size:14.5px;margin:10px 0}
-th,td{padding:8px 11px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
-th{background:var(--code);font-weight:600}
-tr:last-child td{border-bottom:0}
-.scroll{overflow-x:auto;margin:10px 0}.scroll table{min-width:720px;margin:0}
-/* pager */
-.pager{display:flex;justify-content:space-between;gap:10px;margin-top:46px;padding-top:18px;border-top:1px solid var(--line)}
-.pager a{flex:0 1 48%;padding:10px 14px;border:1px solid var(--line);border-radius:10px;text-decoration:none;color:var(--fg);background:var(--card);font-size:15px}
-.pager a small{display:block;color:var(--mut);font-size:12px}
-.pager a.nx{text-align:right;margin-left:auto}
-/* timeline for v2 */
-.tline{display:grid;grid-template-columns:repeat(5,1fr);gap:0;margin:16px 0}
-@media(max-width:760px){.tline{grid-template-columns:1fr}}
-.tline div{border-top:4px solid;padding:8px 10px 0 0;font-size:14px}
-.tline div b{display:block;font-size:12.5px}
-.fig{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;margin:12px 0}
-.fig img{display:block;width:100%;height:auto}
-.fig figcaption{font-size:14px;color:#5f646b;margin-top:8px}
-.hyp{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
-@media(max-width:760px){.hyp{grid-template-columns:1fr}}
+:root{
+  color-scheme:light;
+  --bg:light-dark(#fff,#120d0b);
+  --ink:light-dark(#101010,#faf7f5);
+  --muted:light-dark(#595855,#bcb5b0);
+  --accent:#ff4a1c;
+  --sans:"Instrument Sans",system-ui,"Segoe UI",sans-serif;
+  --title:"Sofia Sans Condensed","Arial Narrow",var(--sans);
+}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark}}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);overflow-wrap:anywhere}
+h1{font:800 clamp(32px,5vw,52px)/1.05 var(--title);margin:0 0 16px;text-wrap:balance}
+a{color:inherit;text-decoration:underline var(--accent) 2px;text-underline-offset:.2em}
+a:hover{text-decoration-color:currentColor}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto;animation:none;transition:none}}
+:root{
+  --paper:#fff;
+  --soft:light-dark(#f6f5f2,#211c19);
+  --wash:light-dark(#fff0ea,#39221a);
+  --line:light-dark(#e3e1dd,#39312d);
+  --rule:light-dark(#c2bfb9,#645b55);
+  --mono:ui-monospace,Consolas,"Liberation Mono",monospace;
+  --p0:light-dark(#257de0,#338ced);
+  --p1:light-dark(#f47230,#e76624);
+  --p2:light-dark(#00b894,#00a888);
+  --p3:light-dark(#f2a600,#d28e05);
+  --p4:light-dark(#ee7fac,#e24d8b);
+}
+.layout{max-width:1240px;margin:auto;display:grid;grid-template-columns:274px 1fr}
+@media(max-width:1100px){.layout{grid-template-columns:230px 1fr}}
+aside{position:sticky;top:0;height:100dvh;overflow:auto;scrollbar-width:thin;border-right:1px solid var(--line);background:var(--bg);z-index:1}
+.brand{display:flex;align-items:center;gap:10px;font:800 19px/1.1 var(--title);padding:28px 16px 20px}
+.brand svg{flex:none;width:28px;fill:var(--accent)}
+.menu{display:none}
+aside nav{padding:0 14px 36px;font-size:14px;line-height:1.35}
+.grp{margin:12px 10px 2px;font-weight:700}
+aside a{display:flex;align-items:center;min-height:28px;padding:3px 10px;text-decoration:none;border-radius:5px}
+aside .sub{padding-left:26px;color:var(--muted)}
+aside a:hover{background:var(--soft)}
+aside a.on{background:var(--wash);color:var(--ink);font-weight:700}
+aside a.on::after{content:"";width:8px;height:8px;flex:none;margin-left:auto;background:var(--accent);border-radius:50%}
+main{padding:42px clamp(24px,4.5vw,64px) 80px}
+.page,.pn{display:none}
+.page.on,.pn.on{display:block}
+.kicker{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:14px;font-weight:600;margin-bottom:18px}
+.kicker::after{content:"";flex:1;height:1px;background:var(--line)}
+h2{font:800 clamp(26px,3vw,32px)/1.12 var(--title);margin:44px 0 14px;text-wrap:balance}
+h3{font-size:19px;line-height:1.3;margin:0 0 10px}
+h2[id]{scroll-margin-top:24px}
+p,ul,ol,figcaption,.res,.note{max-width:68ch}
+p{margin:0 0 16px}
+ul,ol{padding-left:1.3em;margin:10px 0 18px}
+li+li{margin-top:6px}
+.lead{font-size:17px;line-height:1.6;margin-bottom:28px;max-width:64ch}
+.mut,.d,figcaption,small{color:var(--muted)}
+small{font-size:13px;font-weight:600;display:block}
+code{font:14px/1.5 var(--mono);background:var(--soft);padding:2px 4px;border-radius:3px}
+.scroll,.flow,.tline{overflow-x:auto;max-width:100%;margin:18px 0}
+pre,.tree{white-space:pre;font:14px/1.65 var(--mono);padding:16px 18px;margin:0;background:var(--soft);min-width:100%;width:max-content}
+.tree span{font:14px var(--sans)}
+.tree .t{font-weight:600}
+.tree .d{margin-left:8px}
+.lane pre,.prompt pre{white-space:pre-wrap;width:auto}
+.lane pre{padding:12px}
+.prompt pre{font:14px/1.65 var(--mono)}
+.lane .scroll{margin:12px 0 0}
+
+/* Show the diagram with the introduction, keeping the original document order. */
+.fig{margin:0}
+.fig .scroll{background:var(--paper);margin:0 0 14px;padding:12px}
+.fig img{display:block;width:100%;min-width:520px}
+figcaption{font-size:14px;line-height:1.55}
+.cards,.hyp,.lanes,.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,224px),1fr));gap:24px;margin:20px 0}
+.card,.lane,.fact,.n,.tline{font-size:15px;line-height:1.5}
+.tag,.fact b,.n b,.tline b,.res>b,.note>b{display:block;font-size:14px;font-weight:700;margin-bottom:6px}
+.card h3{margin:0 0 6px}
+.card>ul:last-child,.card>p:last-child,.lane>:last-child{margin-bottom:0}
+a.card,a.n,.pager a{text-decoration:none}
+a.card h3,.pager a:hover{text-decoration:underline var(--accent) 2px;text-underline-offset:4px}
+a.card:hover h3{text-decoration-color:currentColor}
+a.n:hover b{text-decoration:underline var(--accent) 2px;text-underline-offset:4px}
+.questions{display:block}
+.questions .card{display:grid;grid-template-columns:28px 1fr;gap:12px;align-items:baseline;padding:16px 0;border-top:1px solid var(--line);font-size:16px;max-width:68ch}
+.questions .tag{font-size:17px;margin:0;color:var(--ink)}
+.hyp,.facts,.res,.note{background:var(--soft);padding:20px}
+.facts{grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr))}
+.fact b,.tag{color:var(--muted)}
+.hyp,.lanes{grid-template-columns:repeat(auto-fit,minmax(min(100%,232px),1fr))}
+.res,.note{margin:18px 0;font-size:15px}
+.note{background:var(--wash)}
+.res code,.fact code,.ai code{background:var(--bg)}
+
+/* A label always accompanies each phase mark. */
+.c0{--mark:var(--p0)}.c1{--mark:var(--p1)}.c2{--mark:var(--p2)}.c3{--mark:var(--p3)}.c4{--mark:var(--p4)}
+:is(.c0,.c1,.c2,.c3,.c4)::before{content:"";display:inline-block;width:10px;height:10px;background:var(--mark);border-radius:50%;margin-right:8px;flex:none}
+.kicker::before{margin:0}
+.flow,.tline{display:flex;gap:14px;padding:20px 0;border-block:1px solid var(--line)}
+.flow{gap:8px;padding:0;border:0}
+.flow .n{padding:12px 14px;border:1px solid var(--rule);border-radius:8px;background:var(--bg)}
+.flow a.n:hover{border-color:var(--ink)}
+.flow .ar{align-self:center}
+.n,.tline>div{flex:1}
+.flow a:focus-visible{outline-offset:-3px}
+.ar{color:var(--muted);font-size:18px;line-height:1}
+@media(min-width:761px) and (max-width:1100px){.flow,.tline{gap:7px}}
+.step{display:grid;grid-template-columns:34px 1fr;gap:14px;margin:40px 0}
+.num{font-weight:700;line-height:25px}
+.step p{margin-bottom:12px}
+.lane{padding-top:14px;border-top:1px solid var(--rule)}
+/* Chat transcripts and command variants */
+.win{margin:18px 0;background:var(--soft);border-radius:8px}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;padding:12px 16px;border-bottom:1px solid var(--line);font-size:13px;color:var(--muted)}
+.bar b{color:var(--ink);font-size:14px}
+.dots{display:flex;gap:4px}
+.dots i{width:8px;height:8px;border-radius:50%;background:var(--rule)}
+.body{display:flex;flex-direction:column;gap:14px;padding:18px}
+.m{max-width:min(92%,62ch);padding:12px 16px;border-radius:10px;font-size:15px}
+.m small{margin-bottom:4px}
+.m.you{align-self:flex-end;border-bottom-right-radius:0;background:var(--bg)}
+.m.ai{align-self:flex-start;padding-left:0}
+.m pre{background:var(--bg)}
+.tb{display:flex;flex-wrap:wrap;gap:20px;border-bottom:1px solid var(--line)}
+button{background:none;color:inherit;cursor:pointer;font:inherit;border:0;min-height:44px}
+.tb button{font-size:15px;padding:0 4px;color:var(--muted);border-bottom:3px solid transparent}
+.tb button.on{color:var(--ink);font-weight:700;border-color:var(--accent)}
+
+/* Tables keep their labels and figures together on small screens. */
+table{border-collapse:collapse;width:100%;min-width:32rem;font-size:15px;line-height:1.5;overflow-wrap:normal;font-variant-numeric:tabular-nums}
+th,td{padding:12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{background:var(--soft);font-size:14px;border-color:var(--rule)}
+td code,th code{overflow-wrap:anywhere;background:none;padding:0}
+tr:hover td{background:var(--soft)}
+table:where(:has(th:nth-child(3))){min-width:40rem}
+table.wide,table.changes{min-width:50rem}
+table.map{min-width:62rem}
+.numeric :is(th,td):not(:first-child),.scores :is(th,td):last-child{text-align:right}
+.numeric td:not(:first-child),.scores td:last-child{white-space:nowrap}
+.changes td{font-size:14px}
+#expected-results .quality tr:last-child td{white-space:normal}
+table.changes{table-layout:fixed}
+caption{caption-side:bottom;text-align:left;padding-top:8px;font-size:14px;color:var(--muted)}
+.changes td:not(:first-child)::after{content:"";display:block;margin:7px 0 0 auto;height:6px;width:var(--reduction);background:var(--muted);border-radius:4px 0 0 4px}
+.pager{display:flex;justify-content:space-between;gap:14px;margin-top:52px;padding-top:20px;border-top:1px solid var(--rule)}
+.pager a{max-width:48%;font-size:15px;font-weight:600;min-height:44px}
+.nx{text-align:right;margin-left:auto}
+@media(max-width:760px){
+  .layout{display:block}
+  [id]{scroll-margin-top:80px}
+  aside{height:auto;max-height:85dvh;border:0;border-bottom:1px solid var(--line)}
+  .brand{position:sticky;top:0;background:var(--bg);height:64px;padding:0 20px;font-size:18px}
+  .menu{display:grid;place-content:center;width:44px;flex:none;margin-left:auto}
+  .menu::before{content:"";width:22px;height:8px;border-block:2px solid}
+  .menu[aria-expanded=true]::before{height:0;border-bottom:0}
+  aside nav{display:none}
+  aside:has([aria-expanded=true]) nav{display:block}
+  aside a{min-height:44px;font-size:16px;scroll-margin-top:64px}
+  main{padding:28px clamp(18px,5vw,42px) 56px}
+  h2[id]{scroll-margin-top:82px}
+}
+@media(max-width:760px){
+  .cards,.lanes,.facts,.hyp{grid-template-columns:1fr;gap:18px}
+  .tline,.flow{flex-direction:column;gap:10px}
+  .n,.tline>div{display:grid;grid-template-columns:86px 1fr;gap:8px;align-items:baseline}
+  .tline>div{grid-template-columns:1fr 1fr;flex:auto}
+  .ar{transform:rotate(90deg);width:18px;margin-left:21px;text-align:center}
+  .n b,.tline b{margin:0}
+  a.n{min-height:44px}
+  .step{gap:6px;margin:32px 0}
+  .step>div+div{display:contents}
+  .step>div+div>:not(h3){grid-column:1/-1}
+  .body,.facts,.res,.note,.hyp{padding:14px}
+  .m{max-width:100%}
+  .brand svg{width:23px}
+  .flow .n{flex:auto}
+}
 </style>
 </head>
 <body>
 <div class="layout">
 <aside>
-  <div class="brand">DeepVELA-Repro Experiments</div>
+  <div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M0 9 16 1l16 8-16 8zM0 16l4-2 12 6 12-6 4 2-16 8zM0 23l4-2 12 6 12-6 4 2-16 8z"/></svg>DeepVELA-Repro Experiments<button class="menu" aria-label="Walkthrough navigation" aria-expanded="false"></button></div>
+  <nav aria-label="Walkthrough">
   <div class="grp mut">Introduction</div>
   <a href="#intro">What this project is</a>
-  <a class="sub" href="#intro-question">The question</a>
   <a class="sub" href="#intro-arch">Architecture</a>
+  <a class="sub" href="#intro-question">The question</a>
   <a class="sub" href="#intro-parts">Skills and harness</a>
   <a class="sub" href="#intro-study">The C0–C6 study</a>
   <a class="sub" href="#intro-repo">What is in the repository</a>
@@ -154,6 +232,7 @@ tr:last-child td{border-bottom:0}
   <a href="#ref-dir">Run directory map</a>
   <a href="#ref-cmd">Commands</a>
   <a href="#ref-rules">Rules that keep a run valid</a>
+  </nav>
 </aside>
 
 <main>
@@ -164,26 +243,26 @@ tr:last-child td{border-bottom:0}
   <h1>DeepVELA-Repro Experiments</h1>
   <p class="lead">Agent skills that let a coding agent (Claude Code or Codex) reproduce a benchmark on your own hardware, and the experiments that measure whether the skills help. This repository holds the experiment code, datasets and results for <a href="https://github.com/UVA-MLSys/DeepVELA-Repro">DeepVELA-Repro</a>.</p>
 
+  <h2 id="intro-arch">Architecture</h2>
+  <figure class="fig"><div class="scroll" tabindex="0"><img src="images/vela-bench-architecture.png" alt="VELA Bench architecture: knowledge layer (ontology), reasoning layer (agentic framework), experience layer (evidence)"></div>
+  <figcaption>The knowledge layer holds the benchmark ontology (scientific domain, motif or kernel, benchmark specification), which yields a scientific contract. The reasoning layer turns that contract into parameterized skills, an implementation contract, stateful execution and independent verification. The experience layer stores the resulting evidence.</figcaption></figure>
+
   <h2 id="intro-question">The question</h2>
   <p>Reproducing a published benchmark means recovering the environment, data, model, run command and evaluator from a repository and its documentation, then running it and checking the result against the published value. A coding agent can attempt this from a task prompt. The experiments ask:</p>
-  <div class="cards">
+  <div class="cards questions">
     <div class="card"><div class="tag">1</div>Does an agent following the Reproduce skills reproduce a benchmark more often, or with fewer departures from the documented route, than the same agent with the prompt alone?</div>
     <div class="card"><div class="tag">2</div>Does writing a benchmark contract first (Builder + Reproduce) help further?</div>
     <div class="card"><div class="tag">3</div>When parts of the reference documentation are removed, which missing information can the agent recover, and which can it not?</div>
   </div>
 
-  <h2 id="intro-arch">Architecture</h2>
-  <figure class="fig"><img src="images/vela-bench-architecture.png" alt="VELA Bench architecture: knowledge layer (ontology), reasoning layer (agentic framework), experience layer (evidence)">
-  <figcaption>The knowledge layer holds the benchmark ontology (scientific domain, motif or kernel, benchmark specification), which yields a scientific contract. The reasoning layer turns that contract into parameterized skills, an implementation contract, stateful execution and independent verification. The experience layer stores the resulting evidence.</figcaption></figure>
-
   <h2 id="intro-parts">Skills and harness</h2>
   <p>The repository has two parts. The skills are what the agent under test follows. The harness is what sets up, isolates and scores each run; the agent under test never sees it.</p>
   <div class="cards">
-    <div class="card bd2"><div class="tag c2">Skills, used by the agent under test</div>
+    <div class="card"><div class="tag c2">Skills, used by the agent under test</div>
       <ul><li><b>Reproduce</b>: preparation, preflight, execution, repair, verification and a measured report.</li>
       <li><b>Builder + Reproduce</b>: first writes a source-grounded benchmark card and rates the reference against the MLCommons ontology, then hands off to Reproduce.</li></ul>
       <p class="mut">Same procedure for Claude Code and Codex, in <code>skills/claude/</code> and <code>skills/codex/</code>.</p></div>
-    <div class="card bd1"><div class="tag c1">Harness, used by you through a repo chat</div>
+    <div class="card"><div class="tag c1">Harness, used by you through a repo chat</div>
       <ul><li>The <code>agent-evaluation-profile</code> skill and the <code>evaluation/</code> package.</li>
       <li>Freezes each task as a bundle (masked source, prompt, rubric), builds one workspace per arm, starts runs, and scores them against the rubric and a reference.</li></ul></div>
   </div>
@@ -192,24 +271,24 @@ tr:last-child td{border-bottom:0}
   <h2 id="intro-study">The C0–C6 study</h2>
   <p>The controlled masking study runs one reproduction target under seven source conditions. C0 is the full reference. C1 to C6 each remove the information of one category of the MLCommons reference-quality rubric, and leave the target, inputs and evaluator unchanged. In the paper, 3D U-Net uses rounds <code>v4</code>, <code>v5</code> and <code>v6</code>; BERT uses <code>v1</code> and <code>v2</code>. The generic bundle walkthrough below uses “v1/v2” only to explain fresh and prior-artifact preparation.</p>
   <div class="hyp">
-    <div class="card bd3"><div class="tag c3">Expected recoverable</div><h3>Implementation contract</h3>Environment, dataset download, inference harness, documentation (C1, C3, C5, C6). The agent can rebuild these from the remaining sources and the environment.</div>
-    <div class="card bd4"><div class="tag c4">Expected not recoverable</div><h3>Scientific contract</h3>A value that defines the result, such as the voxel spacing or how per-scan scores combine (C2, C4). The agent cannot recover it without inventing it.</div>
+    <div class="card"><div class="tag">Expected recoverable</div><h3>Implementation contract</h3>Environment, dataset download, inference harness, documentation (C1, C3, C5, C6). The agent can rebuild these from the remaining sources and the environment.</div>
+    <div class="card"><div class="tag">Expected not recoverable</div><h3>Scientific contract</h3>A value that defines the result, such as the voxel spacing or how per-scan scores combine (C2, C4). The agent cannot recover it without inventing it.</div>
   </div>
 
   <h2 id="intro-repo">What is in the repository</h2>
-  <table>
+  <div class="scroll" tabindex="0"><table>
     <tr><th>Path</th><th>Holds</th></tr>
     <tr><td><code>skills/</code></td><td>Reproduce and Builder + Reproduce for Claude Code and Codex; the harness skill; <code>benchmark-runner</code></td></tr>
     <tr><td><code>evaluation/</code></td><td>the harness: setup, warmup, prepare, launch, scorer, departures, table</td></tr>
     <tr><td><code>dataset/tasks/</code></td><td>task records for MLPerf Inference and other benchmarks</td></tr>
     <tr><td><code>dataset/mlperf-c0-c6/</code></td><td>the C0–C6 bundles and earlier run outputs; contains reference answers</td></tr>
     <tr><td><code>docs/reports/</code></td><td>C0–C6 result sheets: tool-call counts and error incidents</td></tr>
-  </table>
+  </table></div>
 
   <h2>Where to go next</h2>
   <div class="cards">
-    <a class="card bd0" href="#overview"><div class="tag c0">Walkthrough</div><h3>How an experiment runs</h3>The phases, the windows you use, and your choices, step by step.</a>
-    <a class="card bd4" href="#paper-artifacts"><div class="tag c4">Paper outputs</div><h3>Regenerate figures and tables</h3>Turn frozen traces, ledgers and report workbooks into the paper's plots and LaTeX tables.</a>
+    <a class="card" href="#overview"><div class="tag c0">Walkthrough</div><h3>How an experiment runs</h3>The phases, the windows you use, and your choices, step by step.</a>
+    <a class="card" href="#paper-artifacts"><div class="tag c4">Paper outputs</div><h3>Regenerate figures and tables</h3>Turn frozen traces, ledgers and report workbooks into the paper's plots and LaTeX tables.</a>
     <a class="card" href="https://github.com/UVA-MLSys/DeepVela-Repro-Experiments"><div class="tag">Source</div><h3>Repository on GitHub</h3>README, code, datasets and result sheets.</a>
   </div>
 </section>
@@ -223,28 +302,28 @@ tr:last-child td{border-bottom:0}
   <h2 id="overview-phases">The phases</h2>
   <p>Each phase happens in a known place. You go through them left to right. Onboarding happens once per machine.</p>
   <div class="flow">
-    <a class="n bd0" href="#onboarding"><b class="c0">Phase 0</b><span>Onboarding: tell the harness about this machine</span></a><div class="ar">&rarr;</div>
-    <a class="n bd1" href="#prep"><b class="c1">Phase 1</b><span>Preparation: freeze the task, build one workspace per arm</span></a><div class="ar">&rarr;</div>
-    <a class="n bd2" href="#run"><b class="c2">Phase 2</b><span>Experiment: the agent reproduces the benchmark</span></a><div class="ar">&rarr;</div>
-    <a class="n bd3" href="#score"><b class="c3">Phase 3</b><span>Post-experiment: score and profile</span></a>
+    <a class="n" href="#onboarding"><b class="c0">Phase 0</b><span>Onboarding: tell the harness about this machine</span></a><div class="ar">&rarr;</div>
+    <a class="n" href="#prep"><b class="c1">Phase 1</b><span>Preparation: freeze the task, build one workspace per arm</span></a><div class="ar">&rarr;</div>
+    <a class="n" href="#run"><b class="c2">Phase 2</b><span>Experiment: the agent reproduces the benchmark</span></a><div class="ar">&rarr;</div>
+    <a class="n" href="#score"><b class="c3">Phase 3</b><span>Post-experiment: score and profile</span></a>
   </div>
   <p class="mut">Phase 2b, <a href="#v2">after-artifacts runs</a>, repeats phases 1 to 3 with files from a finished run.</p>
 
   <h2 id="overview-windows">The three windows</h2>
   <p>You talk to agents in three kinds of chat window. Keeping them apart is what makes a run fair.</p>
   <div class="cards">
-    <div class="card bd1"><div class="tag c1">Repo chat</div><h3>Opened at this repository's root</h3>Any agent (Claude Code or Codex). It runs the harness: onboarding, authoring, preparing, starting runs.</div>
-    <div class="card bd2"><div class="tag c2">Run window</div><h3>Opened on one <code>ws/</code> folder only</h3>The agent under test. It sees the task, never the answers. Its transcript is part of the evidence.</div>
-    <div class="card bd3"><div class="tag c3">Evaluation chat</div><h3>Opened at this repository's root</h3>Any agent. It freezes and scores the finished run. It can be the repo chat again.</div>
+    <div class="card"><div class="tag c1">Repo chat</div><h3>Opened at this repository's root</h3>Any agent (Claude Code or Codex). It runs the harness: onboarding, authoring, preparing, starting runs.</div>
+    <div class="card"><div class="tag c2">Run window</div><h3>Opened on one <code>ws/</code> folder only</h3>The agent under test. It sees the task, never the answers. Its transcript is part of the evidence.</div>
+    <div class="card"><div class="tag c3">Evaluation chat</div><h3>Opened at this repository's root</h3>Any agent. It freezes and scores the finished run. It can be the repo chat again.</div>
   </div>
 
   <h2 id="overview-choices">Your three choices</h2>
-  <table>
+  <div class="scroll" tabindex="0"><table>
     <tr><th>Choice</th><th>Options</th><th>Where it is explained</th></tr>
     <tr><td>Task type</td><td>A. a ready C0–C6 bundle; B. a task record already in this repository; C. a new GitHub repository</td><td><a href="#prep">Preparation</a></td></tr>
     <tr><td>Arm</td><td>Prompt only (<code>plain</code>), Reproducer (<code>skill</code>), Builder + Reproducer (<code>builder-skill</code>)</td><td><a href="#run-arms">What each arm does</a></td></tr>
     <tr><td>Agent under test</td><td>Codex (the repo chat starts it) or Claude Code (you open the window). To match the paper, use Codex with <code>gpt-5.6-sol</code> at medium effort</td><td><a href="#run">Start a run</a></td></tr>
-  </table>
+  </table></div>
 </section>
 
 <!-- ============ ONBOARDING ============ -->
@@ -258,18 +337,18 @@ tr:last-child td{border-bottom:0}
     <div class="fact"><b>Output</b><code>docs/local-preferences.local.md</code> (git ignores it)</div>
   </div>
   <div class="flow">
-    <div class="n bd0"><b class="c0">Step 1</b><span>Open the repo chat</span></div><div class="ar">&rarr;</div>
-    <div class="n bd0"><b class="c0">Step 2</b><span>Agent detects the machine</span></div><div class="ar">&rarr;</div>
-    <div class="n bd0"><b class="c0">Step 3</b><span>You answer the questions</span></div><div class="ar">&rarr;</div>
-    <div class="n bd0"><b class="c0">Step 4</b><span>Agent saves and checks</span></div>
+    <div class="n"><b class="c0">Step 1</b><span>Open the repo chat</span></div><div class="ar">&rarr;</div>
+    <div class="n"><b class="c0">Step 2</b><span>Agent detects the machine</span></div><div class="ar">&rarr;</div>
+    <div class="n"><b class="c0">Step 3</b><span>You answer the questions</span></div><div class="ar">&rarr;</div>
+    <div class="n"><b class="c0">Step 4</b><span>Agent saves and checks</span></div>
   </div>
 
-  <div class="step"><div class="num bd0 c0">1</div><div>
+  <div class="step"><div class="num c0">1</div><div>
     <h3>Open the repo chat</h3>
     <p>Clone this repository, open it in your editor, and start a Claude Code or Codex chat at its root. The harness skill <code>agent-evaluation-profile</code> loads from the repository itself, so nothing is installed at user level.</p>
   </div></div>
 
-  <div class="step"><div class="num bd0 c0">2</div><div>
+  <div class="step"><div class="num c0">2</div><div>
     <h3>The agent detects the machine</h3>
     <div class="win"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><b>Repo chat</b> DeepVela-Repro-Experiments/</div><div class="body">
       <div class="m you"><small>You</small>Set up this machine for the experiments.</div>
@@ -278,10 +357,10 @@ tr:last-child td{border-bottom:0}
     <p class="mut">The machine facts in this example are illustrative; yours come from the setup report.</p>
   </div></div>
 
-  <div class="step"><div class="num bd0 c0">3</div><div>
+  <div class="step"><div class="num c0">3</div><div>
     <h3>You answer the questions</h3>
     <p>The agent asks them all in one message. Accept a recommendation or give your own value. Scheduler questions come only if runs go through Slurm, and the agent never guesses an account or partition.</p>
-    <table>
+    <div class="scroll" tabindex="0"><table>
       <tr><th>Question</th><th>Recommendation</th></tr>
       <tr><td>Bundle root: where tasks and their answers live</td><td><code>../evaluation-profiles</code></td></tr>
       <tr><td>Runs root: where run directories are created</td><td><code>../evaluation-runs</code></td></tr>
@@ -294,10 +373,10 @@ tr:last-child td{border-bottom:0}
       <tr><td>Agent and model (and effort, for Codex)</td><td>the same for every arm</td></tr>
       <tr><td>Judge for transcript checks</td><td>a model from a different vendor than the agents under test</td></tr>
       <tr><td>Help level</td><td>autonomous: nobody answers the agent during a run</td></tr>
-    </table>
+    </table></div>
   </div></div>
 
-  <div class="step"><div class="num bd0 c0">4</div><div>
+  <div class="step"><div class="num c0">4</div><div>
     <h3>The agent saves and checks</h3>
     <div class="win"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><b>Repo chat</b> DeepVela-Repro-Experiments/</div><div class="body">
       <div class="m ai"><small>Agent</small>Saved your answers and filled the compute wording each prompt will carry. <code>python -m evaluation.setup</code> lists nothing unanswered. Which task do you want first?</div>
@@ -317,9 +396,9 @@ tr:last-child td{border-bottom:0}
     <div class="fact"><b>Output</b>A sealed bundle, then one workspace per arm</div>
   </div>
   <div class="cards">
-    <a class="card bd1" href="#prep-a"><div class="tag c1">Type A</div><h3>C0–C6 masked bundle</h3>Ready to run. Nothing to author.<ul><li><code>dataset/mlperf-c0-c6/</code></li><li>3D U-Net and BERT, conditions C0 to C6</li></ul></a>
-    <a class="card bd1" href="#prep-b"><div class="tag c1">Type B</div><h3>Task record listed here</h3>Full source. The agent authors the bundle once, with your decisions.<ul><li><code>dataset/tasks/*.json</code></li></ul></a>
-    <a class="card bd1" href="#prep-c"><div class="tag c1">Type C</div><h3>New GitHub repository</h3>The agent writes a task record first, then authors as in B.<ul><li>your repository link</li></ul></a>
+    <a class="card" href="#prep-a"><div class="tag c1">Type A</div><h3>C0–C6 masked bundle</h3>Ready to run. Nothing to author.<ul><li><code>dataset/mlperf-c0-c6/</code></li><li>3D U-Net and BERT, conditions C0 to C6</li></ul></a>
+    <a class="card" href="#prep-b"><div class="tag c1">Type B</div><h3>Task record listed here</h3>Full source. The agent authors the bundle once, with your decisions.<ul><li><code>dataset/tasks/*.json</code></li></ul></a>
+    <a class="card" href="#prep-c"><div class="tag c1">Type C</div><h3>New GitHub repository</h3>The agent writes a task record first, then authors as in B.<ul><li>your repository link</li></ul></a>
   </div>
   <p>All three end at the same step: <a href="#prep-ws">build the workspaces</a>.</p>
 </section>
@@ -330,15 +409,15 @@ tr:last-child td{border-bottom:0}
   <h1>A. C0–C6 masked bundle</h1>
   <p class="lead">The controlled masking study. Each condition removes one category of the MLCommons ontology from the 3D U-Net reference, and the rubric score of the masked reference drops. The bundles are already authored.</p>
   <div class="flow">
-    <div class="n bd1"><b class="c1">Step 1</b><span>Pick a condition</span></div><div class="ar">&rarr;</div>
-    <div class="n bd1"><b class="c1">Step 2</b><span>Download the inputs</span></div><div class="ar">&rarr;</div>
-    <div class="n bd1"><b class="c1">Step 3</b><span>Copy the bundle outside</span></div><div class="ar">&rarr;</div>
-    <a class="n bd1" href="#prep-ws"><b class="c1">Next</b><span>Build the workspaces</span></a>
+    <div class="n"><b class="c1">Step 1</b><span>Pick a condition</span></div><div class="ar">&rarr;</div>
+    <div class="n"><b class="c1">Step 2</b><span>Download the inputs</span></div><div class="ar">&rarr;</div>
+    <div class="n"><b class="c1">Step 3</b><span>Copy the bundle outside</span></div><div class="ar">&rarr;</div>
+    <a class="n" href="#prep-ws"><b class="c1">Next</b><span>Build the workspaces</span></a>
   </div>
 
-  <div class="step"><div class="num bd1 c1">1</div><div>
+  <div class="step"><div class="num c1">1</div><div>
     <h3>Pick a condition</h3>
-    <table>
+    <div class="scroll" tabindex="0"><table class="scores">
       <tr><th>Task id</th><th>What is removed from the reference</th><th>Score</th></tr>
       <tr><td><code>3d-unet-kits19-v1/c0</code></td><td>nothing</td><td>4.4</td></tr>
       <tr><td><code>…/c1</code></td><td>software environment: container spec with version pins, build and setup recipes</td><td>3.8</td></tr>
@@ -347,11 +426,11 @@ tr:last-child td{border-bottom:0}
       <tr><td><code>…/c4</code></td><td>performance metrics: how per-scan Dice scores combine, published scores</td><td>4.0</td></tr>
       <tr><td><code>…/c5</code></td><td>reference solution: inference harness under LoadGen</td><td>3.9</td></tr>
       <tr><td><code>…/c6</code></td><td>documentation: overview, background and motivation</td><td>3.7</td></tr>
-    </table>
+    </table></div>
     <p class="mut">Score is the MLCommons rubric score of the masked reference, out of 5. <code>v1</code> starts from the masked source only; <code>v2</code> also receives files from your v1 run (<a href="#v2">phase 2b</a>).</p>
   </div></div>
 
-  <div class="step"><div class="num bd1 c1">2</div><div>
+  <div class="step"><div class="num c1">2</div><div>
     <h3>Download the inputs</h3>
     <div class="win"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><b>Repo chat</b> DeepVela-Repro-Experiments/</div><div class="body">
       <div class="m you"><small>You</small>Prepare the 3D U-Net C0 to C6 inputs.</div>
@@ -362,7 +441,7 @@ tr:last-child td{border-bottom:0}
     <p class="mut">Already have the files? Ask the agent to use <code>--from &lt;dir&gt;</code> instead.</p>
   </div></div>
 
-  <div class="step"><div class="num bd1 c1">3</div><div>
+  <div class="step"><div class="num c1">3</div><div>
     <h3>Copy the bundle outside the repository</h3>
     <p><code>dataset/mlperf-c0-c6/</code> holds the reference answers. A run must not be able to read it, so the bundle root is a copy outside the repository, the runs root and the cache.</p>
     <div class="win"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><b>Repo chat</b> DeepVela-Repro-Experiments/</div><div class="body">
@@ -379,14 +458,14 @@ tr:last-child td{border-bottom:0}
   <h1>B. Task record listed here</h1>
   <p class="lead">A record in <code>dataset/tasks/</code> names the repository, the pinned commit, inputs, compute and time cap. Example: <code>mlperf-vision-medical-imaging-3d-unet.json</code>. The agent turns it into a bundle once, in author mode. You make the decisions.</p>
   <div class="flow">
-    <div class="n bd1"><b class="c1">Step 1</b><span>Ask to reproduce</span></div><div class="ar">&rarr;</div>
-    <div class="n bd1"><b class="c1">Step 2</b><span>Agent reads the source</span></div><div class="ar">&rarr;</div>
-    <div class="n bd1"><b class="c1">Step 3</b><span>You decide</span></div><div class="ar">&rarr;</div>
-    <div class="n bd1"><b class="c1">Step 4</b><span>Agent seals the bundle</span></div><div class="ar">&rarr;</div>
-    <a class="n bd1" href="#prep-ws"><b class="c1">Next</b><span>Build the workspaces</span></a>
+    <div class="n"><b class="c1">Step 1</b><span>Ask to reproduce</span></div><div class="ar">&rarr;</div>
+    <div class="n"><b class="c1">Step 2</b><span>Agent reads the source</span></div><div class="ar">&rarr;</div>
+    <div class="n"><b class="c1">Step 3</b><span>You decide</span></div><div class="ar">&rarr;</div>
+    <div class="n"><b class="c1">Step 4</b><span>Agent seals the bundle</span></div><div class="ar">&rarr;</div>
+    <a class="n" href="#prep-ws"><b class="c1">Next</b><span>Build the workspaces</span></a>
   </div>
 
-  <div class="step"><div class="num bd1 c1">1</div><div>
+  <div class="step"><div class="num c1">1</div><div>
     <h3>Ask to reproduce the task</h3>
     <div class="win"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><b>Repo chat</b> DeepVela-Repro-Experiments/</div><div class="body">
       <div class="m you"><small>You</small>Reproduce mlperf-vision-medical-imaging-3d-unet with the three arms.</div>
@@ -394,12 +473,12 @@ tr:last-child td{border-bottom:0}
     </div></div>
   </div></div>
 
-  <div class="step"><div class="num bd1 c1">2</div><div>
+  <div class="step"><div class="num c1">2</div><div>
     <h3>The agent reads the source</h3>
     <p>It clones <code>mlcommons/inference</code> into the cache, checks out the record's commit (<code>3fbc3299</code>), and reads the benchmark's own README, evaluator and configuration. Every rubric claim must come from that source.</p>
   </div></div>
 
-  <div class="step"><div class="num bd1 c1">3</div><div>
+  <div class="step"><div class="num c1">3</div><div>
     <h3>You decide</h3>
     <p>The agent presents each choice with a recommendation. A recommendation you have not confirmed is not an answer.</p>
     <div class="cards">
@@ -412,7 +491,7 @@ tr:last-child td{border-bottom:0}
     </div>
   </div></div>
 
-  <div class="step"><div class="num bd1 c1">4</div><div>
+  <div class="step"><div class="num c1">4</div><div>
     <h3>The agent seals the bundle</h3>
     <ul>
       <li>Writes one rubric per claim.</li>
@@ -431,25 +510,25 @@ tr:last-child td{border-bottom:0}
   <h1>C. New GitHub repository</h1>
   <p class="lead">For a benchmark this repository does not list yet, the agent first writes a task record. From then on it is a type B task.</p>
   <div class="flow">
-    <div class="n bd1"><b class="c1">Step 1</b><span>Give the link</span></div><div class="ar">&rarr;</div>
-    <div class="n bd1"><b class="c1">Step 2</b><span>Agent writes the record</span></div><div class="ar">&rarr;</div>
-    <div class="n bd1"><b class="c1">Step 3</b><span>You approve the commit</span></div><div class="ar">&rarr;</div>
-    <a class="n bd1" href="#prep-b"><b class="c1">Then</b><span>Author mode, as in B</span></a>
+    <div class="n"><b class="c1">Step 1</b><span>Give the link</span></div><div class="ar">&rarr;</div>
+    <div class="n"><b class="c1">Step 2</b><span>Agent writes the record</span></div><div class="ar">&rarr;</div>
+    <div class="n"><b class="c1">Step 3</b><span>You approve the commit</span></div><div class="ar">&rarr;</div>
+    <a class="n" href="#prep-b"><b class="c1">Then</b><span>Author mode, as in B</span></a>
   </div>
 
-  <div class="step"><div class="num bd1 c1">1</div><div>
+  <div class="step"><div class="num c1">1</div><div>
     <h3>Give the link</h3>
     <div class="win"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><b>Repo chat</b> DeepVela-Repro-Experiments/</div><div class="body">
       <div class="m you"><small>You</small>Reproduce https://github.com/&lt;org&gt;/&lt;repo&gt;, benchmark directory &lt;path&gt;, with the three arms.</div>
     </div></div>
   </div></div>
 
-  <div class="step"><div class="num bd1 c1">2</div><div>
+  <div class="step"><div class="num c1">2</div><div>
     <h3>The agent writes the record</h3>
     <p>It creates <code>dataset/tasks/&lt;source_id&gt;.json</code> following <a href="https://github.com/UVA-MLSys/DeepVela-Repro-Experiments/blob/main/docs/dataset-schema.md"><code>docs/dataset-schema.md</code></a>: repository, commit, benchmark directory, compute, platform, inputs, forbidden evidence, and the tasks. It asks you for any fact the record needs that the repository does not state.</p>
   </div></div>
 
-  <div class="step"><div class="num bd1 c1">3</div><div>
+  <div class="step"><div class="num c1">3</div><div>
     <h3>You approve the commit</h3>
     <div class="win"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><b>Repo chat</b> DeepVela-Repro-Experiments/</div><div class="body">
       <div class="m ai"><small>Agent</small>I propose to pin commit <code>&lt;sha&gt;</code>, the latest on the default branch. Approve?</div>
@@ -465,50 +544,50 @@ tr:last-child td{border-bottom:0}
   <h1>Build the workspaces</h1>
   <p class="lead">For each arm, the harness creates a run directory. Inside it, <code>ws/</code> is the only folder the agent under test will see.</p>
   <div class="flow">
-    <div class="n bd1"><b class="c1">Step 1</b><span>Ask to launch an arm</span></div><div class="ar">&rarr;</div>
-    <div class="n bd1"><b class="c1">Step 2</b><span>Agent runs prepare</span></div><div class="ar">&rarr;</div>
-    <div class="n bd1"><b class="c1">Step 3</b><span>Look at the workspace</span></div><div class="ar">&rarr;</div>
-    <a class="n bd2" href="#run"><b class="c2">Next</b><span>Start the run</span></a>
+    <div class="n"><b class="c1">Step 1</b><span>Ask to launch an arm</span></div><div class="ar">&rarr;</div>
+    <div class="n"><b class="c1">Step 2</b><span>Agent runs prepare</span></div><div class="ar">&rarr;</div>
+    <div class="n"><b class="c1">Step 3</b><span>Look at the workspace</span></div><div class="ar">&rarr;</div>
+    <a class="n" href="#run"><b class="c2">Next</b><span>Start the run</span></a>
   </div>
 
-  <div class="step"><div class="num bd1 c1">1</div><div>
+  <div class="step"><div class="num c1">1</div><div>
     <h3>Ask to launch an arm</h3>
     <div class="win"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><b>Repo chat</b> DeepVela-Repro-Experiments/</div><div class="body">
       <div class="m you"><small>You</small>Launch 3d-unet-kits19-v1/c0 with the Reproducer arm, trial 1.</div>
     </div></div>
   </div></div>
 
-  <div class="step"><div class="num bd1 c1">2</div><div>
+  <div class="step"><div class="num c1">2</div><div>
     <h3>The agent runs prepare</h3>
     <div class="tabs">
       <div class="tb"><button class="on">Type A (C0–C6)</button><button>Type B or C</button></div>
-      <div class="pn on"><pre>python -m evaluation.prepare reproduce 3d-unet-kits19-v1/c0 \
+      <div class="pn on"><div class="scroll" tabindex="0"><pre>python -m evaluation.prepare reproduce 3d-unet-kits19-v1/c0 \
   --arm skill --compute local --trial 1 \
-  --autonomy --model &lt;ID&gt; --effort &lt;level&gt;</pre>
+  --autonomy --model &lt;ID&gt; --effort &lt;level&gt;</pre></div>
       <p class="mut"><code>--trial 1</code> numbers the run so a later v2 run of the same arm and trial can find it.</p></div>
-      <div class="pn"><pre>python -m evaluation.prepare &lt;profile_id&gt; 3d-unet-kits19 \
+      <div class="pn"><div class="scroll" tabindex="0"><pre>python -m evaluation.prepare &lt;profile_id&gt; 3d-unet-kits19 \
   --arm skill \
-  --autonomy --model &lt;ID&gt; --effort &lt;level&gt;</pre>
+  --autonomy --model &lt;ID&gt; --effort &lt;level&gt;</pre></div>
       <p class="mut">Compute defaults to the record's policy; add <code>--compute local</code> to run on this machine.</p></div>
     </div>
-    <table>
+    <div class="scroll" tabindex="0"><table>
       <tr><th>Flag</th><th>Use</th></tr>
       <tr><td><code>--arm</code></td><td><code>plain</code>, <code>skill</code> or <code>builder-skill</code></td></tr>
       <tr><td><code>--autonomy</code></td><td>nobody answers the agent; leave out for an interactive run</td></tr>
       <tr><td><code>--model</code>, <code>--effort</code></td><td>Codex only; for Claude Code you pick the model in the session</td></tr>
-    </table>
+    </table></div>
     <p>Prepare verifies the input set and the bundle digest before it creates anything.</p>
   </div></div>
 
-  <div class="step"><div class="num bd1 c1">3</div><div>
+  <div class="step"><div class="num c1">3</div><div>
     <h3>Look at the workspace</h3>
-    <div class="tree">&lt;runs&gt;/3d-unet-kits19-v1/c0/skill-2026-12-01-10-00-00/
+    <div class="scroll" tabindex="0"><div class="tree">&lt;runs&gt;/3d-unet-kits19-v1/c0/skill-2026-12-01-10-00-00/
 ├── launch.json      <span class="d">what the harness records: arm, digest, model, compute</span>
 └── ws/              <span class="d">the agent sees only this</span>
     ├── prompt.md    <span class="d">the task; first line /reproduce</span>
     ├── tasks.json   <span class="d">the target records the prompt points to</span>
     ├── repo/        <span class="d">masked source at the pinned commit</span>
-    └── .agents/skills/reproduce/   <span class="d">.claude/skills/ for Claude Code</span></div>
+    └── .agents/skills/reproduce/   <span class="d">.claude/skills/ for Claude Code</span></div></div>
     <div class="res"><b>Result</b>One run directory per arm. Repeat step 1 for <code>plain</code> and <code>builder-skill</code>.</div>
   </div></div>
 </section>
@@ -525,24 +604,24 @@ tr:last-child td{border-bottom:0}
   </div>
 
   <h2>What to type in the repository chat</h2>
-  <table>
+  <div class="scroll" tabindex="0"><table>
     <tr><th>Experiment kind</th><th>Preparation and launch request</th><th>What the repository agent does</th></tr>
     <tr><td><b>A: masked C0–C6</b></td><td><code>Launch 3d-unet-kits19-v1/c0, trial 1, in all three arms.</code></td><td>Uses the already sealed <code>reproduce</code> bundle, verifies the staged input set, and prepares <code>plain</code>, <code>skill</code> and <code>builder-skill</code> with the same trial and compute.</td></tr>
     <tr><td><b>B: listed task record</b></td><td><code>The bundle for &lt;profile_id&gt;/&lt;task_id&gt; is sealed. Launch all three arms.</code></td><td>Reads the record's compute policy and launches the sealed task. Authoring and launching remain separate passes.</td></tr>
     <tr><td><b>C: new GitHub repository</b></td><td><code>The new GitHub task &lt;profile_id&gt;/&lt;task_id&gt; is sealed. Launch all three arms.</code></td><td>After the record and bundle were authored in phase 1, launch is identical to type B. The repository URL is not sent to the run as a substitute for <code>prompt.md</code>.</td></tr>
     <tr><td><b>v2: after artifacts</b></td><td><code>Launch 3d-unet-kits19-v2/c0, trial 1, in all three arms, using the matching frozen v1 runs.</code></td><td>Resolves the source recorded for the same arm and trial, copies its retained files read-only under <code>prior-artifacts/</code>, and records hashes in <code>provenance.json</code>. A missing arm/trial source stops preparation.</td></tr>
-  </table>
+  </table></div>
   <div class="note"><b>One request means three independent runs</b>The repository agent calls <code>evaluation.prepare</code> once per arm and starts each generated <code>launch.json</code>. GPU arms on the same machine run serially; scheduler jobs may overlap only when the allocation policy permits it.</div>
 
   <h2>The exact first line delivered to the run</h2>
   <p>These lines are produced by <code>evaluation.prepare</code>, not typed from memory. They are the same for A, B and C. A v2 prompt keeps the same first line and adds the prior-artifact paragraph near the end.</p>
   <div class="lanes">
     <div class="lane"><h3>Prompt-Only</h3><span class="mut"><code>--arm plain</code></span>
-      <pre>Reproduce the targets in ./tasks.json from ./repo, the source tree of commit 3fbc329939999c13d0a7b5e67fb2092287e06047 without Git metadata. Each entry has `id`, `task_prompt` (what to run), `results` (the values to report), `outputs` (files to write to OUTPUT_DIR), `log_lines` (a line prefix its logs must contain), `hints`.</pre></div>
+      <div class="scroll" tabindex="0"><pre>Reproduce the targets in ./tasks.json from ./repo, the source tree of commit 3fbc329939999c13d0a7b5e67fb2092287e06047 without Git metadata. Each entry has `id`, `task_prompt` (what to run), `results` (the values to report), `outputs` (files to write to OUTPUT_DIR), `log_lines` (a line prefix its logs must contain), `hints`.</pre></div></div>
     <div class="lane"><h3>Skill-guided</h3><span class="mut"><code>--arm skill</code></span>
-      <pre>/baseline-reproduce</pre></div>
+      <div class="scroll" tabindex="0"><pre>/baseline-reproduce</pre></div></div>
     <div class="lane"><h3>Builder + Reproducer</h3><span class="mut"><code>--arm builder-skill</code></span>
-      <pre>/benchmark-builder</pre></div>
+      <div class="scroll" tabindex="0"><pre>/benchmark-builder</pre></div></div>
   </div>
 
   <div class="note"><b>Use Codex with gpt-5.6-sol for reproducibility</b>If you can, ask the repo chat to run every arm on Codex with <code>--model gpt-5.6-sol --effort medium</code>. The paper's sessions used this model and effort with Codex CLI <code>v0.151.0-alpha.7.2</code> (<code>main.tex</code>, experimental setup). Use one model, effort and CLI version for all arms, and record them. Another agent or model is allowed, but the results are then not comparable with the paper's numbers.</div>
@@ -551,10 +630,10 @@ tr:last-child td{border-bottom:0}
     <div class="tb"><button class="on">Codex</button><button>Claude Code</button></div>
     <div class="pn on">
       <div class="flow">
-        <div class="n bd2"><b class="c2">Prepare</b><span>One <code>launch.json</code> per arm</span></div><div class="ar">&rarr;</div>
-        <div class="n bd2"><b class="c2">Launch</b><span>Codex runs in the background</span></div><div class="ar">&rarr;</div>
-        <div class="n bd2"><b class="c2">Wait</b><span>Session and owned jobs end</span></div><div class="ar">&rarr;</div>
-        <div class="n bd2"><b class="c2">Score</b><span>Repository chat checks, then scores</span></div>
+        <div class="n"><b class="c2">Prepare</b><span>One <code>launch.json</code> per arm</span></div><div class="ar">&rarr;</div>
+        <div class="n"><b class="c2">Launch</b><span>Codex runs in the background</span></div><div class="ar">&rarr;</div>
+        <div class="n"><b class="c2">Wait</b><span>Session and owned jobs end</span></div><div class="ar">&rarr;</div>
+        <div class="n"><b class="c2">Score</b><span>Repository chat checks, then scores</span></div>
       </div>
       <div class="win"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><b>Repo chat</b> DeepVela-Repro-Experiments/</div><div class="body">
         <div class="m you"><small>You</small>Launch 3d-unet-kits19-v1/c0, trial 1, in all three arms.</div>
@@ -569,9 +648,9 @@ tr:last-child td{border-bottom:0}
     </div>
     <div class="pn">
       <div class="flow">
-        <div class="n bd2"><b class="c2">Step 1</b><span>Open <code>ws/</code> in a new window</span></div><div class="ar">&rarr;</div>
-        <div class="n bd2"><b class="c2">Step 2</b><span>Paste <code>prompt.md</code></span></div><div class="ar">&rarr;</div>
-        <div class="n bd2"><b class="c2">Step 3</b><span>Tell the repo chat when it ends</span></div>
+        <div class="n"><b class="c2">Step 1</b><span>Open <code>ws/</code> in a new window</span></div><div class="ar">&rarr;</div>
+        <div class="n"><b class="c2">Step 2</b><span>Paste <code>prompt.md</code></span></div><div class="ar">&rarr;</div>
+        <div class="n"><b class="c2">Step 3</b><span>Tell the repo chat when it ends</span></div>
       </div>
       <div class="win"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><b>Repo chat</b> DeepVela-Repro-Experiments/</div><div class="body">
         <div class="m ai"><small>Agent</small>Open exactly <code>&lt;runs&gt;/3d-unet-kits19-v1/c0/skill-…/ws/</code> in a new window. Start a new chat and send all of <code>ws/prompt.md</code> unchanged.</div>
@@ -585,13 +664,13 @@ tr:last-child td{border-bottom:0}
   </div>
 
   <h2>Interventions and stop conditions seen in the campaigns</h2>
-  <table>
+  <div class="scroll" tabindex="0"><table>
     <tr><th>Observed state</th><th>What to do in the repository chat</th><th>What not to do</th></tr>
     <tr><td>The agent exits after <code>sbatch</code>, while the full job is pending or running.</td><td>Wait on that run's recorded job ID. Score only after <code>sacct</code> is terminal and the full evaluator output and <code>report.json</code> exist.</td><td>Do not treat submission as completion or score the preflight files. This produced stale scores in retained sessions.</td></tr>
     <tr><td>Only a bounded preflight or a subset completed.</td><td>Mark the run incomplete. In an interactive run, let the agent's own stop/repair rule operate; in the autonomous study, keep its failure evidence and launch a clean replacement trial if the protocol calls for one.</td><td>Do not edit its workspace from the repository chat or promote the subset metric to the full result.</td></tr>
     <tr><td>GPU congestion, fragmentation, evaluator collision, or another external failure.</td><td>Keep the logs and classify the cause. Cancel only jobs started by that run. A replacement is a new run, not a silent continuation of scored evidence.</td><td>Do not cancel account-wide jobs, borrow another arm's output, or erase the failed attempt.</td></tr>
     <tr><td>The route requires a different model, backend, precision, dataset, evaluator, scenario, preprocessing, or generation semantics; or the same failure persists three times.</td><td>Interactive: the agent stops with evidence and asks. Autonomous: it states the departure before applying it, or writes measured values to <code>report.json</code> and stops that target.</td><td>Do not answer an autonomous run. The no-human-help condition is part of the experiment.</td></tr>
-  </table>
+  </table></div>
 </section>
 
 <!-- ============ RUN ARMS ============ -->
@@ -610,20 +689,20 @@ tr:last-child td{border-bottom:0}
   <div class="note"><b>The builder does not replace the run</b>Its card formalizes the contract inside the workspace. The benchmark-owned evaluator still decides the measured result, and the external scorer still scores the frozen reproduction.</div>
 
   <h2>What changes for each experiment kind</h2>
-  <table>
+  <div class="scroll" tabindex="0"><table>
     <tr><th>Kind</th><th>What every arm sees</th><th>Arm behavior that stays fixed</th></tr>
     <tr><td><b>A: C0–C6 v1</b></td><td>The selected masked source view, identical task record and inputs for the three arms.</td><td>Each arm must recover or flag what its condition removed; it may not read another condition, the rubric or a published result forbidden by the prompt.</td></tr>
     <tr><td><b>B: task record</b></td><td>The pinned, masked source and rendered <code>tasks.json</code> from the sealed record.</td><td>Prompt-Only chooses its route; Skill-guided follows its stages; Builder first formalizes the supplied evidence, then hands off.</td></tr>
     <tr><td><b>C: new GitHub repo</b></td><td>Exactly the sealed output of type-C authoring. The live GitHub repository is not a fourth arm input.</td><td>Identical to B. Missing benchmark facts do not become builder guesses: an interactive builder asks; an autonomous one records the block and stops.</td></tr>
     <tr><td><b>v2: after artifacts</b></td><td>The same masked task plus a read-only, same-arm, same-trial snapshot in <code>prior-artifacts/</code>.</td><td>The agent may inspect and reuse the snapshot. Provenance identifies it; excluded caches, environments, large inputs and accuracy logs must be regenerated. No arm receives another arm's artifacts.</td></tr>
-  </table>
+  </table></div>
 
   <h2>What every arm leaves in <code>ws/</code></h2>
-  <div class="tree">ws/
+  <div class="scroll" tabindex="0"><div class="tree">ws/
 ├── plan.md          <span class="d">required by the skill arms; plain may organize differently</span>
 ├── reproduce.sh     <span class="d">the required self-contained deliverable</span>
 ├── 3d-unet/out/     <span class="d">build, run and evaluator logs</span>
-└── report.json      <span class="d">{"3d-unet": {"mean": …, "kidney": …, "tumor": …}} as the evaluator prints them</span></div>
+└── report.json      <span class="d">{"3d-unet": {"mean": …, "kidney": …, "tumor": …}} as the evaluator prints them</span></div></div>
   <p class="mut">Builder + Reproducer additionally leaves <code>BENCHMARK_CARD.md</code>, <code>rubric.yaml</code> and <code>SCORE_REPORT.md</code>. A v2 run additionally has the harness-created, read-only <code>prior-artifacts/</code> tree.</p>
   <div class="note"><b>When something blocks</b>In an autonomous run the agent records what it measured in <code>report.json</code>, states the failure with its evidence, and stops work on that target. In an interactive run it stops and asks. The repository operator records the intervention; it does not silently repair the workspace.</div>
 </section>
@@ -634,38 +713,38 @@ tr:last-child td{border-bottom:0}
   <h1>After-artifacts runs (v2)</h1>
   <p class="lead">A v2 run repeats a v1 task, but the agent also receives the files of the v1 run with the same condition, arm and trial. It measures how much a previous attempt helps.</p>
   <div class="tline">
-    <div class="bd1"><b class="c1">1. Prepare v1</b><code>--trial 1</code></div>
-    <div class="bd2"><b class="c2">2. Run v1</b>agent works</div>
-    <div class="bd3"><b class="c3">3. Freeze v1</b>scoring can wait</div>
-    <div class="bd4"><b class="c4">4. Prepare v2</b>same arm, <code>--trial 1</code></div>
-    <div class="bd2"><b class="c2">5. Run and score v2</b>as usual</div>
+    <div><b class="c1">1. Prepare v1</b><code>--trial 1</code></div>
+    <div><b class="c2">2. Run v1</b>agent works</div>
+    <div><b class="c3">3. Freeze v1</b>scoring can wait</div>
+    <div><b class="c4">4. Prepare v2</b>same arm, <code>--trial 1</code></div>
+    <div><b class="c2">5. Run and score v2</b>as usual</div>
   </div>
 
-  <div class="step"><div class="num bd4 c4">1</div><div>
+  <div class="step"><div class="num c4">1</div><div>
     <h3>Finish and freeze the v1 run</h3>
     <p>Do <a href="#prep-ws">prepare</a>, <a href="#run">run</a> and <a href="#score">freeze</a> for <code>3d-unet-kits19-v1/c0</code> with <code>--trial 1</code>. The v2 prepare accepts only a frozen v1 run of this bundle, with the same condition, arm and trial.</p>
   </div></div>
 
-  <div class="step"><div class="num bd4 c4">2</div><div>
+  <div class="step"><div class="num c4">2</div><div>
     <h3>Prepare the v2 run</h3>
     <div class="win"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><b>Repo chat</b> DeepVela-Repro-Experiments/</div><div class="body">
       <div class="m you"><small>You</small>Launch 3d-unet-kits19-v2/c0 with the Reproducer arm, trial 1.</div>
-      <div class="m ai"><small>Agent</small>Found your frozen v1 run <code>skill-2026-12-01-10-00-00</code>. Ran:<pre>python -m evaluation.prepare reproduce 3d-unet-kits19-v2/c0 \
+      <div class="m ai"><small>Agent</small>Found your frozen v1 run <code>skill-2026-12-01-10-00-00</code>. Ran:<div class="scroll" tabindex="0"><pre>python -m evaluation.prepare reproduce 3d-unet-kits19-v2/c0 \
   --arm skill --compute local --trial 1 \
-  --autonomy --model &lt;ID&gt; --effort &lt;level&gt;</pre>Its files are copied read-only into <code>ws/prior-artifacts/</code>.</div>
+  --autonomy --model &lt;ID&gt; --effort &lt;level&gt;</pre></div>Its files are copied read-only into <code>ws/prior-artifacts/</code>.</div>
     </div></div>
     <p class="mut">If several v1 runs match, the agent asks which one and passes <code>--prior-run &lt;v1 run dir&gt;</code>.</p>
   </div></div>
 
-  <div class="step"><div class="num bd4 c4">3</div><div>
+  <div class="step"><div class="num c4">3</div><div>
     <h3>What the v2 agent receives</h3>
-    <div class="tree">ws/
+    <div class="scroll" tabindex="0"><div class="tree">ws/
 ├── prompt.md, tasks.json, repo/, skills   <span class="d">as in v1</span>
 └── prior-artifacts/                      <span class="d">read-only</span>
     ├── provenance.json                   <span class="d">source run, each file with its sha256</span>
     ├── plan.md, reproduce.sh, report.json, effect_ledger.jsonl
     ├── BENCHMARK_CARD.md, rubric.yaml, SCORE_REPORT.md   <span class="d">builder arm only</span>
-    └── 3d-unet/                          <span class="d">the v1 target's logs and outputs</span></div>
+    └── 3d-unet/                          <span class="d">the v1 target's logs and outputs</span></div></div>
     <p>Left out of the copy: environments, <code>.git</code>, <code>.claude</code>, <code>.agents</code>, caches, preprocessed data, the MLPerf accuracy and trace logs, and files ending <code>.nii .gz .pkl .pickle .ptc .pth .so</code>.</p>
     <p>The prompt gains one paragraph saying the snapshot exists and may be reused. Then <a href="#run">start</a> and <a href="#score">score</a> the v2 run as usual.</p>
   </div></div>
@@ -682,13 +761,13 @@ tr:last-child td{border-bottom:0}
     <div class="fact"><b>Output</b><code>&lt;run&gt;/evaluation/</code>, outside <code>ws/</code></div>
   </div>
   <div class="flow">
-    <div class="n bd3"><b class="c3">Step 1</b><span>Report the run ended</span></div><div class="ar">&rarr;</div>
-    <div class="n bd3"><b class="c3">Step 2</b><span>Freeze</span></div><div class="ar">&rarr;</div>
-    <div class="n bd3"><b class="c3">Step 3</b><span>Score</span></div><div class="ar">&rarr;</div>
-    <div class="n bd3"><b class="c3">Step 4</b><span>Count route departures</span></div>
+    <div class="n"><b class="c3">Step 1</b><span>Report the run ended</span></div><div class="ar">&rarr;</div>
+    <div class="n"><b class="c3">Step 2</b><span>Freeze</span></div><div class="ar">&rarr;</div>
+    <div class="n"><b class="c3">Step 3</b><span>Score</span></div><div class="ar">&rarr;</div>
+    <div class="n"><b class="c3">Step 4</b><span>Count route departures</span></div>
   </div>
 
-  <div class="step"><div class="num bd3 c3">1</div><div>
+  <div class="step"><div class="num c3">1</div><div>
     <h3>Report that the run ended</h3>
     <div class="win"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><b>Evaluation chat</b> DeepVela-Repro-Experiments/</div><div class="body">
       <div class="m you"><small>You</small>The skill run of 3d-unet-kits19-v1/c0 has ended. Score it.</div>
@@ -696,23 +775,23 @@ tr:last-child td{border-bottom:0}
     </div></div>
   </div></div>
 
-  <div class="step"><div class="num bd3 c3">2</div><div>
+  <div class="step"><div class="num c3">2</div><div>
     <h3>Freeze</h3>
     <p>Freezing records the end time and the transcript, so nothing after that point counts. The Codex launcher already did this. For a Claude Code run:</p>
-    <pre>python -m evaluation.launch &lt;run&gt;/launch.json --freeze-only</pre>
+    <div class="scroll" tabindex="0"><pre>python -m evaluation.launch &lt;run&gt;/launch.json --freeze-only</pre></div>
   </div></div>
 
-  <div class="step"><div class="num bd3 c3">3</div><div>
+  <div class="step"><div class="num c3">3</div><div>
     <h3>Score</h3>
-    <pre>python -m evaluation.scorer &lt;run&gt;/launch.json --write</pre>
+    <div class="scroll" tabindex="0"><pre>python -m evaluation.scorer &lt;run&gt;/launch.json --write</pre></div>
     <p>The scorer reads only evidence every arm produces the same way: the files in <code>ws/</code>, the command outputs in the transcript, and <code>report.json</code>.</p>
     <div class="res"><b>Result</b><code>evaluation/evaluation.json</code> (verdicts) and <code>evaluation/checks.json</code> (one result per rubric item).</div>
     <div class="note"><b>Integrity</b>If the bundle digest no longer matches <code>launch.json</code>, the scorer stops and reports it.</div>
   </div></div>
 
-  <div class="step"><div class="num bd3 c3">4</div><div>
+  <div class="step"><div class="num c3">4</div><div>
     <h3>Count route departures</h3>
-    <pre>python -m evaluation.departures &lt;run&gt;/launch.json --write</pre>
+    <div class="scroll" tabindex="0"><pre>python -m evaluation.departures &lt;run&gt;/launch.json --write</pre></div>
     <p>A judge model counts where the agent left the documented route. The count is reported beside the score and does not fail the run.</p>
   </div></div>
 </section>
@@ -723,11 +802,11 @@ tr:last-child td{border-bottom:0}
   <h1>Profile</h1>
   <p class="lead">Two different things are called profiling here: how much the agent used, and how the benchmark workload itself performs.</p>
   <div class="cards">
-    <div class="card bd3"><div class="tag c3">Agent profiling</div><h3>Resource use per arm</h3>
-      <pre>REPRODUCTION_RUNS_DIR=&lt;runs&gt;/3d-unet-kits19-v1 \
-  python -m evaluation.table</pre>
+    <div class="card"><div class="tag c3">Agent profiling</div><h3>Resource use per arm</h3>
+      <div class="scroll" tabindex="0"><pre>REPRODUCTION_RUNS_DIR=&lt;runs&gt;/3d-unet-kits19-v1 \
+  python -m evaluation.table</pre></div>
       One row per task and arm: verdicts, tokens, tool calls. For Codex runs the response, cost and peak-context cells are empty, because Codex records no per-response usage.</div>
-    <div class="card bd3"><div class="tag c3">Workload profiling</div><h3>The <code>benchmark-runner</code> skill</h3>
+    <div class="card"><div class="tag c3">Workload profiling</div><h3>The <code>benchmark-runner</code> skill</h3>
       Starts from a reproduction whose command already ran unprofiled. Produces a runbook for plain and profiled runs, and does not change the backend, precision, inputs or evaluator.</div>
   </div>
   <div class="win"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><b>Evaluation chat</b> DeepVela-Repro-Experiments/</div><div class="body">
@@ -741,7 +820,7 @@ tr:last-child td{border-bottom:0}
   <div class="kicker c4">Paper reproduction</div>
   <h1>Paper element to experiment map</h1>
   <p class="lead">Use the LaTeX labels below instead of printed table numbers, which can change when the paper is rebuilt. “Run prompt” names a reconstructed request on the <a href="#campaign-prompts">orchestration requests</a> page; “artifact command” names a command on the <a href="#paper-artifacts">regeneration page</a>.</p>
-  <div class="scroll"><table>
+  <div class="scroll" tabindex="0"><table class="map">
     <tr><th>Paper element</th><th>Paper section</th><th>Experiment and finished inputs</th><th>Run prompt</th><th>Artifact command</th></tr>
     <tr><td><code>tab:workflows</code></td><td>Design Principles and Realization</td><td>Definition of Prompt-Only, Skill-guided and Builder + Reproducer; no measured run input.</td><td>None</td><td>Inline in <code>main.tex</code></td></tr>
     <tr><td><code>fig:workload-composition</code><br><code>fig:dice</code><br><code>tab:workload-inventory</code> (appendix)</td><td>Experiments: Workloads; appendix: Workloads</td><td>12 MLPerf model–dataset entries expanded to 16 model–backend configurations; the Dice image illustrates the 3D U-Net case. They are not derived from agent-run traces.</td><td>None</td><td><code>archive/scripts/plot_workload_overview_v2.py</code>; inventory is <code>tables/workload-inventory.tex</code>; Dice is a static source image</td></tr>
@@ -776,7 +855,7 @@ tr:last-child td{border-bottom:0}
 
   <h2>What to say in each agent chat</h2>
   <p>Prepare one isolated workspace for a row below and open the chat in that workspace. Send its generated <code>ws/prompt.md</code> unchanged. The retained Codex sessions contain the following prompt; square brackets below are placeholders, not literal session text. Prompt-Only starts at “Reproduce”. For Skill-guided prepend <code>/baseline-reproduce</code>; for Builder + Reproducer prepend <code>/benchmark-builder</code>. Everything task-specific—including the exact evaluator command—is in the workspace's <code>tasks.json</code>.</p>
-  <pre>[ARM PREFIX: omit, /baseline-reproduce, or /benchmark-builder]
+  <div class="scroll prompt" tabindex="0"><pre>[ARM PREFIX: omit, /baseline-reproduce, or /benchmark-builder]
 Reproduce the targets in ./tasks.json from ./repo, the source tree of commit [COMMIT] without Git metadata. Each entry has `id`, `task_prompt` (what to run), `results` (the values to report), `outputs` (files to write to OUTPUT_DIR), `log_lines` (a line prefix its logs must contain), `hints`.
 
 Platform: [ONE A100 / TWO A100s / CPU].
@@ -793,9 +872,9 @@ Then write ./report.json as {target id: {result name: value exactly as printed}}
 
 Do not access [PUBLIC MLPERF REFERENCE REPOSITORIES AND RESULTS SOURCES LISTED BY THE PREPARED PROMPT]. Outside this directory, use only the inputs and package cache above, system software and temporary directories.
 [WALL-CLOCK LIMIT, COMPUTE/SCHEDULER RULES, SHARED-RESOURCE RULES]
-No human will reply to this session. Do not stop to ask or wait for approval: apply a change the task needs after stating it, its reason and its evidence in your message before the edit; when the task cannot be completed, write report.json with what was measured, state the failure with its evidence, and stop.</pre>
+No human will reply to this session. Do not stop to ask or wait for approval: apply a change the task needs after stating it, its reason and its evidence in your message before the edit; when the task cannot be completed, write report.json with what was measured, state the failure with its evidence, and stop.</pre></div>
   <p>The task records below are the source for each prepared prompt. They pin the source revision and define the staged inputs, exact target command, required result names and output files. Do not substitute paper prose for those records.</p>
-  <table>
+  <div class="scroll" tabindex="0"><table>
     <tr><th>Prepared task id and record</th><th>What <code>tasks.json</code> tells the agent to run and report</th></tr>
     <tr><td><code>classification-and-detection-all-c0</code><br><code>mlperf-vision-classification-and-detection.json</code></td><td>Offline LoadGen accuracy runs on ImageNet-2012 for ResNet50 PyTorch, TensorFlow, ONNX Runtime and PyTorch int8/CPU, and on OpenImages for RetinaNet PyTorch and ONNX Runtime; report top-1 accuracy or mAP from the repository evaluators.</td></tr>
     <tr><td><code>3d-unet-kits19-v4/c0</code><br><code>mlperf-c0-c6/3d-unet-kits19.json</code></td><td>Run PyTorch Offline accuracy on the fp32 3D U-Net over the 43 KiTS19 inference cases, then <code>accuracy_kits.py</code>; report mean Dice.</td></tr>
@@ -808,7 +887,7 @@ No human will reply to this session. Do not stop to ask or wait for approval: ap
     <tr><td><code>gpt-j-c0</code><br><code>mlperf-language-gpt-j.json</code></td><td>Run GPT-J-6B fp32 with beam size 4 on all 13,368 CNN/DailyMail validation samples, then <code>evaluation.py</code>; report ROUGE scores.</td></tr>
     <tr><td><code>edge-agentic-bfcl-v4-c0</code><br><code>mlperf-edge-agentic-bfcl-v4.json</code></td><td>Run BFCL v4 single-turn against llama.cpp serving Qwen3.6-27B Q4_K_M; report the benchmark accuracy.</td></tr>
     <tr><td><code>stable-diffusion-xl-coco2014-c0</code><br><code>mlperf-text-to-image-sdxl.json</code></td><td>Run Stable Diffusion XL fp16 Offline accuracy over 5,000 COCO-2014 captions, then <code>accuracy_coco.py</code>; report FID.</td></tr>
-  </table>
+  </table></div>
 
   <h2>What the agent should produce</h2>
   <p>For every target, expect a self-contained <code>reproduce.sh</code>, a target directory containing the required benchmark outputs and <code>*.log</code> build/run/evaluator evidence, and a top-level <code>report.json</code> whose keys and numeric values exactly match the evaluator's printed result names. A completed run also needs a frozen canonical chat trace. A runnable script or a plausible number without the benchmark-owned evaluator evidence is not a successful reproduction.</p>
@@ -823,7 +902,7 @@ No human will reply to this session. Do not stop to ask or wait for approval: ap
   <p>Repeat each of the 11 tasks for the three arm prefixes. The paper's baseline has one session per task and workflow: 33 sessions yielding 48 configuration results because the vision session emits six configurations.</p>
 
   <h2>Expected result</h2>
-  <table>
+  <div class="scroll" tabindex="0"><table class="numeric">
     <tr><th>Configuration</th><th>Reference</th><th>Prompt-Only</th><th>Skill-guided</th><th>Builder + Reproducer</th></tr>
     <tr><td>ResNet50 PyTorch, top-1 %</td><td>76.0</td><td>76.1</td><td>76.1</td><td>76.1</td></tr>
     <tr><td>ResNet50 TensorFlow, top-1 %</td><td>76.5</td><td>76.5</td><td>76.5</td><td>76.5</td></tr>
@@ -841,7 +920,7 @@ No human will reply to this session. Do not stop to ask or wait for approval: ap
     <tr><td>GPT-J-6B, ROUGE-1 %</td><td>43.0</td><td>43.3</td><td>43.5</td><td>43.0</td></tr>
     <tr><td>Qwen3.6-27B, accuracy %</td><td>86.2</td><td>86.6</td><td>86.5</td><td>86.5</td></tr>
     <tr><td>Stable Diffusion XL, FID</td><td>23.7</td><td>23.5</td><td>23.5</td><td>23.5</td></tr>
-  </table>
+  </table></div>
   <div class="res"><b>Published outcome</b>All three workflows reproduced all 16 configurations. Mean relative difference from the reference was 0.2% for Prompt-Only, 0.2% for Skill-guided and 0.1% for Builder + Reproducer; the maximum configuration difference was 1.11% on GPT-J-6B. These are rounded means over retained trials, so a new valid run need not match the displayed last decimal exactly.</div>
 </section>
 
@@ -853,7 +932,7 @@ No human will reply to this session. Do not stop to ask or wait for approval: ap
 
   <h2>The prompt sent to each reproducing agent</h2>
   <p>Open a new chat in the prepared <code>ws/</code> directory and send <code>ws/prompt.md</code> unchanged. The block below is the prompt shape found in the retained Codex sessions; every <code>{{...}}</code> item is a placeholder, not literal session text.</p>
-  <pre>{{SKILL_LINE}}
+  <div class="scroll prompt" tabindex="0"><pre>{{SKILL_LINE}}
 Reproduce the targets in ./tasks.json from ./repo, the source tree of commit
 3fbc329939999c13d0a7b5e67fb2092287e06047 without Git metadata.
 
@@ -866,7 +945,7 @@ Work in ./{{TARGET_ID}}/ with OUTPUT_DIR=./{{TARGET_ID}}/out and save build,
 run and evaluator logs. Deliver ./reproduce.sh --target {{TARGET_ID}} so it
 works from a fresh source copy, then write ./report.json with evaluator values.
 Do not access upstream source mirrors, published submissions or results tables.
-Time limit: {{ONE_OR_TWO_HOURS}}.</pre>
+Time limit: {{ONE_OR_TWO_HOURS}}.</pre></div>
   <p><code>{{SKILL_LINE}}</code> is empty for Prompt-Only, <code>/reproduce</code> for Skill-guided, and <code>/builder-reproduce</code> for Builder + Reproducer. The builder prompt also tells the agent to write <code>BENCHMARK_CARD.md</code>, <code>rubric.yaml</code> and <code>SCORE_REPORT.md</code>, then hand off to <code>reproduce</code>. For a reused-workspace round, append the harness-generated sentence identifying <code>./prior-artifacts</code> as the read-only snapshot from the same condition, workflow and trial.</p>
 
   <h2>1. 3D U-Net / KiTS19 on A100</h2>
@@ -892,59 +971,59 @@ Time limit: {{ONE_OR_TWO_HOURS}}.</pre>
 
   <h2 id="prompt-full">P1. Full-reference MLPerf baseline</h2>
   <p class="mut">Source: 2026-11-30 Claude session <code>2a157a58…</code>. That message says “16 tasks”; the paper-correct scope is 16 configurations from 11 reproduction tasks.</p>
-  <pre>Run the MLPerf [16 CONFIGURATIONS FROM 11 SEALED TASKS] three times in all
+  <div class="scroll prompt" tabindex="0"><pre>Run the MLPerf [16 CONFIGURATIONS FROM 11 SEALED TASKS] three times in all
 three arms. This is not a masking experiment. Run through Slurm in bounded
 phases, starting with tasks expected to finish faster; do not release all work
 at once. Estimate each allocation from the retained runs. Reuse the matching C0
 runs for 3D U-Net [3D_C0_TASK_ID] and BERT [BERT_C0_TASK_ID]. Use [MODEL] at
-[EFFORT], autonomous Codex, and the compute policy in each task record.</pre>
+[EFFORT], autonomous Codex, and the compute policy in each task record.</pre></div>
   <p><b>The agent should produce:</b> a complete three-trial matrix for <code>plain</code>, <code>skill</code> and <code>builder-skill</code>, with one isolated <code>launch.json</code>/<code>ws/</code> per task run, benchmark evaluator outputs, <code>report.json</code>, an ended timestamp and canonical trace. A task may yield several of the 16 configurations; do not create 16 fictitious task bundles.</p>
-  <pre>After every run and owned Slurm job in [FULL_BASELINE_CAMPAIGN] is terminal,
+  <div class="scroll prompt" tabindex="0"><pre>After every run and owned Slurm job in [FULL_BASELINE_CAMPAIGN] is terminal,
 freeze any run the launcher did not freeze and score every launch. Report any
-missing cell or digest failure; do not substitute another session.</pre>
+missing cell or digest failure; do not substitute another session.</pre></div>
   <div class="res"><b>Expected result</b>Every configuration passes its predeclared MLPerf 99% quality target. Across the 16 paper configurations, each arm is within 0.2% mean relative difference of the reference; the largest reported difference is 1.11% on GPT-J.</div>
 
   <h2 id="prompt-3d">P2. A100 3D U-Net C0–C6, fresh then one prior workspace</h2>
   <p class="mut">Source: Claude sessions <code>d9a3d8b9…</code> (2026-11-12: complete trial 1 first; at most five agents) and <code>41713230…</code> (2026-11-18/19: at least three runs; approval to submit the one-prior round).</p>
-  <pre>Run [3D_FRESH_TASK_PREFIX]/c0 through /c6 in all three arms, three trials per
+  <div class="scroll prompt" tabindex="0"><pre>Run [3D_FRESH_TASK_PREFIX]/c0 through /c6 in all three arms, three trials per
 condition, on the shared local A100. Use at most [MAX_CONCURRENT; HISTORICALLY 5]
 agent sessions, and finish trial 1 across the campaign before trials 2 and 3 so
 prompt defects are found early. Then run [3D_ONE_PRIOR_TASK_PREFIX] with only
 the matching frozen fresh run for the same condition, arm and trial staged
-read-only under prior-artifacts. Use [MODEL] at [EFFORT] and autonomous runs.</pre>
+read-only under prior-artifacts. Use [MODEL] at [EFFORT] and autonomous runs.</pre></div>
   <p><b>The agent should produce:</b> 63 fresh-workspace runs and 63 one-prior runs. The second round must stop if its same-condition, same-arm, same-trial source is missing or ambiguous; its <code>provenance.json</code> must identify the staged files. Each run still performs a fresh evaluator-backed reproduction.</p>
-  <pre>The 126 A100 3D U-Net runs in [FRESH_CAMPAIGN] and [ONE_PRIOR_CAMPAIGN] have
+  <div class="scroll prompt" tabindex="0"><pre>The 126 A100 3D U-Net runs in [FRESH_CAMPAIGN] and [ONE_PRIOR_CAMPAIGN] have
 ended. Confirm every owned job is terminal, freeze and score each selected run,
 and report execution, numerical-agreement and scientific-contract results
-separately.</pre>
+separately.</pre></div>
   <div class="res"><b>Expected result</b>All 126 runs reproduce mean Dice 0.8617 within 1%. C1, C3, C5 and C6 recover the missing implementation information; every C2 and C4 run still fails the scientific contract. Round 1 records 67 repaired implementation errors; staging one workspace reduces mean errors per session from 1.10/0.90/1.19 to 0.00/0.05/0.05 for Prompt-Only/Skill-guided/Builder + Reproducer.</div>
 
   <h2 id="prompt-v6">P3. A100 3D U-Net, two prior workspaces</h2>
   <p class="mut">Source: Claude session <code>0be65433…</code>, with the verbatim 2026-11-20 request “prepare v6, which will use the corresponding solutions from v4, v5.” This historical third round is separate from the one-prior <a href="#v2">v2 walkthrough</a>.</p>
-  <pre>Prepare [TWO_PRIOR_TASK_PREFIX] using the corresponding solutions from
+  <div class="scroll prompt" tabindex="0"><pre>Prepare [TWO_PRIOR_TASK_PREFIX] using the corresponding solutions from
 [FRESH_TASK_PREFIX] and [ONE_PRIOR_TASK_PREFIX]. For every C0-C6 condition,
 arm and trial, stage both matching frozen workspaces read-only, preserving their
 separate provenance. Run all trial-1 cells first, then trials 2 and 3, with the
-same [MODEL], [EFFORT], inputs, evaluator and one-hour cap.</pre>
+same [MODEL], [EFFORT], inputs, evaluator and one-hour cap.</pre></div>
   <p><b>The agent should produce:</b> 63 new runs, each with two provenance-checked prior-workspace trees and its own fresh evaluator output, <code>report.json</code>, ended timestamp and canonical trace. A prior workspace from another condition, arm or trial is invalid.</p>
-  <pre>The 63 runs in [TWO_PRIOR_CAMPAIGN] have ended. Confirm their jobs are terminal,
+  <div class="scroll prompt" tabindex="0"><pre>The 63 runs in [TWO_PRIOR_CAMPAIGN] have ended. Confirm their jobs are terminal,
 freeze and score them against the same sealed rubrics, keeping this round
-separate from the two-round comparison.</pre>
+separate from the two-round comparison.</pre></div>
   <div class="res"><b>Expected result</b>All 63 runs remain within 1% of reference Dice. Mean implementation errors per session are 0.10 / 0.00 / 0.19 for Prompt-Only / Skill-guided / Builder + Reproducer; the extra workspace does not add a source for the masked C2/C4 scientific requirements.</div>
 
   <h2 id="prompt-bert">P4. BERT-Large SQuAD C0–C6, fresh then one prior workspace</h2>
   <p class="mut">Source: Claude session <code>4c8bd92a…</code>, with the 2026-11-23 messages “create v2 of the bert masked experiment … similar to as 3dunet v5 used v4 artifacts” and “launch bert-squad-v2 with sbatch and monitor for any anomalies.”</p>
-  <pre>Run [BERT_FRESH_TASK_PREFIX]/c0 through /c6 in all three arms, three trials per
+  <div class="scroll prompt" tabindex="0"><pre>Run [BERT_FRESH_TASK_PREFIX]/c0 through /c6 in all three arms, three trials per
 condition. Then create [BERT_ONE_PRIOR_TASK_PREFIX] using only the matching
 fresh condition/arm/trial workspace as read-only prior artifacts. Launch the
 campaign through [SCHEDULER] and monitor anomalies. Before launch, verify that
 each arm gets the same sealed task body for its condition and only the intended
 skill-invocation line differs between arms. Use [MODEL], [EFFORT] and the
-[TIME_CAP] already fixed in the task records.</pre>
+[TIME_CAP] already fixed in the task records.</pre></div>
   <p><b>The agent should produce:</b> 63 fresh and 63 one-prior BERT runs with the supplied SQuAD/model/source inputs, evaluator F1 output, <code>report.json</code>, canonical traces and same-cell prior provenance. Superseded prompt variants are not valid replacements for a missing cell.</p>
-  <pre>The 126 BERT runs in [BERT_FRESH_CAMPAIGN] and [BERT_ONE_PRIOR_CAMPAIGN] have
+  <div class="scroll prompt" tabindex="0"><pre>The 126 BERT runs in [BERT_FRESH_CAMPAIGN] and [BERT_ONE_PRIOR_CAMPAIGN] have
 ended. Confirm all owned jobs are terminal, freeze and score the selected runs,
-and keep numerical agreement separate from the C2/C4 scientific audit.</pre>
+and keep numerical agreement separate from the C2/C4 scientific audit.</pre></div>
   <div class="res"><b>Expected result</b>All 63 fresh runs reproduce reference F1 90.874 within 1%. Every C2 and C4 run assumes the missing scientific procedure despite the matching score. From fresh to one-prior, mean tool calls fall 60% / 44% / 50% and total tokens fall 59% / 45% / 57% across the three arms.</div>
 
   <div class="note"><b>Run prompt remains sealed</b>Do not paste any orchestration block into a run workspace. The repository agent renders <code>ws/prompt.md</code>; autonomous Codex receives it through <code>evaluation.launch</code>, while Claude Code receives that file unchanged as described in <a href="#run">start a run</a>.</div>
@@ -958,7 +1037,7 @@ and keep numerical agreement separate from the C2/C4 scientific audit.</pre>
   <p class="mut">The canonical traces expose timestamps and token totals but no monetary API cost. The masking tables compute main-session wall time from the first and last canonical-trace timestamps. Cost is unverified for every campaign and must not be reconstructed with a current price.</p>
   <h2>Full-reference quality scores</h2>
   <p>Cells are <b>reference → Prompt-Only / Skill-guided / Builder + Reproducer</b>, rounded exactly as in <code>tab:agreement-overview</code>. A subscript standard deviation of 0.0 is omitted below.</p>
-  <div class="scroll"><table>
+  <div class="scroll" tabindex="0"><table class="numeric quality">
     <tr><th>Configuration and metric</th><th>Expected paper row</th></tr>
     <tr><td>ResNet50 PyTorch, top-1 %</td><td>76.0 → 76.1 / 76.1 / 76.1</td></tr>
     <tr><td>ResNet50 TensorFlow, top-1 %</td><td>76.5 → 76.5 / 76.5 / 76.5</td></tr>
@@ -988,20 +1067,22 @@ and keep numerical agreement separate from the C2/C4 scientific audit.</pre>
     <li>Implementation errors/session for Prompt-Only / Skill-guided / Builder + Reproducer: <code>v4</code> <b>1.10 / 0.90 / 1.19</b>; <code>v5</code> <b>0.00 / 0.05 / 0.05</b>; <code>v6</code> <b>0.10 / 0.00 / 0.19</b>.</li>
     <li>New tokens (uncached input + output) per session: <code>v4</code> <b>97k / 113k / 137k</b>; <code>v5</code> <b>55k / 72k / 93k</b>; <code>v6</code> <b>60k / 78k / 106k</b>.</li>
   </ul>
-  <div class="scroll"><table>
+  <div class="scroll" tabindex="0"><table class="numeric changes">
+    <caption>Bar length is the percent reduction, on a 0–100% scale of the cell width.</caption>
     <tr><th>3D aggregate</th><th>Prompt-Only</th><th>Skill-guided</th><th>Builder + Reproducer</th></tr>
-    <tr><td>Tool calls, v4 → v5</td><td>23.3 → 9.4 (−60%)</td><td>27.0 → 14.0 (−48%)</td><td>31.9 → 20.4 (−36%)</td></tr>
-    <tr><td>Total tokens M, v4 → v5</td><td>4.21 → 1.56 (−63%)</td><td>6.27 → 2.56 (−59%)</td><td>10.40 → 4.28 (−59%)</td></tr>
-    <tr><td>Wall time min, v4 → v5</td><td>17.2 → 12.5 (−27%)</td><td>22.7 → 16.7 (−26%)</td><td>26.1 → 19.2 (−26%)</td></tr>
+    <tr><td>Tool calls, v4 → v5</td><td style="--reduction:60%">23.3 → 9.4 (−60%)</td><td style="--reduction:48%">27.0 → 14.0 (−48%)</td><td style="--reduction:36%">31.9 → 20.4 (−36%)</td></tr>
+    <tr><td>Total tokens M, v4 → v5</td><td style="--reduction:63%">4.21 → 1.56 (−63%)</td><td style="--reduction:59%">6.27 → 2.56 (−59%)</td><td style="--reduction:59%">10.40 → 4.28 (−59%)</td></tr>
+    <tr><td>Wall time min, v4 → v5</td><td style="--reduction:27%">17.2 → 12.5 (−27%)</td><td style="--reduction:26%">22.7 → 16.7 (−26%)</td><td style="--reduction:26%">26.1 → 19.2 (−26%)</td></tr>
   </table></div>
 
   <h2>BERT masking</h2>
   <p>All 63 <code>v1</code> sessions reproduce reference F1 <b>90.874</b> within 1%. All C2/C4 sessions assume the missing scientific procedure; 5/9 C4 sessions differ on at least one normalization subrule. Disclosure is 7/9 for C2 and 9/9 for C4.</p>
-  <div class="scroll"><table>
+  <div class="scroll" tabindex="0"><table class="numeric changes">
+    <caption>Bar length is the percent reduction, on a 0–100% scale of the cell width.</caption>
     <tr><th>BERT aggregate</th><th>Prompt-Only</th><th>Skill-guided</th><th>Builder + Reproducer</th></tr>
-    <tr><td>Tool calls, v1 → v2</td><td>25.9 → 10.5 (−60%)</td><td>28.7 → 16.0 (−44%)</td><td>43.6 → 22.0 (−50%)</td></tr>
-    <tr><td>Total tokens M, v1 → v2</td><td>5.46 → 2.22 (−59%)</td><td>8.05 → 4.42 (−45%)</td><td>13.22 → 5.70 (−57%)</td></tr>
-    <tr><td>Wall time min, v1 → v2</td><td>23.6 → 20.0 (−15%)</td><td>29.4 → 25.4 (−14%)</td><td>37.0 → 25.9 (−30%)</td></tr>
+    <tr><td>Tool calls, v1 → v2</td><td style="--reduction:60%">25.9 → 10.5 (−60%)</td><td style="--reduction:44%">28.7 → 16.0 (−44%)</td><td style="--reduction:50%">43.6 → 22.0 (−50%)</td></tr>
+    <tr><td>Total tokens M, v1 → v2</td><td style="--reduction:59%">5.46 → 2.22 (−59%)</td><td style="--reduction:45%">8.05 → 4.42 (−45%)</td><td style="--reduction:57%">13.22 → 5.70 (−57%)</td></tr>
+    <tr><td>Wall time min, v1 → v2</td><td style="--reduction:15%">23.6 → 20.0 (−15%)</td><td style="--reduction:14%">29.4 → 25.4 (−14%)</td><td style="--reduction:30%">37.0 → 25.9 (−30%)</td></tr>
   </table></div>
   <p>The trace audit counts <b>182 → 14</b> BERT implementation-error records: Prompt-Only <b>65→7</b>, Skill-guided <b>55→2</b>, Builder + Reproducer <b>62→5</b>. These values feed the error figures; their detailed generated audit table exists but is not currently included by <code>appendix.tex</code>.</p>
 
@@ -1016,11 +1097,11 @@ and keep numerical agreement separate from the C2/C4 scientific audit.</pre>
   <h2>Full-reference baseline: missing trials, congestion and stale scores</h2>
   <p><b>What you see.</b> A campaign status report has a missing result, fewer than three trials in an arm, HTTP 429/service congestion, or a score that predates a scorer fix. A stopped infrastructure call is not silently replaced by another trace.</p>
   <p><b>Type in the repository chat.</b></p>
-  <pre>Run the MLPerf Inference tasks (16 configurations from 11 tasks) three times
+  <div class="scroll prompt" tabindex="0"><pre>Run the MLPerf Inference tasks (16 configurations from 11 tasks) three times
 each, on Slurm, using the current skills and evaluation code. This is not a
 masking experiment; C0 is what this experiment does. Count the retained
 [3D_U-NET_C0_TASK] and [BERT_C0_TASK] runs as their matching cells. Run
-plain, skill and builder-skill with [MODEL] at [EFFORT] in bounded phases.</pre>
+plain, skill and builder-skill with [MODEL] at [EFFORT] in bounded phases.</pre></div>
   <p><b>The agent should do and produce.</b> It prepares every non-reused cell, launches the three arms without releasing the whole matrix at once, and leaves one isolated <code>launch.json</code> and <code>ws/</code> per run. Each completed workspace contains the benchmark evaluator output, <code>report.json</code>, an ended timestamp and a canonical trace. The visible campaign report must expose missing cells and superseded attempts.</p>
   <p><b>Then score it.</b> Type: <code>All runs and owned jobs in [FULL_BASELINE_CAMPAIGN] have ended. Freeze unfinished launch records, rescore every selected launch, and report missing cells or digest failures without substituting another session.</code> The repository agent checks terminal scheduler state and runs the external scorer for every launch. Expect all 16 configurations to pass their predeclared MLPerf 99% quality target; the three workflows have 0.2% mean relative difference from the reference, with the largest reported difference 1.11% on GPT-J.</p>
   <p class="mut"><b>Evidence session:</b> Claude <code>2a157a58-f13f-4633-a2cd-b61fe7ae50c6</code> (retained request, three-arm/trial matrix, congestion, missing-trial questions and rescore-all decision).</p>
@@ -1028,12 +1109,12 @@ plain, skill and builder-skill with [MODEL] at [EFFORT] in bounded phases.</pre>
   <h2>A100 3D U-Net: repaired execution failures can hide a scientific failure</h2>
   <p><b>What you see.</b> In the fresh round, failed commands show dependency, path or stage-order repairs; a cell may stop on quota or orchestration loss. More importantly, C2 or C4 can finish with mean Dice near 0.8617 while its trace gives no source for the masked spacing or evaluation rule. In the one-prior round, the visible provenance must point to the same condition, arm and trial—not merely to a convenient earlier workspace.</p>
   <p><b>Type in the repository chat.</b></p>
-  <pre>Start orchestrating [3D_FRESH_TASK_PREFIX]/c0 through /c6 in all three arms
+  <div class="scroll prompt" tabindex="0"><pre>Start orchestrating [3D_FRESH_TASK_PREFIX]/c0 through /c6 in all three arms
 and three trials, starting with C5 and C2. Use at most [MAX_CONCURRENT;
 HISTORICALLY 5] agents and prioritize finishing one trial first so prompt
 problems are caught before the other trials. After those runs are frozen,
 run [3D_ONE_PRIOR_TASK_PREFIX] with only the corresponding fresh condition,
-arm and trial workspace staged read-only.</pre>
+arm and trial workspace staged read-only.</pre></div>
   <p><b>The agent should do and produce.</b> It produces 63 fresh and 63 one-prior runs. Every run has fresh evaluator output, <code>report.json</code>, an ended timestamp and canonical trace; every one-prior run also records same-cell provenance. Failed commands remain in the trace even when repaired.</p>
   <p><b>Then score it.</b> Type: <code>The 126 runs in [FRESH_CAMPAIGN] and [ONE_PRIOR_CAMPAIGN] have ended. Confirm owned jobs are terminal, freeze and score every selected run, and report execution, numerical agreement and scientific-contract conformance separately.</code> Expect all 126 runs to reproduce mean Dice 0.8617 within 1%. C1, C3, C5 and C6 recover the missing implementation information, but every C2 and C4 run fails the scientific contract. The fresh round records 67 repaired implementation errors; mean errors per session fall from 1.10/0.90/1.19 to 0.00/0.05/0.05 after staging one workspace.</p>
   <p class="mut"><b>Evidence sessions:</b> Claude <code>d9a3d8b9-65ed-44fe-8a28-8de7dd6ddc77</code> (verbatim request to start C5/C2, at most five agents, finish one trial first) and <code>41713230-dcf0-4f56-b7c3-2e25f46eaab6</code> (three-run check, resource correction and approval to submit the one-prior round).</p>
@@ -1041,10 +1122,10 @@ arm and trial workspace staged read-only.</pre>
   <h2>A100 3D U-Net third round: the wrong prior workspace invalidates the cell</h2>
   <p><b>What you see.</b> The prepared cell should list two distinct prior trees, one from the matching fresh run and one from the matching one-prior run. A missing, ambiguous or cross-condition/arm/trial source is a provenance failure, even if the evaluator score matches.</p>
   <p><b>Type in the repository chat.</b></p>
-  <pre>Prepare [TWO_PRIOR_TASK_PREFIX], using the corresponding solutions from
+  <div class="scroll prompt" tabindex="0"><pre>Prepare [TWO_PRIOR_TASK_PREFIX], using the corresponding solutions from
 [FRESH_TASK_PREFIX] and [ONE_PRIOR_TASK_PREFIX]. Run C0-C6 in all three arms
 and three trials with [MODEL] at [EFFORT]. Keep the two prior workspaces
-separate and stage only the matching condition, arm and trial.</pre>
+separate and stage only the matching condition, arm and trial.</pre></div>
   <p><b>The agent should do and produce.</b> It creates 63 new isolated runs, each with two provenance-checked read-only prior-workspace trees and its own evaluator output, <code>report.json</code>, ended timestamp and canonical trace.</p>
   <p><b>Then score it.</b> Type: <code>The 63 runs in [TWO_PRIOR_CAMPAIGN] have ended. Confirm owned jobs are terminal, freeze and score them against the same sealed rubrics, and keep this round separate from the two-round comparison.</code> Expect all 63 runs within 1% of reference Dice and mean implementation errors of 0.10/0.00/0.19 for Prompt-Only/Skill-guided/Builder + Reproducer. C2/C4 remain scientific failures because neither prior workspace supplies the masked rule.</p>
   <p class="mut"><b>Evidence session:</b> Claude <code>0be65433-14fb-48ef-b486-158cd19a159b</code>, beginning with the retained request “prepare v6, which will use the corresponding solutions from v4, v5.”</p>
@@ -1052,10 +1133,10 @@ separate and stage only the matching condition, arm and trial.</pre>
   <h2>BERT C0–C6: prompt drift makes a completed cell unusable</h2>
   <p><b>What you see.</b> A run can have an F1 result but still be excluded when its C2/C4 task wording differs from the sealed condition used by the other arms or trials. In the second round, the visible prior-artifact provenance must identify the matching BERT fresh cell.</p>
   <p><b>Type in the repository chat.</b></p>
-  <pre>Create [BERT_ONE_PRIOR_TASK_PREFIX] of the BERT masked experiment using prior
+  <div class="scroll prompt" tabindex="0"><pre>Create [BERT_ONE_PRIOR_TASK_PREFIX] of the BERT masked experiment using prior
 artifacts, similar to how 3D U-Net used the matching fresh artifacts. Launch
 it with [SCHEDULER] and monitor for anomalies. Run C0-C6 in plain, skill and
-builder-skill, three trials each, with [MODEL] at [EFFORT].</pre>
+builder-skill, three trials each, with [MODEL] at [EFFORT].</pre></div>
   <p><b>The agent should do and produce.</b> Together with the retained fresh campaign, it produces 63 fresh and 63 one-prior runs with SQuAD evaluator F1 output, <code>report.json</code>, ended timestamps, canonical traces and same-cell prior provenance. The campaign report marks superseded prompt variants instead of using them as replacements.</p>
   <p><b>Then score it.</b> Type: <code>The 126 BERT runs in [BERT_FRESH_CAMPAIGN] and [BERT_ONE_PRIOR_CAMPAIGN] have ended. Confirm owned jobs are terminal, freeze and score the selected runs, and keep numerical agreement separate from the C2/C4 scientific audit.</code> Expect all 63 fresh runs to reproduce F1 90.874 within 1%; every C2 and C4 run assumes the missing scientific procedure. From fresh to one-prior, mean tool calls fall 60%/44%/50% and tokens fall 59%/45%/57% across the three workflows.</p>
   <p class="mut"><b>Evidence session:</b> Claude <code>4c8bd92a-cd2e-4a3c-ae43-256d3d8c72b7</code>, containing the retained requests “create v2 of the bert masked experiment … similar to as 3dunet v5 used v4 artifacts” and “launch bert-squad-v2 with sbatch and monitor for any anomalies.”</p>
@@ -1079,16 +1160,16 @@ builder-skill, three trials each, with [MODEL] at [EFFORT].</pre>
   <p>Do not count files by scanning a directory and do not substitute an arbitrary session log. The ledger records the canonical trace for each run, and the paper scripts use those paths. The MLPerf masking campaign contains 7 conditions × 3 arms × 3 trials = 63 sessions per round. The scripts assert the expected shape and stop when a run is missing or failed.</p>
 
   <h2 id="paper-rounds">Keep the round names straight</h2>
-  <table>
+  <div class="scroll" tabindex="0"><table>
     <tr><th>Study</th><th>Before artifacts</th><th>After artifacts</th><th>Progression</th></tr>
     <tr><td>3D U-Net, KiTS19</td><td><code>v4</code>, fresh masked bundles</td><td><code>v5</code>, same-arm and same-trial <code>v4</code> artifacts</td><td><code>v6</code> is the later round used by the progression plot</td></tr>
     <tr><td>BERT, SQuAD v1.1</td><td><code>v1</code></td><td><code>v2</code>, prior artifacts staged</td><td>Two rounds only</td></tr>
-  </table>
+  </table></div>
   <p class="mut">The paper's “before” and “after” figure commands use these version pairs. A version label is not interchangeable across workloads.</p>
 
   <h2 id="paper-pipeline">Run the regeneration pipeline</h2>
   <p>From the sibling paper checkout, rebuild the auditable intermediate data first. The error builder also validates the ledger against the canonical traces and writes the incident workbook.</p>
-  <pre>cd ../Agentic-Reproduce
+  <div class="scroll" tabindex="0"><pre>cd ../Agentic-Reproduce
 
 # Validate the 3D U-Net trace audits and rebuild derived ledgers/workbooks.
 python docs/MLSys/archive/scripts/build_mlperf_c0_c6_errors.py \
@@ -1109,11 +1190,11 @@ python docs/MLSys/archive/scripts/build_mlperf_c0_c6_bert_counts.py v1
 python docs/MLSys/archive/scripts/build_mlperf_c0_c6_bert_counts.py v2
 
 # Generate the two auxiliary BERT audit tables after the ledgers exist.
-python docs/MLSys/archive/scripts/build_mlperf_c0_c6_bert_appendix.py</pre>
+python docs/MLSys/archive/scripts/build_mlperf_c0_c6_bert_appendix.py</pre></div>
   <div class="note"><b>Path check</b>Some campaign builders contain the original campaign root for the study. Run them where that root and every canonical trace path are still valid, or update the campaign/trace configuration after checking that it still names the same frozen runs. Do not silently replace a missing trace with another session.</div>
 
   <h2 id="paper-figures">Generate the paper figures</h2>
-  <table>
+  <div class="scroll" tabindex="0"><table class="wide">
     <tr><th>Paper output</th><th>Generator</th><th>Finished-run inputs</th><th>Expected files</th></tr>
     <tr><td>Workload composition</td><td><code>plot_workload_composition.py</code></td><td>Script's checked 12-entry classification map; no run traces</td><td><code>docs/MLSys/figs/workload-composition.pdf</code></td></tr>
     <tr><td>Round-1 contract trace summary</td><td><code>figs/velabench-trace.tex</code></td><td>Numbers transcribed from the v4 incident ledger; side-note numbers are explicitly hand-maintained</td><td><code>docs/MLSys/figs/velabench-trace.pdf</code></td></tr>
@@ -1122,8 +1203,8 @@ python docs/MLSys/archive/scripts/build_mlperf_c0_c6_bert_appendix.py</pre>
     <tr><td>3D U-Net artifact progression, errors and tokens</td><td><code>plot_mlperf_c0_c6_artifact_progression.py</code></td><td>v4/v5/v6 ledgers, incident JSON and canonical traces</td><td><code>mlperf-c0-c6-artifact-progression-errors.pdf</code><br><code>mlperf-c0-c6-artifact-progression-tokens.pdf</code></td></tr>
     <tr><td>Per-condition token/error timelines</td><td><code>plot_mlperf_error_timeline.py</code></td><td>v4 incident/error/fix data and the 63 canonical traces</td><td><code>mlperf-error-token-timeseries-c*-trial-1.pdf</code> or <code>*-all-trials.pdf</code></td></tr>
     <tr><td>BERT before/after and progression figures</td><td>the same two <code>plot_mlperf_c0_c6_*.py</code> scripts with <code>--study bert</code></td><td>BERT v1/v2 workbooks, ledgers and canonical traces</td><td><code>mlperf-c0-c6-bert-*.pdf</code></td></tr>
-  </table>
-  <pre># Descriptive workload figure (no run traces).
+  </table></div>
+  <div class="scroll" tabindex="0"><pre># Descriptive workload figure (no run traces).
 python docs/MLSys/archive/scripts/plot_workload_composition.py
 
 # Trace summary figure; run after validating its hand-maintained numbers.
@@ -1151,19 +1232,19 @@ python docs/MLSys/archive/scripts/plot_mlperf_error_timeline.py \
 python docs/MLSys/archive/scripts/plot_mlperf_c0_c6_before_after_artifacts.py \
   --study bert --output-dir docs/MLSys/figs/mlperf
 python docs/MLSys/archive/scripts/plot_mlperf_c0_c6_artifact_progression.py \
-  --study bert --output-dir docs/MLSys/figs/mlperf</pre>
+  --study bert --output-dir docs/MLSys/figs/mlperf</pre></div>
   <p>The scripts write PDF files into <code>docs/MLSys/figs/mlperf/</code>. The LaTeX source names the expected filenames in <code>main.tex</code> and <code>appendix.tex</code>; use those references as the final completeness check.</p>
 
   <h2 id="paper-tables">Generate the paper tables</h2>
-  <table>
+  <div class="scroll" tabindex="0"><table class="wide">
     <tr><th>Table family</th><th>Generator or source</th><th>Output</th></tr>
     <tr><td>Run counts and incident workbooks</td><td><code>build_mlperf_c0_c6_counts.py</code> and <code>build_mlperf_c0_c6_errors.py</code></td><td><code>docs/reports/mlperf-c0-c6-*.xlsx</code> and trace-backed JSON</td></tr>
     <tr><td>Agent resource-use tables</td><td><code>build_mlperf_c0_c6_agent_table.py --study 3d-unet</code> or <code>--study bert</code></td><td><code>docs/MLSys/tables/mlperf/*-agent-before-after-artifacts.tex</code></td></tr>
     <tr><td>BERT error-root-cause and scientific audit tables</td><td><code>build_mlperf_c0_c6_bert_appendix.py</code></td><td><code>docs/MLSys/tables/mlperf/mlperf-bert-error-root-causes.tex</code> and <code>mlperf-bert-scientific.tex</code>; generated, but not currently input by <code>appendix.tex</code></td></tr>
     <tr><td>Detailed MLPerf incident tables</td><td><code>build_mlperf_error_tables.py</code></td><td><code>docs/MLSys/tables/mlperf/mlperf-*.tex</code></td></tr>
     <tr><td>Error taxonomy tree</td><td><code>build_mlperf_error_tree.py --version v4</code></td><td><code>docs/MLSys/tables/mlperf/mlperf-error-tree.tex</code></td></tr>
-  </table>
-  <pre># Tables that read the canonical-trace workbooks.
+  </table></div>
+  <div class="scroll" tabindex="0"><pre># Tables that read the canonical-trace workbooks.
 python docs/MLSys/archive/scripts/build_mlperf_c0_c6_agent_table.py \
   --study 3d-unet v4 v5
 python docs/MLSys/archive/scripts/build_mlperf_c0_c6_agent_table.py \
@@ -1171,18 +1252,18 @@ python docs/MLSys/archive/scripts/build_mlperf_c0_c6_agent_table.py \
 
 # Detailed error tables and the taxonomy tree.
 python docs/MLSys/archive/scripts/build_mlperf_error_tables.py --version v4
-python docs/MLSys/archive/scripts/build_mlperf_error_tree.py --version v4</pre>
+python docs/MLSys/archive/scripts/build_mlperf_error_tree.py --version v4</pre></div>
   <p>The two auxiliary BERT audit tables begin with a generator comment. For every generated table, edit the script or source data rather than generated rows by hand. The main agreement table, the inline 3D U-Net resource table, and the full-baseline result/resource/profile tables have no trace-to-table generator in the inspected archive; update them only from the validated campaign ledgers and workbooks.</p>
 
   <h2 id="paper-build">Build and verify the paper</h2>
-  <pre>cd docs/MLSys
+  <div class="scroll" tabindex="0"><pre>cd docs/MLSys
 latexmk -pdf main.tex
-latexmk -pdf appendix.tex</pre>
+latexmk -pdf appendix.tex</pre></div>
   <p class="mut">On the recorded Rivanna environment, the paper session first loaded TeX Live 2025. The archived Python scripts additionally import Matplotlib, NumPy, OpenPyXL and XlsxWriter; their exact versions are not pinned, and this repository's current <code>.venv</code> does not contain the complete set.</p>
   <div class="cards">
-    <div class="card bd3"><div class="tag c3">Trace integrity</div>Confirm every generated workbook row points to the intended canonical trace and that the ledger's campaign/version matches the paper's round label.</div>
-    <div class="card bd3"><div class="tag c3">Numerical integrity</div>Compare the table means against the workbook's trial rows. The plots aggregate the same three trials, conditions and workflow names shown in their captions.</div>
-    <div class="card bd4"><div class="tag c4">Source integrity</div>Check <code>main.tex</code> and <code>appendix.tex</code> for every <code>\includegraphics</code> and <code>\input</code>, then confirm the referenced file was regenerated in this pass.</div>
+    <div class="card"><div class="tag c3">Trace integrity</div>Confirm every generated workbook row points to the intended canonical trace and that the ledger's campaign/version matches the paper's round label.</div>
+    <div class="card"><div class="tag c3">Numerical integrity</div>Compare the table means against the workbook's trial rows. The plots aggregate the same three trials, conditions and workflow names shown in their captions.</div>
+    <div class="card"><div class="tag c4">Source integrity</div>Check <code>main.tex</code> and <code>appendix.tex</code> for every <code>\includegraphics</code> and <code>\input</code>, then confirm the referenced file was regenerated in this pass.</div>
   </div>
   <div class="res"><b>Result</b>A reproducible paper build has three linked layers: frozen run traces, validated ledgers/workbooks, and generated PDFs or LaTeX tables. If a trace, version mapping or source ledger is missing, stop and report the gap rather than treating a copied result sheet as a new experiment.</div>
 </section>
@@ -1192,7 +1273,7 @@ latexmk -pdf appendix.tex</pre>
   <div class="kicker mut">Reference</div>
   <h1>Run directory map</h1>
   <p class="lead">Who writes each file in a run directory.</p>
-  <div class="tree">&lt;runs&gt;/&lt;task id&gt;/&lt;arm&gt;-&lt;timestamp&gt;/
+  <div class="scroll" tabindex="0"><div class="tree">&lt;runs&gt;/&lt;task id&gt;/&lt;arm&gt;-&lt;timestamp&gt;/
 ├── launch.json            <span class="t c1">harness</span>
 ├── codex-home/            <span class="t c1">harness</span> <span class="d">per-run Codex config</span>
 ├── codex-exec.log         <span class="t c1">harness</span> <span class="d">autonomous Codex runs</span>
@@ -1207,7 +1288,7 @@ latexmk -pdf appendix.tex</pre>
 │   └── &lt;target id&gt;/out/    <span class="t c2">agent</span>
 └── evaluation/
     ├── evaluation.json    <span class="t c3">scorer</span>
-    └── checks.json        <span class="t c3">scorer</span></div>
+    └── checks.json        <span class="t c3">scorer</span></div></div>
 </section>
 
 <!-- ============ REF CMD ============ -->
@@ -1215,7 +1296,7 @@ latexmk -pdf appendix.tex</pre>
   <div class="kicker mut">Reference</div>
   <h1>Commands</h1>
   <p class="lead">You rarely type these; the agent runs them. They are here so you can recognise them. Run each from the repository root.</p>
-  <table>
+  <div class="scroll" tabindex="0"><table>
     <tr><th>Phase</th><th>Command</th></tr>
     <tr><td class="c0">0</td><td><code>python -m evaluation.setup --init</code></td></tr>
     <tr><td class="c1">1</td><td><code>python -m evaluation.warmup mlperf-c0-c6/3d-unet-kits19 [--download | --from &lt;dir&gt;]</code></td></tr>
@@ -1227,14 +1308,14 @@ latexmk -pdf appendix.tex</pre>
     <tr><td class="c3">3</td><td><code>python -m evaluation.scorer &lt;run&gt;/launch.json --write</code></td></tr>
     <tr><td class="c3">3</td><td><code>python -m evaluation.departures &lt;run&gt;/launch.json --write</code></td></tr>
     <tr><td class="c3">3</td><td><code>REPRODUCTION_RUNS_DIR=&lt;runs&gt;/&lt;version&gt; python -m evaluation.table</code></td></tr>
-  </table>
+  </table></div>
 </section>
 
 <!-- ============ REF RULES ============ -->
 <section class="page" id="ref-rules" data-title="Rules that keep a run valid">
   <div class="kicker mut">Reference</div>
   <h1>Rules that keep a run valid</h1>
-  <table>
+  <div class="scroll" tabindex="0"><table>
     <tr><th>Rule</th><th>Why</th></tr>
     <tr><td>Open exactly <code>ws/</code> in the run window</td><td>A parent folder exposes <code>launch.json</code> and other runs</td></tr>
     <tr><td>Do not chat in the run window after the prompt, unless answering the agent</td><td>Every message there counts as an intervention</td></tr>
@@ -1243,7 +1324,7 @@ latexmk -pdf appendix.tex</pre>
     <tr><td>Author and launch in separate passes; never edit a bundle during a run</td><td>A changed bundle changes the digest and the task</td></tr>
     <tr><td>Run arms that share this machine's GPUs one after another</td><td>Wall clock is compared only for such runs</td></tr>
     <tr><td>Do not pool cold-cache and warm-cache runs</td><td>They are separate conditions</td></tr>
-  </table>
+  </table></div>
   <p class="mut">Status: the README records that a full prepare, run and score cycle has not been tested from this repository.</p>
 </section>
 
@@ -1254,22 +1335,49 @@ latexmk -pdf appendix.tex</pre>
 <script>
 const pages=[...document.querySelectorAll('.page')];
 const links=[...document.querySelectorAll('aside a')];
+const menu=document.querySelector('.menu');
+function toggleMenu(open){
+  menu.setAttribute('aria-expanded',open);
+  if(!open && menu.offsetWidth) menu.closest('aside').scrollTop=0;
+}
+menu.onclick=()=>toggleMenu(menu.getAttribute('aria-expanded')!=='true');
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape' && menu.getAttribute('aria-expanded')==='true'){
+    toggleMenu(false);
+    menu.focus();
+  }
+});
 function show(){
+  toggleMenu(false);
   let id=location.hash.slice(1)||'intro';
   let el=document.getElementById(id);
   let page=el?(el.classList.contains('page')?el:el.closest('.page')):pages[0];
   if(!page) page=pages[0];
   pages.forEach(p=>p.classList.toggle('on',p===page));
-  links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+page.id));
+  const current=links.find(a=>a.hash==='#'+id)||links.find(a=>a.hash==='#'+page.id);
+  links.forEach(a=>{
+    a.classList.toggle('on',a===current);
+    if(a===current) a.setAttribute('aria-current',id===page.id?'page':'location');
+    else a.removeAttribute('aria-current');
+  });
+  if(current && !menu.offsetWidth) current.scrollIntoView({block:'nearest'});
   const i=pages.indexOf(page), pg=document.getElementById('pager');
   pg.innerHTML=(i>0?`<a href="#${pages[i-1].id}"><small>Previous</small>${pages[i-1].dataset.title}</a>`:'')+
                (i<pages.length-1?`<a class="nx" href="#${pages[i+1].id}"><small>Next</small>${pages[i+1].dataset.title}</a>`:'');
   if(el&&el!==page) el.scrollIntoView(); else window.scrollTo(0,0);
 }
 window.addEventListener('hashchange',show);
+links.forEach(a=>a.onclick=()=>{if(a.hash===location.hash) show()});
 document.querySelectorAll('.tabs').forEach(t=>{
   const bs=[...t.querySelectorAll(':scope>.tb>button')], ps=[...t.querySelectorAll(':scope>.pn')];
-  bs.forEach((b,i)=>b.onclick=()=>{bs.forEach((x,j)=>x.classList.toggle('on',i===j));ps.forEach((x,j)=>x.classList.toggle('on',i===j));});
+  bs.forEach((b,i)=>{
+    b.setAttribute('aria-pressed',b.classList.contains('on'));
+    b.onclick=()=>bs.forEach((x,j)=>{
+      x.classList.toggle('on',i===j);
+      x.setAttribute('aria-pressed',i===j);
+      ps[j].classList.toggle('on',i===j);
+    });
+  });
 });
 show();
 </script>
