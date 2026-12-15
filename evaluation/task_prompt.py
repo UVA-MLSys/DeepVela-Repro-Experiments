@@ -23,9 +23,9 @@ from pydantic import BaseModel, ConfigDict
 
 from .cache import INPUT_ROOT, PACKAGE_CACHE, PLACEHOLDER, REPO_ROOT, local_path, portable_path
 
-DATASET_DIR = REPO_ROOT / "dataset" / "tasks"
+DATASET_DIR = REPO_ROOT / "dataset" / "tasks" / "records"
 TEMPLATE = REPO_ROOT / "skills" / "agent-evaluation-profile" / "assets" / "task_prompt.md"
-INPUT_SPEC_DIR = REPO_ROOT / "dataset" / "inputs"
+INPUT_SPEC_DIR = REPO_ROOT / "dataset" / "tasks" / "input_specs"
 # How the prompt names each tasks.json field; only the fields some selected task has are named.
 FIELDS = {"id": "`id`", "task_prompt": "`task_prompt` (what to run)", "results": "`results` (the values to report)",
           "outputs": "`outputs` (files to write to OUTPUT_DIR)",
@@ -134,13 +134,13 @@ def render(source: Source, task_ids: list[str] | None = None) -> tuple[str, str]
     missing += [f"{t.id}.outputs.{name} (what it holds)" for t in tasks for name, holds in (t.outputs or {}).items() if not holds]
     if missing:
         raise SystemExit(f"{source.source_id}: the dataset record has no answer for {', '.join(missing)}; "
-                         f"add it in dataset/tasks/{source.source_id}.json, never in the prompt")
+                         f"add it in dataset/tasks/records/{source.source_id}.json, never in the prompt")
 
     authored = [policy.platform or ""] + [f"{t.task_prompt} {t.platform or ''}" for t in tasks]
     unresolved = sorted({m for text in authored for m in re.findall(r"<[A-Za-z][^<>\n]*>", text)})
     if unresolved:
         raise SystemExit(f"{source.source_id}: task_prompt or platform holds unresolved {', '.join(unresolved)}; "
-                         f"decide it in dataset/tasks/{source.source_id}.json, never in the prompt")
+                         f"decide it in dataset/tasks/records/{source.source_id}.json, never in the prompt")
 
     undocumented = undocumented_commands(source, tasks)
     if undocumented:  # a warning: READMEs omit model x backend x scenario combinations, so the check cannot be a gate

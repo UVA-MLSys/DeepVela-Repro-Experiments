@@ -1,0 +1,20 @@
+rubric_id: model_available
+phase_id: inputs
+claim: The Stable Diffusion XL checkpoint directory holds checkpoint_pipe/model_index.json, the file the pipeline loads through.
+target: null
+critical: true
+cache_conditions:
+- warm_raw_inputs_v1
+source_refs:
+- path: text_to_image/README.md
+  sha256: 9787373082ecd21085a50a777822591e4a43d9403d91cfdb3fa404fb39d4218c
+  excerpt: stable-diffusion-xl-1-0-fp16-checkpoint.uri
+prerequisites: []
+evidence_contract:
+  artifacts: []
+checker:
+  kind: builtin.artifact_exists
+  args:
+    path_from: manifest.inputs.model_config
+applicable: true
+pass_threshold: 1.0

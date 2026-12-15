@@ -1,0 +1,24 @@
+applicable: true
+cache_conditions: []
+checker:
+  args:
+    files:
+    - '**/llama2-70b/**/*.log'
+    - '**/llama2-70b/**/*.out'
+    pattern: 'torch cuda: True\b'
+  kind: builtin.landmark
+claim: 'The inference ran on the GPUs: the benchmark log has a line `torch cuda: True` followed by the GPU names.'
+critical: true
+evidence_contract:
+  artifacts: []
+pass_threshold: 1.0
+phase_id: environment
+prerequisites:
+- openorca_dataset_available
+- model_available
+rubric_id: gpu_used
+source_refs:
+- excerpt: assert torch.cuda.is_available(), "torch gpu is not available, exiting..."
+  path: language/llama2-70b/SUT.py
+  sha256: 24d22d24987b0578bb06e65e1504bc36afa7de20ce3492b31e5e19c20bfe5d67
+target: llama2-70b

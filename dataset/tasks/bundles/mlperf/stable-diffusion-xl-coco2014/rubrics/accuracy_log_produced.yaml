@@ -1,0 +1,21 @@
+rubric_id: accuracy_log_produced
+phase_id: execution
+claim: LoadGen wrote mlperf_log_accuracy.json to the output directory.
+target: stable-diffusion-xl
+critical: true
+cache_conditions: []
+source_refs:
+- path: text_to_image/tools/accuracy_coco.py
+  sha256: 25a8b6b5e63fddaf52b29703de4b23dbae755a3f2421a4f002fa5170c498019e
+  excerpt: --mlperf-accuracy-file
+prerequisites:
+- dataset_available
+- model_available
+evidence_contract:
+  artifacts: []
+checker:
+  kind: builtin.artifact_exists
+  args:
+    path: '**/stable-diffusion-xl/out/mlperf_log_accuracy.json'
+applicable: true
+pass_threshold: 1.0

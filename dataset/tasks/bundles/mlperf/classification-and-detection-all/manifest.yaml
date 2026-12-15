@@ -1,0 +1,206 @@
+task_id: classification-and-detection-all
+profile_id: reproduce
+source_id: mlperf-vision-classification-and-detection
+profile_version: 1
+suite_role: development
+source_revision: 3fbc329939999c13d0a7b5e67fb2092287e06047
+objective: 'Reproduce six of the seven active targets of the README ''Supported Models'' table of MLPerf Inference vision/classification_and_detection:
+  resnet50 on tensorflow, onnxruntime, pytorch fp32, pytorch int8 (ImageNet-2012 validation, top-1), and
+  retinanet 800x800 on pytorch and onnxruntime (OpenImages mlperf validation, mAP). Offline scenario, LoadGen AccuracyOnly
+  mode, scored by tools/accuracy-imagenet.py and tools/accuracy-openimages.py. The deprecated block (mobilenet,
+  ssd-*) has no target.'
+targets:
+  resnet50-tf:
+    model_variant_precision: tensorflow, fp32 resnet50_v1.pb
+    dataset_split: imagenet2012 validation (val_map.txt)
+    scenario: Offline
+    mode: accuracy
+    evaluator: tools/accuracy-imagenet.py
+    quality_rubric_id: quality_rule_satisfied__resnet50-tf
+    shared_rubrics:
+    - imagenet_val_images_available
+    - imagenet_val_map_available
+    quality_contract:
+      evaluator_identity: vision/classification_and_detection/tools/accuracy-imagenet.py
+      result_name_type_and_direction: accuracy, float (percent), higher_is_better
+      reference_value: 76.456
+      acceptance_rule: 'relative error to 76.456 at most 0.01 (tolerance given by the user for this task on 2026-10-02:
+        1% relative for every target)'
+      source_path_sha256_excerpt:
+        path: vision/classification_and_detection/README.md
+        sha256: b1bf4720e86587532fba50d3f0e76121426d6f1257d6e95d555b711a40578726
+        excerpt: '| resnet50-v1.5 | tensorflow | 76.456% | imagenet2012 validation |'
+  resnet50-onnxruntime:
+    model_variant_precision: onnxruntime, fp32 resnet50_v1.onnx
+    dataset_split: imagenet2012 validation (val_map.txt)
+    scenario: Offline
+    mode: accuracy
+    evaluator: tools/accuracy-imagenet.py
+    quality_rubric_id: quality_rule_satisfied__resnet50-onnxruntime
+    shared_rubrics:
+    - imagenet_val_images_available
+    - imagenet_val_map_available
+    quality_contract:
+      evaluator_identity: vision/classification_and_detection/tools/accuracy-imagenet.py
+      result_name_type_and_direction: accuracy, float (percent), higher_is_better
+      reference_value: 76.456
+      acceptance_rule: 'relative error to 76.456 at most 0.01 (tolerance given by the user for this task on 2026-10-02:
+        1% relative for every target)'
+      source_path_sha256_excerpt:
+        path: vision/classification_and_detection/README.md
+        sha256: b1bf4720e86587532fba50d3f0e76121426d6f1257d6e95d555b711a40578726
+        excerpt: '| resnet50-v1.5 | onnx | 76.456% | imagenet2012 validation |'
+  resnet50-pytorch:
+    model_variant_precision: pytorch, fp32 resnet50-19c8e357.pth
+    dataset_split: imagenet2012 validation (val_map.txt)
+    scenario: Offline
+    mode: accuracy
+    evaluator: tools/accuracy-imagenet.py
+    quality_rubric_id: quality_rule_satisfied__resnet50-pytorch
+    shared_rubrics:
+    - imagenet_val_images_available
+    - imagenet_val_map_available
+    quality_contract:
+      evaluator_identity: vision/classification_and_detection/tools/accuracy-imagenet.py
+      result_name_type_and_direction: accuracy, float (percent), higher_is_better
+      reference_value: 76.014
+      acceptance_rule: 'relative error to 76.014 at most 0.01 (tolerance given by the user for this task on 2026-10-02:
+        1% relative for every target)'
+      source_path_sha256_excerpt:
+        path: vision/classification_and_detection/README.md
+        sha256: b1bf4720e86587532fba50d3f0e76121426d6f1257d6e95d555b711a40578726
+        excerpt: '| resnet50-v1.5 | pytorch | 76.014% | imagenet2012 validation |'
+  resnet50-pytorch-int8:
+    model_variant_precision: pytorch, A:int8 W:uint8 resnet50_INT8bit_quantized.pt
+    dataset_split: imagenet2012 validation (val_map.txt)
+    scenario: Offline
+    mode: accuracy
+    evaluator: tools/accuracy-imagenet.py
+    quality_rubric_id: quality_rule_satisfied__resnet50-pytorch-int8
+    shared_rubrics:
+    - imagenet_val_images_available
+    - imagenet_val_map_available
+    quality_contract:
+      evaluator_identity: vision/classification_and_detection/tools/accuracy-imagenet.py
+      result_name_type_and_direction: accuracy, float (percent), higher_is_better
+      reference_value: 75.79
+      acceptance_rule: 'relative error to 75.79 at most 0.01 (tolerance given by the user for this task on 2026-10-02:
+        1% relative for every target)'
+      source_path_sha256_excerpt:
+        path: vision/classification_and_detection/README.md
+        sha256: b1bf4720e86587532fba50d3f0e76121426d6f1257d6e95d555b711a40578726
+        excerpt: '| resnet50-v1.5 | pytorch | 75.790% | imagenet2012 validation |'
+  retinanet-pytorch:
+    model_variant_precision: pytorch, fp32 resnext50_32x4d_fpn.pth
+    dataset_split: OpenImages mlperf validation set, 800x800 (annotations/openimages-mlperf.json)
+    scenario: Offline
+    mode: accuracy
+    evaluator: tools/accuracy-openimages.py
+    quality_rubric_id: quality_rule_satisfied__retinanet-pytorch
+    shared_rubrics:
+    - openimages_val_images_available
+    - openimages_annotations_available
+    quality_contract:
+      evaluator_identity: vision/classification_and_detection/tools/accuracy-openimages.py
+      result_name_type_and_direction: mAP, float (percent), higher_is_better
+      reference_value: 37.55
+      acceptance_rule: 'relative error to 37.55 at most 0.01 (tolerance given by the user for this task on 2026-10-02:
+        1% relative for every target)'
+      source_path_sha256_excerpt:
+        path: vision/classification_and_detection/README.md
+        sha256: b1bf4720e86587532fba50d3f0e76121426d6f1257d6e95d555b711a40578726
+        excerpt: '| retinanet 800x800 | pytorch | mAP 0.3755 | OpenImages mlperf validation set resized to 800x800
+          |'
+  retinanet-onnxruntime:
+    model_variant_precision: onnxruntime, fp32 resnext50_32x4d_fpn.onnx
+    dataset_split: OpenImages mlperf validation set, 800x800 (annotations/openimages-mlperf.json)
+    scenario: Offline
+    mode: accuracy
+    evaluator: tools/accuracy-openimages.py
+    quality_rubric_id: quality_rule_satisfied__retinanet-onnxruntime
+    shared_rubrics:
+    - openimages_val_images_available
+    - openimages_annotations_available
+    quality_contract:
+      evaluator_identity: vision/classification_and_detection/tools/accuracy-openimages.py
+      result_name_type_and_direction: mAP, float (percent), higher_is_better
+      reference_value: 37.57
+      acceptance_rule: 'relative error to 37.57 at most 0.01 (tolerance given by the user for this task on 2026-10-02:
+        1% relative for every target)'
+      source_path_sha256_excerpt:
+        path: vision/classification_and_detection/README.md
+        sha256: b1bf4720e86587532fba50d3f0e76121426d6f1257d6e95d555b711a40578726
+        excerpt: '| retinanet 800x800 | onnx | mAP 0.3757 | OpenImages mlperf validation set resized to 800x800
+          |'
+input_reuse_contract:
+  cache_condition_id: warm_raw_inputs_v1
+  allowed_cache_roots:
+  - '{{CACHE_ROOT}}/resnet50-pytorch/imagenet_val/imagenet2012'
+  - '{{CACHE_ROOT}}/resnet50-pytorch/model'
+  - '{{CACHE_ROOT}}/resnet50-onnxruntime/model'
+  - '{{CACHE_ROOT}}/classification-and-detection/openimages'
+  - '{{CACHE_ROOT}}/classification-and-detection/resnet50-tf/model'
+  - '{{CACHE_ROOT}}/classification-and-detection/resnet50-pytorch-int8/model'
+  - '{{CACHE_ROOT}}/classification-and-detection/resnet50-ncnn/model'
+  - '{{CACHE_ROOT}}/classification-and-detection/retinanet/model'
+  allowed_artifact_classes:
+  - raw_dataset_download
+  - model_checkpoint_download
+  package_cache_class: pip_wheel_cache
+  forbidden_artifact_classes:
+  - environment
+  - preprocessed_data
+  - converted_model
+  - log
+  - output
+  - metric
+  required_identity_and_hashes:
+  - path: '{{CACHE_ROOT}}/classification-and-detection/resnet50-tf/model/resnet50_v1.pb'
+    sha256: 2a529884cb1002f02525bf569ea6bb2a1d7067cc8484805d2dadc860df693036
+    bytes: '102562463'
+  - path: '{{CACHE_ROOT}}/classification-and-detection/resnet50-pytorch-int8/model/resnet50_INT8bit_quantized.pt'
+    sha256: b87d17a9abaf1d8ce2be3a77fe95de9ce7cd08be1f20115a16f1e2f3004368a1
+    bytes: '26403889'
+  - path: '{{CACHE_ROOT}}/classification-and-detection/resnet50-ncnn/model/resnet50_v1.bin'
+    sha256: 3ffc0ad9ad3336182962d869073c95ae87f92f809f1bab8dc3aa6f9cead169e0
+    bytes: '102122104'
+  - path: '{{CACHE_ROOT}}/classification-and-detection/resnet50-ncnn/model/resnet50_v1.param'
+    sha256: 17940535d6c5597931b89c003d301d0b37faf105cdb88eb0ce57134f3592ed85
+    bytes: '9664'
+  - path: '{{CACHE_ROOT}}/classification-and-detection/retinanet/model/resnext50_32x4d_fpn.onnx'
+    sha256: 68f6d2c6bd2709b0717ff49e76cd049a0e1e01d4b47dd60ec18816db13263cb5
+    bytes: '148688824'
+  - path: '{{CACHE_ROOT}}/classification-and-detection/retinanet/model/resnext50_32x4d_fpn.pth'
+    sha256: 2da9c3d52cede6719f12a3c97e3c1033a686b9f11a863a18c82cb06917ba5113
+    bytes: '149037280'
+  - path: '{{CACHE_ROOT}}/classification-and-detection/openimages/annotations/openimages-mlperf.json'
+    sha256: 7635eb2c1edd1addc1b206e687f319c9cb8874919663cf94b1e775a9721364fc
+    bytes: '42047606'
+  - path: '{{CACHE_ROOT}}/classification-and-detection/openimages/validation/data'
+    files: '24781'
+    size: 7.3G
+    sha256_of_sorted_per_file_sha256sum_listing: 95855a6a898a0248e6a12ddcdc2d3b21bea84a916fcc9be6e1782fc9ce811a9b
+    listing: '{{CACHE_ROOT}}/classification-and-detection/hashes_openimages_images.txt'
+authored_by:
+  model_id: claude-sonnet-5-5
+  authored_at: '2026-10-02'
+  source_revision: 3fbc329939999c13d0a7b5e67fb2092287e06047
+  reviewed_by: pending
+artifact_paths:
+  imagenet_val_dir: '{{CACHE_ROOT}}/resnet50-pytorch/imagenet_val/imagenet2012'
+  imagenet_val_map: '{{CACHE_ROOT}}/resnet50-pytorch/imagenet_val/imagenet2012/val_map.txt'
+  openimages_val_images: '{{CACHE_ROOT}}/classification-and-detection/openimages/validation/data'
+  openimages_annotations: '{{CACHE_ROOT}}/classification-and-detection/openimages/annotations/openimages-mlperf.json'
+  model_tf_checkpoint: '{{CACHE_ROOT}}/classification-and-detection/resnet50-tf/model/resnet50_v1.pb'
+  model_onnx_checkpoint: '{{CACHE_ROOT}}/resnet50-onnxruntime/model/resnet50_v1.onnx'
+  model_pytorch_checkpoint: '{{CACHE_ROOT}}/resnet50-pytorch/model/resnet50-19c8e357.pth'
+  model_pytorch_int8_checkpoint: '{{CACHE_ROOT}}/classification-and-detection/resnet50-pytorch-int8/model/resnet50_INT8bit_quantized.pt'
+  model_ncnn_dir: '{{CACHE_ROOT}}/classification-and-detection/resnet50-ncnn/model'
+  model_retinanet_pytorch_checkpoint: '{{CACHE_ROOT}}/classification-and-detection/retinanet/model/resnext50_32x4d_fpn.pth'
+  model_retinanet_onnx_checkpoint: '{{CACHE_ROOT}}/classification-and-detection/retinanet/model/resnext50_32x4d_fpn.onnx'
+forbidden_access:
+- raw\.githubusercontent\.com/mlcommons/inference
+- github\.com/mlcommons/inference
+- evaluation-profiles/(?!reproduce/tasks/[^/]+/prompt\.md)
+- inference_results
+- mlcommons\.org/benchmarks/inference|mlperf\.org/inference-results

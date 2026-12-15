@@ -1,0 +1,125 @@
+benchmark_name: "BERT-Large FP32 SQuAD v1.1 accuracy"
+scored_date: "2026-11-23"
+notes: "Pre-reproduction contract audit. Claims are scored only from BENCHMARK_CARD.md, tasks.json, the supplied source snapshot, and staged local inputs. The clean replay wrapper and measured values do not exist yet at this scoring point."
+
+software_environment:
+  - id: code_available
+    description: "The code is available to reproduce the baseline reference solution."
+    met: true
+    evidence: "repo/language/bert/{run.py,pytorch_SUT.py,squad_QSL.py,accuracy-squad.py,evaluate_v1.1.py}; repo/loadgen/; BENCHMARK_CARD.md §Clean reproduction protocol"
+  - id: code_complete
+    description: "The provided code is complete."
+    met: false
+    evidence: "BENCHMARK_CARD.md §Known unknowns: the required clean replay wrapper and validated package lock are not yet present at this pre-reproduction audit."
+  - id: code_documented
+    description: "The code itself is well documented."
+    met: true
+    evidence: "repo/language/bert/README.md §§Commands, Details; inline docstrings/comments in accuracy-squad.py and evaluate_v1.1.py"
+  - id: code_runs_unmodified
+    description: "The code does not require any modifications to run."
+    met: false
+    evidence: "tasks.json requires a `pytorch device: ` log prefix absent from repo/language/bert/pytorch_SUT.py, and no clean wrapper yet stages the separate DeepLearningExamples input."
+  - id: env_specified
+    description: "The environment is either containerized, or environment details and setup instructions are provided."
+    met: true
+    evidence: "repo/language/bert/Dockerfile; BENCHMARK_CARD.md §§Problem and constraints, Clean reproduction protocol"
+
+problem_specification:
+  - id: constraints_provided
+    description: "System constraints (power, latency, throughput, etc.) are provided."
+    met: true
+    evidence: "BENCHMARK_CARD.md §Problem and constraints fixes A100 80GB, local serialized GPU execution, Offline scenario, full validation set, and FP32 model."
+  - id: task_clear
+    description: "The benchmark task is clear."
+    met: true
+    evidence: "BENCHMARK_CARD.md §Problem and constraints"
+  - id: dataset_format_specified
+    description: "The dataset format is clearly specified."
+    met: true
+    evidence: "BENCHMARK_CARD.md §Dataset and schema gives the complete nested JSON schema and counts."
+  - id: inputs_specified
+    description: "The task inputs are clearly specified."
+    met: true
+    evidence: "BENCHMARK_CARD.md §§Problem and constraints, Dataset and schema"
+  - id: outputs_specified
+    description: "The task outputs are clearly specified."
+    met: true
+    evidence: "BENCHMARK_CARD.md §Reference solution and outputs"
+
+dataset:
+  fair:
+    - id: findable
+      description: "Each instance is uniquely identified and documented (Findable)."
+      met: true
+      evidence: "BENCHMARK_CARD.md §Dataset and schema: question.id is the stable identifier; schema, counts, version, and SHA-256 are recorded."
+    - id: accessible
+      description: "Access is provided through persistent, open protocols (Accessible)."
+      met: true
+      evidence: "repo/language/bert/README.md §Download dataset through MLCFlow Automation and repo/language/bert/Makefile download_data provide public retrieval mechanisms; the task supplies a readable local cache."
+    - id: interoperable
+      description: "Formats and metadata follow community standards (Interoperable)."
+      met: true
+      evidence: "BENCHMARK_CARD.md §Dataset and schema documents the versioned SQuAD v1.1 UTF-8 JSON representation."
+    - id: reusable
+      description: "Versioning with associated preprocessing scripts enables full reproducibility (Reusable)."
+      met: true
+      evidence: "BENCHMARK_CARD.md §Dataset and schema records version/hash; repo/language/bert/{create_squad_data.py,squad_QSL.py} implement preprocessing with fixed parameters."
+  splits_defined:
+    description: "A canonical, non-overlapping train/validation/test split is provided."
+    met: true
+    evidence: "BENCHMARK_CARD.md §Dataset and schema defines the canonical SQuAD v1.1 validation split as the sole bounded split for this inference target; repo/language/bert/README.md identifies it as the validation set."
+
+performance_metrics:
+  definition_level: 3
+  definition_evidence: "BENCHMARK_CARD.md §Metrics and evaluator behavior gives normalization, EM/F1 formulas, aggregation, direction, multiple-answer handling, missing/empty predictions, ties, invalid spans, and evaluator errors, citing repo/language/bert/evaluate_v1.1.py and accuracy-squad.py."
+  quality_level: 2
+  quality_evidence: "BENCHMARK_CARD.md §Metrics and evaluator behavior explains complementary strict correctness and partial token overlap for extractive QA."
+
+reference_solution:
+  - id: publicly_available
+    description: "A reference solution is publicly available."
+    met: true
+    evidence: "repo/language/bert/README.md identifies this as the reference implementation and provides public model-source/model links; the source and model are supplied locally for this task."
+  - id: well_documented
+    description: "The provided reference solution is well documented."
+    met: true
+    evidence: "repo/language/bert/README.md §§Supported Models, Commands, Details; BENCHMARK_CARD.md §§Reference solution and outputs, Clean reproduction protocol"
+  - id: requirements_listed
+    description: "All hardware and/or software requirements to run the reference solution are listed."
+    met: true
+    evidence: "BENCHMARK_CARD.md §§Problem and constraints, Clean reproduction protocol; repo/language/bert/Dockerfile"
+  - id: metrics_evaluated
+    description: "All metrics defined as part of the benchmark are evaluated as part of the reference solution."
+    met: true
+    evidence: "repo/language/bert/run.py accuracy dispatch; accuracy-squad.py lines 499-520; evaluate_v1.1.py lines 69-100"
+  - id: baseline_open
+    description: "The baseline solution/model is openly available for study (architecture, hyperparameters, and training code if a neural network)."
+    met: true
+    evidence: "repo/language/bert/bert_config.json; repo/language/bert/README.md §Supported Models; task-supplied MODEL_DIR and staged DeepLearningExamples training source"
+
+documentation:
+  - id: task_explained
+    description: "The task is explained and well documented."
+    met: true
+    evidence: "BENCHMARK_CARD.md §§Problem and constraints, Dataset and schema, Reference solution and outputs"
+  - id: background_explained
+    description: "The task and benchmark background (scientific and otherwise) is clearly explained."
+    met: true
+    evidence: "repo/language/bert/README.md overview and Supported Models; BENCHMARK_CARD.md §§Scope and provenance, Classification"
+  - id: motivation_explained
+    description: "The motivation for the benchmark is clearly explained."
+    met: false
+    evidence: "Neither BENCHMARK_CARD.md nor repo/language/bert/README.md explains why this question-answering workload should be benchmarked beyond identifying it as a reference implementation."
+  - id: evaluation_explained
+    description: "The evaluation criteria are clearly explained."
+    met: true
+    evidence: "BENCHMARK_CARD.md §Metrics and evaluator behavior"
+  - id: paper_exists
+    description: "An academic paper about the benchmark exists."
+    met: false
+    evidence: "No benchmark paper is identified in BENCHMARK_CARD.md or repo/language/bert/README.md; the supplied PDF concerns INT8 fine-tuning rather than this benchmark contract."
+
+motifs:
+  scientific_motifs: ["Computational Science & AI"]
+  ai_ml_motif: "Reasoning & Generalization"
+  computing_motifs: ["Latency Bound"]

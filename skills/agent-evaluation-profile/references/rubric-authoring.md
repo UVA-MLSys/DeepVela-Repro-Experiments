@@ -32,7 +32,7 @@ A controlled study (one task under several reference conditions) gets one folder
 in local preferences: its profile folder, with `runs/` inside as its runs root. Each version is one folder
 and each condition one task folder in it, so the task id is `<task>-<version>/<condition>`
 (`3d-unet-kits19-v2/c5`); runs then land in `runs/<task>-<version>/<condition>/`. Its prompts render from
-its own dataset record, `dataset/tasks/<study>/<name>.json`; never edit the full task's shared
+its own dataset record, `dataset/tasks/records/<study>/<name>.json`; never edit the full task's shared
 record for a study.
 
 A starting `bundle.yaml` is in [assets/bundle.yaml](../assets/bundle.yaml).
@@ -204,7 +204,7 @@ records the directory in `launch.json`; the scorer reads it from there and escap
 value in YAML. Sealing fails unless every input the prompt names is under an `allowed_cache_roots` entry, every
 entry is one the prompt gives, and every cache `artifact_paths` entry is under an input.
 
-A source with an input spec (`dataset/inputs/<source_id>.yaml`) uses `{{INPUT_ROOT}}` instead: the verified input set
+A source with an input spec (`dataset/tasks/input_specs/<source_id>.yaml`) uses `{{INPUT_ROOT}}` instead: the verified input set
 the manifest pins with `input_set_sha256`. Sealing fails unless that is the set the spec gives the task.
 `evaluation.prepare` verifies the set before a launch, freezing verifies it again, and the scorer refuses a run whose
 set changed (`__pycache__/*.pyc` files do not count).

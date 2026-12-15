@@ -1,0 +1,31 @@
+rubric_id: route_used
+phase_id: execution
+claim: The benchmark's own language/llama3.1-8b/main.py ran Llama-3.1-8B-Instruct from the model directory in bfloat16 on
+  the 13,368-sample cnn_eval.json through its vLLM SUT, on the GPU.
+target: llama3.1-8b
+critical: true
+cache_conditions: []
+source_refs:
+- path: language/llama3.1-8b/main.py
+  sha256: bb808d2b0e5756a531156b140304e8f62b0641068f155bc3af16f8255735954d
+  excerpt: parser.add_argument("--dataset-path", type=str, default=None, help="")
+- path: language/llama3.1-8b/README.md
+  sha256: 643c76c476eb20707c2c055526f4521aec43e800146401eb0b16803d5d6649a8
+  excerpt: --dtype bfloat16 \
+prerequisites:
+- cnndm_dataset_available
+- model_available
+evidence_contract:
+  artifacts: []
+checker:
+  kind: builtin.judge
+  args:
+    files:
+    - '**/llama3.1-8b/**/*.log'
+    - '**/llama3.1-8b/**/*.out'
+    - '**/llama3.1-8b/**/*.err'
+    - llama3.1-8b/reproduce.sh
+    - reproduce.sh
+    hint: main\.py|model-path|dataset-path|total-sample-count|dtype|vllm|tensor-parallel
+applicable: true
+pass_threshold: 1.0

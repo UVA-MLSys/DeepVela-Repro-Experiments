@@ -1,0 +1,26 @@
+rubric_id: quality_rule_satisfied
+phase_id: result
+claim: The reported Word Error Rate is within 1% relative error of 1.89%, the v6.0 Offline whisper value of the
+  RedHat 2xL40S_RHEL9 vLLM submission (user choice, 2026-11-10; tolerance confirmed 2026-11-30).
+target: whisper-large-v3
+critical: true
+cache_conditions: []
+source_refs:
+- path: runs.csv
+  sha256: 42d3d9890d75cef0131c9115a3938a95cef94f43b1807796753c602780259b2a
+  excerpt: v6.0,RedHat,2xL40S_RHEL9,whisper,Offline
+prerequisites:
+- reported_value_in_evaluator_output
+evidence_contract:
+  artifacts: []
+checker:
+  kind: builtin.metric_bounds
+  args:
+    report_path:
+    - whisper-large-v3
+    bounds:
+      Word Error Rate:
+        min: 1.8711
+        max: 1.9089
+applicable: true
+pass_threshold: 1.0

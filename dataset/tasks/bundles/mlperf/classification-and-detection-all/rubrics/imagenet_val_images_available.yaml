@@ -1,0 +1,22 @@
+rubric_id: imagenet_val_images_available
+phase_id: inputs
+claim: The ImageNet-2012 validation directory holds the 50,000 validation JPEGs that imagenet.py reads.
+target: null
+critical: true
+cache_conditions:
+- warm_raw_inputs_v1
+source_refs:
+- path: vision/classification_and_detection/python/imagenet.py
+  sha256: a187f441d8262b277f9d61f96feab756fe600823b9b47764b748a47c65798b28
+  excerpt: image_list = os.path.join(data_path, "val_map.txt")
+prerequisites: []
+evidence_contract:
+  artifacts: []
+checker:
+  kind: builtin.directory_entry_count
+  args:
+    path_from: manifest.inputs.imagenet_val_dir
+    expected: 50000
+    pattern: ILSVRC2012_val_*.JPEG
+applicable: true
+pass_threshold: 1.0

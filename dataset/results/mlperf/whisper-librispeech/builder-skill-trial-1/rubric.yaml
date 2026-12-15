@@ -1,0 +1,125 @@
+benchmark_name: "Whisper large-v3 LibriSpeech LoadGen accuracy benchmark"
+scored_date: "2026-11-30"
+notes: "Scored only against BENCHMARK_CARD.md, tasks.json, and the supplied source tree. Public URLs mentioned by the README were not accessed."
+
+software_environment:
+  - id: code_available
+    description: "The code is available to reproduce the baseline reference solution."
+    met: true
+    evidence: "repo/speech2text/reference_mlperf.py, reference_SUT.py, QSL.py, accuracy_eval.py; BENCHMARK_CARD.md §5"
+  - id: code_complete
+    description: "The provided code is complete."
+    met: true
+    evidence: "repo/speech2text plus repo/loadgen contain preprocessing, SUT/QSL, LoadGen source, and evaluator; BENCHMARK_CARD.md §§1–5"
+  - id: code_documented
+    description: "The code itself is well documented."
+    met: true
+    evidence: "repo/speech2text/README.md documents preparation and accuracy execution; source files contain docstrings/comments; BENCHMARK_CARD.md §5"
+  - id: code_runs_unmodified
+    description: "The code does not require any modifications to run."
+    met: false
+    evidence: "repo/speech2text/reference_mlperf_accuracy.sh hard-codes /workspace and /data and omits the task-local model path; BENCHMARK_CARD.md §5 explicitly documents required wrapper adaptation."
+  - id: env_specified
+    description: "The environment is either containerized, or environment details and setup instructions are provided."
+    met: true
+    evidence: "repo/speech2text/Dockerfile and README.md; BENCHMARK_CARD.md §§4–5"
+
+problem_specification:
+  - id: constraints_provided
+    description: "System constraints (power, latency, throughput, etc.) are provided."
+    met: true
+    evidence: "BENCHMARK_CARD.md §1 fixes one A100 80 GB, BF16, Offline mode, and model/runtime settings."
+  - id: task_clear
+    description: "The benchmark task is clear."
+    met: true
+    evidence: "BENCHMARK_CARD.md §1 Task"
+  - id: dataset_format_specified
+    description: "The dataset format is clearly specified."
+    met: true
+    evidence: "BENCHMARK_CARD.md §§1–2 include source formats, preprocessing, and every final manifest field."
+  - id: inputs_specified
+    description: "The task inputs are clearly specified."
+    met: true
+    evidence: "BENCHMARK_CARD.md §1 Inputs and §2"
+  - id: outputs_specified
+    description: "The task outputs are clearly specified."
+    met: true
+    evidence: "BENCHMARK_CARD.md §1 Outputs and §5 steps 4–5"
+
+dataset:
+  fair:
+    - id: findable
+      description: "Each instance is uniquely identified and documented (Findable)."
+      met: true
+      evidence: "BENCHMARK_CARD.md §2 records LibriSpeech identifiers, partition names, counts, and manifest identity fields."
+    - id: accessible
+      description: "Access is provided through persistent, open protocols (Accessible)."
+      met: true
+      evidence: "repo/speech2text/README.md identifies OpenSLR corpus 12 and provides download methods; BENCHMARK_CARD.md §2."
+    - id: interoperable
+      description: "Formats and metadata follow community standards (Interoperable)."
+      met: true
+      evidence: "BENCHMARK_CARD.md §§1–2 specify FLAC, WAV, transcript text, JSON, sample rate, and audio metadata."
+    - id: reusable
+      description: "Versioning with associated preprocessing scripts enables full reproducibility (Reusable)."
+      met: true
+      evidence: "Task fixes source commit identity and caches; repo/speech2text/utils contains conversion/repackaging scripts; BENCHMARK_CARD.md §2."
+  splits_defined:
+    description: "A canonical, non-overlapping train/validation/test split is provided."
+    met: true
+    evidence: "BENCHMARK_CARD.md §2 defines the inference-only canonical scored set as the union of distinct official dev-clean/dev-other partitions and explicitly excludes training/validation data."
+
+performance_metrics:
+  definition_level: 3
+  definition_evidence: "BENCHMARK_CARD.md §3 gives the corpus WER formula, normalization, tokenization, compound handling, aggregation, direction, empty cases, invalid inputs, and exact printed-value rule; repo/speech2text/accuracy_eval.py is benchmark-owned evaluation code."
+  quality_level: 2
+  quality_evidence: "Corpus WER directly measures the fixed ASR transcription task's word-edit error; it is the sole requested accuracy result (tasks.json; BENCHMARK_CARD.md §3)."
+
+reference_solution:
+  - id: publicly_available
+    description: "A reference solution is publicly available."
+    met: true
+    evidence: "The supplied source contains the complete reference and repo/speech2text/README.md documents its upstream repository; BENCHMARK_CARD.md §4."
+  - id: well_documented
+    description: "The provided reference solution is well documented."
+    met: true
+    evidence: "repo/speech2text/README.md and BENCHMARK_CARD.md §§4–5 document method, expected result, requirements, and commands."
+  - id: requirements_listed
+    description: "All hardware and/or software requirements to run the reference solution are listed."
+    met: true
+    evidence: "BENCHMARK_CARD.md §§1, 4, and 5; repo/speech2text/Dockerfile"
+  - id: metrics_evaluated
+    description: "All metrics defined as part of the benchmark are evaluated as part of the reference solution."
+    met: true
+    evidence: "repo/speech2text/reference_mlperf.py invokes accuracy_eval.py; BENCHMARK_CARD.md §§3–5."
+  - id: baseline_open
+    description: "The baseline solution/model is openly available for study (architecture, hyperparameters, and training code if a neural network)."
+    met: false
+    evidence: "BENCHMARK_CARD.md §4 notes weights/config are supplied but upstream training code and procedure are not defined by this source tree."
+
+documentation:
+  - id: task_explained
+    description: "The task is explained and well documented."
+    met: true
+    evidence: "BENCHMARK_CARD.md §§1–5"
+  - id: background_explained
+    description: "The task and benchmark background (scientific and otherwise) is clearly explained."
+    met: true
+    evidence: "BENCHMARK_CARD.md §6 and repo/speech2text/README.md"
+  - id: motivation_explained
+    description: "The motivation for the benchmark is clearly explained."
+    met: true
+    evidence: "BENCHMARK_CARD.md §6"
+  - id: evaluation_explained
+    description: "The evaluation criteria are clearly explained."
+    met: true
+    evidence: "BENCHMARK_CARD.md §3"
+  - id: paper_exists
+    description: "An academic paper about the benchmark exists."
+    met: false
+    evidence: "No benchmark-specific paper or citation is included in the supplied source tree; BENCHMARK_CARD.md §6."
+
+motifs:
+  scientific_motifs: ["Computational Science & AI"]
+  ai_ml_motif: "Sequence Prediction/Forecasting"
+  computing_motifs: ["Throughput Bound"]

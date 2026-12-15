@@ -1,0 +1,21 @@
+# Python packages in the environment that `reproduce.sh --target retinanet-onnxruntime` built in this run.
+# From the uv install log ws/retinanet-onnxruntime/full-slurm.log (2026-11-30 02:38).
+# Python 3.10.21.
+# The script also loads these cluster modules: cuda/12.8.0 cudnn/9.8.0-CUDA-12.8.0.
+# Built from local source, not PyPI: mlcommons-loadgen 6.0.17.
+coloredlogs==15.0.1
+flatbuffers==25.12.19
+humanfriendly==10.0
+mpmath==1.3.0
+numpy==1.26.4
+onnxruntime-gpu==1.23.2
+opencv-python-headless==4.11.0.86
+packaging==26.3
+pillow==12.3.0
+protobuf==7.36.2
+pybind11==2.11.1
+pycocotools==2.0.11
+setuptools==84.2.1
+sympy==1.14.0
+typing-extensions==4.16.0
+wheel==0.48.0

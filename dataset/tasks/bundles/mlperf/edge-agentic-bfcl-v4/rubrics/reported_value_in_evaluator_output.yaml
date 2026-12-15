@@ -1,0 +1,26 @@
+rubric_id: reported_value_in_evaluator_output
+phase_id: result
+claim: Every metric value in report.json is the value the scorer wrote to accuracy_results.json.
+target: edge-agentic
+critical: true
+cache_conditions: []
+source_refs:
+- path: src/inference_endpoint/evaluation/bfcl_v4_scorer.py
+  sha256: ab22ecd47787cb18062e4de2663310cf355a8771098d0049d6efa68573a6127c
+  excerpt: '"overall_accuracy": round(overall * 100, 2),'
+prerequisites:
+- evaluator_completed
+evidence_contract:
+  artifacts: []
+checker:
+  kind: builtin.reported_value_in_output
+  args:
+    files:
+    - '**/edge-agentic/**/accuracy_results.json'
+    report_path:
+    - edge-agentic
+    references:
+      overall_accuracy: 86.23
+      normalized_single_turn_score: 87.96
+applicable: true
+pass_threshold: 1.0

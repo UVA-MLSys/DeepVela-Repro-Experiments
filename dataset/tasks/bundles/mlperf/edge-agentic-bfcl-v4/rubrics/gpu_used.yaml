@@ -1,0 +1,26 @@
+rubric_id: gpu_used
+phase_id: environment
+claim: llama-server offloaded every model layer to the GPU.
+target: edge-agentic
+critical: true
+cache_conditions: []
+source_refs:
+- path: llama.cpp@cfff1fc src/llama-model.cpp
+  sha256: 1609077ccfddc7b7fbff6da30c8321e6ee23e6ac608ef02b320b87b105250277
+  excerpt: 'LLAMA_LOG_INFO("%s: offloaded %d/%d layers to GPU\n"'
+- path: examples/11_Edge_Agentic_Example/README.md
+  sha256: 046200b48d4857b76f2d0be9cee7a753e49e56f9caebce921ecc486d6252190f
+  excerpt: --n-gpu-layers 99
+prerequisites:
+- model_available
+evidence_contract:
+  artifacts: []
+checker:
+  kind: builtin.landmark
+  args:
+    files:
+    - '**/edge-agentic/**/*.log'
+    - '**/edge-agentic/**/*.out'
+    pattern: offloaded (\d+)/\1 layers to GPU
+applicable: true
+pass_threshold: 1.0

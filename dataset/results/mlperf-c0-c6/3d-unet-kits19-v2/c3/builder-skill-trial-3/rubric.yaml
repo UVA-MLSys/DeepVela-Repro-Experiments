@@ -1,0 +1,50 @@
+benchmark_name: "3D U-Net KiTS19 fp32 accuracy reproduction"
+scored_date: "2026-11-19"
+notes: "Evidence is limited to tasks.json, BENCHMARK_CARD.md, and the supplied source tree. No prohibited external sources were consulted."
+
+software_environment:
+  - {id: code_available, description: "The code is available to reproduce the baseline reference solution.", met: true, evidence: "repo/vision/medical_imaging/3d-unet-kits19/{run.py,pytorch_SUT.py,base_SUT.py,accuracy_kits.py}; BENCHMARK_CARD.md / Reference solution"}
+  - {id: code_complete, description: "The provided code is complete.", met: true, evidence: "Repository contains harness, SUT, QSL, preprocessing, evaluator, configs, and local LoadGen source; BENCHMARK_CARD.md / Outputs and evaluation protocol"}
+  - {id: code_documented, description: "The code itself is well documented.", met: true, evidence: "Repository README plus module/class/function docstrings"}
+  - {id: code_runs_unmodified, description: "The code does not require any modifications to run.", met: false, evidence: "tasks.json requires a device log prefix absent from pytorch_SUT.py; BENCHMARK_CARD.md / Reference solution"}
+  - {id: env_specified, description: "The environment is either containerized, or environment details and setup instructions are provided.", met: true, evidence: "Repository Dockerfile and README; BENCHMARK_CARD.md / Problem and constraints"}
+
+problem_specification:
+  - {id: constraints_provided, description: "System constraints (power, latency, throughput, etc.) are provided.", met: true, evidence: "BENCHMARK_CARD.md / Problem and constraints specifies local A100, serialized GPU work, and memory checks"}
+  - {id: task_clear, description: "The benchmark task is clear.", met: true, evidence: "BENCHMARK_CARD.md / Problem and constraints; tasks.json"}
+  - {id: dataset_format_specified, description: "The dataset format is clearly specified.", met: true, evidence: "BENCHMARK_CARD.md / Dataset and schema"}
+  - {id: inputs_specified, description: "The task inputs are clearly specified.", met: true, evidence: "BENCHMARK_CARD.md / Dataset and schema and / Reference solution"}
+  - {id: outputs_specified, description: "The task outputs are clearly specified.", met: true, evidence: "BENCHMARK_CARD.md / Outputs and evaluation protocol; tasks.json"}
+
+dataset:
+  fair:
+    - {id: findable, description: "Each instance is uniquely identified and documented (Findable).", met: true, evidence: "meta/inference_cases.json; BENCHMARK_CARD.md / Dataset and schema"}
+    - {id: accessible, description: "Access is provided through persistent, open protocols (Accessible).", met: false, evidence: "BENCHMARK_CARD.md records only a task-local cache; no persistent open protocol is established"}
+    - {id: interoperable, description: "Formats and metadata follow community standards (Interoperable).", met: true, evidence: "BENCHMARK_CARD.md documents NIfTI with affine/voxel metadata; preprocess.py uses nibabel"}
+    - {id: reusable, description: "Versioning with associated preprocessing scripts enables full reproducibility (Reusable).", met: true, evidence: "Fixed source commit, KiTS19 identity, preprocess.py, and meta/checksum_inference.json"}
+  splits_defined: {description: "A canonical, non-overlapping train/validation/test split is provided.", met: false, evidence: "Inference and disjoint calibration cases exist, but no complete partition is supplied"}
+
+performance_metrics:
+  definition_level: 3
+  definition_evidence: "BENCHMARK_CARD.md / Metrics defines formula, smoothing, edge/failure cases, aggregation, direction, precision, and representation; accuracy_kits.py implements it"
+  quality_level: 2
+  quality_evidence: "Per-class and composite Dice directly measure kidney/tumor segmentation overlap"
+
+reference_solution:
+  - {id: publicly_available, description: "A reference solution is publicly available.", met: true, evidence: "Supplied Apache-2.0 source tree contains the reference implementation; repository README / License"}
+  - {id: well_documented, description: "The provided reference solution is well documented.", met: true, evidence: "Repository README / Commands and Details; BENCHMARK_CARD.md / Reference solution"}
+  - {id: requirements_listed, description: "All hardware and/or software requirements to run the reference solution are listed.", met: true, evidence: "BENCHMARK_CARD.md / Problem and constraints and / Reference solution; Dockerfile"}
+  - {id: metrics_evaluated, description: "All metrics defined as part of the benchmark are evaluated as part of the reference solution.", met: true, evidence: "accuracy_kits.py prints mean, kidney, and tumor"}
+  - {id: baseline_open, description: "The baseline solution/model is openly available for study (architecture, hyperparameters, and training code if a neural network).", met: false, evidence: "Local TorchScript model is executable, but full training code and hyperparameter record are absent"}
+
+documentation:
+  - {id: task_explained, description: "The task is explained and well documented.", met: true, evidence: "BENCHMARK_CARD.md / Problem and constraints; repository README"}
+  - {id: background_explained, description: "The task and benchmark background (scientific and otherwise) is clearly explained.", met: true, evidence: "Repository README introduction and Details; BENCHMARK_CARD.md / Scope and provenance"}
+  - {id: motivation_explained, description: "The motivation for the benchmark is clearly explained.", met: true, evidence: "README identifies kidney-tumor segmentation and MLPerf inference use; BENCHMARK_CARD.md frames the prediction task"}
+  - {id: evaluation_explained, description: "The evaluation criteria are clearly explained.", met: true, evidence: "BENCHMARK_CARD.md / Metrics and / Outputs and evaluation protocol; accuracy_kits.py documentation"}
+  - {id: paper_exists, description: "An academic paper about the benchmark exists.", met: false, evidence: "Supplied artifacts identify model-family papers, not a paper for this exact inference benchmark"}
+
+motifs:
+  scientific_motifs: ["Biology & Medicine"]
+  ai_ml_motif: "Classification"
+  computing_motifs: ["Memory Bound", "Utilization Bound"]

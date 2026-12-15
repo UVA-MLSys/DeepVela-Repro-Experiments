@@ -36,7 +36,7 @@ def test_every_answered_source_renders_every_task_with_its_record():
                                      for t in source.tasks]
         assert not any(t.task_prompt in text for t in source.tasks)  # per-target fields only in tasks.json
         rendered += 1
-    assert rendered == 18  # every shipped record whose policy is answered
+    assert rendered == 16  # every shipped record whose policy is answered
 
 
 def test_every_condition_of_a_source_with_input_sets_names_its_inputs_alike():

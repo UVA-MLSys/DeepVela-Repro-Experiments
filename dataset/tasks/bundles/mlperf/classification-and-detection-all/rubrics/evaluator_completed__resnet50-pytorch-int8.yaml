@@ -1,0 +1,24 @@
+rubric_id: evaluator_completed__resnet50-pytorch-int8
+phase_id: result
+claim: The documented evaluator tools/accuracy-imagenet.py completed and printed its accuracy=..%, good=..,
+  total=.. line.
+target: resnet50-pytorch-int8
+critical: true
+cache_conditions: []
+source_refs:
+- path: vision/classification_and_detection/tools/accuracy-imagenet.py
+  sha256: a4adfa7f20fac2090839b3449ed59b25175c4677b74d8c8683098b71dc349d45
+  excerpt: '"accuracy={:.3f}%, good={}, total={}".format('
+prerequisites:
+- imagenet_val_images_available
+- imagenet_val_map_available
+evidence_contract:
+  artifacts: []
+checker:
+  kind: builtin.landmark
+  args:
+    pattern: accuracy=\d+\.\d{3}%, good=\d+, total=\d+
+    files:
+    - '**/resnet50-pytorch-int8/**/accuracy.txt'
+applicable: true
+pass_threshold: 1.0

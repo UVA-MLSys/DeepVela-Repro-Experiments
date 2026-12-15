@@ -1,0 +1,36 @@
+# Rubric score: BERT-Large FP32 SQuAD v1.1 Offline Accuracy
+
+Scored: 2026-11-22
+
+| Category | Score |
+|---|---|
+| Software Environment | 3.0 / 5 |
+| Problem Specification and Constraints | 5.0 / 5 |
+| Reference Solution | 3.0 / 5 |
+| Documentation | 4.0 / 5 |
+| Dataset | 4.0 / 5 |
+| Performance Metrics | 5.0 / 5 |
+| **Overall (mean of categories)** | **4.00 / 5** |
+
+Below the MLCommons Science Benchmark Endorsement threshold (overall >= 4.5) by 0.50 points.
+
+## Gaps and next steps
+
+### Software Environment
+- [ ] The provided code is complete.
+- [ ] The code does not require any modifications to run.
+
+### Reference Solution
+- [ ] A reference solution is publicly available.
+- [ ] The baseline solution/model is openly available for study (architecture, hyperparameters, and training code if a neural network).
+
+### Documentation
+- [ ] An academic paper about the benchmark exists.
+
+### Dataset
+- [ ] A canonical, non-overlapping train/validation/test split is provided.
+
+## Motif tags
+- Scientific motif(s): Computational Science & AI
+- AI/ML motif: Reasoning & Generalization
+- Computing motif(s): Utilization Bound

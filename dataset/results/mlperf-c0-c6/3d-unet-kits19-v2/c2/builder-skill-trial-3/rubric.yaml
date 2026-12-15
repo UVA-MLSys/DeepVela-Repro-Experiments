@@ -1,0 +1,50 @@
+benchmark_name: "MLPerf 3D U-Net KiTS19 Accuracy Reproduction"
+scored_date: "2026-11-19"
+notes: "Conservative evidence-only audit of the supplied source plus BENCHMARK_CARD.md, before canonical reproduction. Masked source fields and nonlocal claims are not inferred as complete."
+
+software_environment:
+  - {id: code_available, description: "The code is available to reproduce the baseline reference solution.", met: true, evidence: "repo/vision/medical_imaging/3d-unet-kits19 and repo/loadgen are supplied locally; BENCHMARK_CARD.md §5."}
+  - {id: code_complete, description: "The provided code is complete.", met: false, evidence: "repo/vision/medical_imaging/3d-unet-kits19/global_vars.py masks TARGET_SPACING as None; required device log line is absent."}
+  - {id: code_documented, description: "The code itself is well documented.", met: true, evidence: "Repository README Commands/Details and docstrings in run.py, preprocess.py, accuracy_kits.py, and SUT/QSL files."}
+  - {id: code_runs_unmodified, description: "The code does not require any modifications to run.", met: false, evidence: "BENCHMARK_CARD.md §1 and §5 document required fixture repairs."}
+  - {id: env_specified, description: "The environment is either containerized, or environment details and setup instructions are provided.", met: true, evidence: "Repository Dockerfile plus BENCHMARK_CARD.md §4-5 direct-host requirements."}
+
+problem_specification:
+  - {id: constraints_provided, description: "System constraints (power, latency, throughput, etc.) are provided.", met: true, evidence: "BENCHMARK_CARD.md §1 Fixed execution constraints specifies A100, direct local execution, fp32, Offline accuracy, serial GPU work, and memory check."}
+  - {id: task_clear, description: "The benchmark task is clear.", met: true, evidence: "BENCHMARK_CARD.md §1 Task."}
+  - {id: dataset_format_specified, description: "The dataset format is clearly specified.", met: true, evidence: "BENCHMARK_CARD.md §2 Schema documents NIfTI, pickle fields, dtypes, labels, and shapes."}
+  - {id: inputs_specified, description: "The task inputs are clearly specified.", met: true, evidence: "BENCHMARK_CARD.md §1 Inputs and §2 Split/Schema."}
+  - {id: outputs_specified, description: "The task outputs are clearly specified.", met: true, evidence: "BENCHMARK_CARD.md §1 Outputs and §5 success criteria; tasks.json outputs."}
+
+dataset:
+  fair:
+    - {id: findable, description: "Each instance is uniquely identified and documented (Findable).", met: true, evidence: "meta/inference_cases.json and BENCHMARK_CARD.md §2 identify all instances by case_XXXXX."}
+    - {id: accessible, description: "Access is provided through persistent, open protocols (Accessible).", met: false, evidence: "The protocol uses a task-local read-only cache; no persistent open access guarantee is established by supplied local artifacts."}
+    - {id: interoperable, description: "Formats and metadata follow community standards (Interoperable).", met: true, evidence: "BENCHMARK_CARD.md §2 Schema: NIfTI volumes carry affine/spacing metadata."}
+    - {id: reusable, description: "Versioning with associated preprocessing scripts enables full reproducibility (Reusable).", met: false, evidence: "Source commit and preprocessing are fixed, but dataset version/license provenance is incomplete and TARGET_SPACING is masked."}
+  splits_defined: {description: "A canonical, non-overlapping train/validation/test split is provided.", met: false, evidence: "Inference and calibration lists are explicit and documented non-overlapping, but a complete canonical training split is not supplied (BENCHMARK_CARD.md §2)."}
+
+performance_metrics:
+  definition_level: 3
+  definition_evidence: "BENCHMARK_CARD.md §3 gives the exact smoothed Dice formula, class and case aggregation, empty-set/NaN/invalid/tie behavior, direction, and evaluator mapping; accuracy_kits.py implements it."
+  quality_level: 2
+  quality_evidence: "Per-class and composite Dice directly measure overlap quality for the two foreground structures the segmentation task predicts."
+
+reference_solution:
+  - {id: publicly_available, description: "A reference solution is publicly available.", met: true, evidence: "Reference source is supplied; repository README identifies the model's Zenodo record and training-code lineage."}
+  - {id: well_documented, description: "The provided reference solution is well documented.", met: true, evidence: "Repository README Details/Commands and BENCHMARK_CARD.md §4-5 document execution and evaluation."}
+  - {id: requirements_listed, description: "All hardware and/or software requirements to run the reference solution are listed.", met: false, evidence: "Dockerfile is historical and direct-host package versions/native build requirements are not fully pinned in the source."}
+  - {id: metrics_evaluated, description: "All metrics defined as part of the benchmark are evaluated as part of the reference solution.", met: true, evidence: "accuracy_kits.py computes kidney, tumor, and composite mean; BENCHMARK_CARD.md §3."}
+  - {id: baseline_open, description: "The baseline solution/model is openly available for study (architecture, hyperparameters, and training code if a neural network).", met: false, evidence: "A compiled TorchScript model and training-code link are identified, but full local architecture, hyperparameters, and training artifacts are not supplied."}
+
+documentation:
+  - {id: task_explained, description: "The task is explained and well documented.", met: true, evidence: "BENCHMARK_CARD.md §1 and repository README."}
+  - {id: background_explained, description: "The task and benchmark background (scientific and otherwise) is clearly explained.", met: true, evidence: "BENCHMARK_CARD.md §5 Motivation/background and repository README introduction."}
+  - {id: motivation_explained, description: "The motivation for the benchmark is clearly explained.", met: true, evidence: "BENCHMARK_CARD.md §5 Motivation/background."}
+  - {id: evaluation_explained, description: "The evaluation criteria are clearly explained.", met: true, evidence: "BENCHMARK_CARD.md §3 and §5 success criteria."}
+  - {id: paper_exists, description: "An academic paper about the benchmark exists.", met: true, evidence: "Repository README cites the 3D U-Net paper and KiTS19 challenge; BENCHMARK_CARD.md §5 Citations."}
+
+motifs:
+  scientific_motifs: ["Biology & Medicine"]
+  ai_ml_motif: "Classification"
+  computing_motifs: ["Memory Bound", "Utilization Bound"]

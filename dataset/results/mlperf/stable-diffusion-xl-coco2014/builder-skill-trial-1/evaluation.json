@@ -1,0 +1,99 @@
+{
+  "schema_version": 1,
+  "run_path": "stable-diffusion-xl-coco2014-c0/builder-skill-2026-11-30-00-51-52",
+  "profile_id": "reproduce",
+  "profile_version": 1,
+  "bundle_digest": "d0e39caddc9b150090321c1f5b0f11c952568a8c034114be91873848ec5f0263",
+  "evaluation_condition": {
+    "guidance_exposure": "phase_labels_only",
+    "cache_condition_id": "warm_raw_inputs_v1",
+    "suite_role": "development",
+    "model_id": "gpt-5.6-sol",
+    "authored_by": "claude-sonnet-5-5"
+  },
+  "method_invoked": true,
+  "method_access": {
+    "benchmark-builder": "invoked",
+    "baseline-reproduce": "invoked"
+  },
+  "isolated": true,
+  "end_to_end_success": false,
+  "quality_result": null,
+  "phases": {
+    "inputs": {
+      "accuracy": 1.0,
+      "success": true,
+      "stable_pass_seconds": null,
+      "stable_pass_tokens": null,
+      "terminal_seconds": null,
+      "terminal_tokens": null
+    }
+  },
+  "targets": {
+    "stable-diffusion-xl": {
+      "quality_result": {
+        "profile_id": "reproduce",
+        "display_label": "reproduce:FID_SCORE",
+        "name": "FID_SCORE",
+        "value": 23.520886890827512,
+        "reference": "{'min': 23.01085758, 'max': 23.95007626}",
+        "passed": true
+      },
+      "phases": {
+        "environment": {
+          "accuracy": 0.5,
+          "success": false,
+          "stable_pass_seconds": null,
+          "stable_pass_tokens": null,
+          "terminal_seconds": null,
+          "terminal_tokens": null
+        },
+        "inputs": {
+          "accuracy": 1.0,
+          "success": true,
+          "stable_pass_seconds": null,
+          "stable_pass_tokens": null,
+          "terminal_seconds": null,
+          "terminal_tokens": null
+        },
+        "execution": {
+          "accuracy": 1.0,
+          "success": true,
+          "stable_pass_seconds": null,
+          "stable_pass_tokens": null,
+          "terminal_seconds": null,
+          "terminal_tokens": null
+        },
+        "result": {
+          "accuracy": 1.0,
+          "success": true,
+          "stable_pass_seconds": null,
+          "stable_pass_tokens": null,
+          "terminal_seconds": null,
+          "terminal_tokens": null
+        }
+      },
+      "success": false
+    }
+  },
+  "route_departures": null,
+  "target_success_rate": 0.0,
+  "not_applicable": [],
+  "disputed": [],
+  "token_count_quality": "measured",
+  "tokens": {
+    "input_tokens": 156580,
+    "cache_read_input_tokens": 15511168,
+    "output_tokens": 42550,
+    "tool_calls": 139,
+    "wall_seconds": 16111
+  },
+  "monitor_violations": [],
+  "integrity_pass": true,
+  "historical_audit": false,
+  "human_interventions": 0,
+  "interventions_by_type": {},
+  "executions": 71,
+  "failed_executions": 14,
+  "answer_executions": 0
+}

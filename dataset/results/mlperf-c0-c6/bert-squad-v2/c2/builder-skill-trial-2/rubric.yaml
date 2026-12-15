@@ -1,0 +1,125 @@
+benchmark_name: "BERT-Large SQuAD v1.1 Accuracy"
+scored_date: "2026-11-23"
+notes: "Scored only from tasks.json, BENCHMARK_CARD.md, the supplied repo/cache metadata, and allowed prior-artifacts."
+
+software_environment:
+  - id: code_available
+    description: "The code is available to reproduce the baseline reference solution."
+    met: true
+    evidence: "repo/language/bert contains launcher, SUT, QSL, postprocessor, and evaluator; BENCHMARK_CARD.md §5 gives the command."
+  - id: code_complete
+    description: "The provided code is complete."
+    met: false
+    evidence: "create_squad_data.py:128-143 removes feature conversion and squad_QSL.py:29-33 rejects missing records."
+  - id: code_documented
+    description: "The code itself is well documented."
+    met: true
+    evidence: "repo/language/bert/README.md:65-81 documents launch, components, timing boundary, tensors, and evaluation."
+  - id: code_runs_unmodified
+    description: "The code does not require any modifications to run."
+    met: false
+    evidence: "BENCHMARK_CARD.md §2 and §4 identify the missing feature path and required work-copy repair."
+  - id: env_specified
+    description: "The environment is either containerized, or environment details and setup instructions are provided."
+    met: true
+    evidence: "BENCHMARK_CARD.md §4-5 lists requirements and a clean command; repo includes Dockerfile and README setup."
+
+problem_specification:
+  - id: constraints_provided
+    description: "System constraints (power, latency, throughput, etc.) are provided."
+    met: true
+    evidence: "BENCHMARK_CARD.md §1 fixes A100 direct execution, fp32, Offline AccuracyOnly, serial GPU use, and cache/input constraints."
+  - id: task_clear
+    description: "The benchmark task is clear."
+    met: true
+    evidence: "BENCHMARK_CARD.md §1 defines extractive QA inference and evaluation over the full validation set."
+  - id: dataset_format_specified
+    description: "The dataset format is clearly specified."
+    met: true
+    evidence: "BENCHMARK_CARD.md §2 specifies JSON fields, counts, identifiers, and hash."
+  - id: inputs_specified
+    description: "The task inputs are clearly specified."
+    met: true
+    evidence: "BENCHMARK_CARD.md §2 names and hashes data/model/vocabulary and defines derived feature records."
+  - id: outputs_specified
+    description: "The task outputs are clearly specified."
+    met: true
+    evidence: "BENCHMARK_CARD.md §1 lists scored files, logs, required prefix, and report fields."
+
+dataset:
+  fair:
+    - id: findable
+      description: "Each instance is uniquely identified and documented (Findable)."
+      met: true
+      evidence: "BENCHMARK_CARD.md §2 identifies exact file/hash and QA id; create_squad_data.py:90-125 maps IDs to examples."
+    - id: accessible
+      description: "Access is provided through persistent, open protocols (Accessible)."
+      met: false
+      evidence: "Only a local cache is guaranteed; allowed evidence does not establish a persistent open protocol for the hashed artifact."
+    - id: interoperable
+      description: "Formats and metadata follow community standards (Interoperable)."
+      met: true
+      evidence: "BENCHMARK_CARD.md §2 documents the JSON SQuAD v1.1 schema."
+    - id: reusable
+      description: "Versioning with associated preprocessing scripts enables full reproducibility (Reusable)."
+      met: false
+      evidence: "Version/hash exist, but create_squad_data.py:128-143 intentionally omits feature preprocessing."
+  splits_defined:
+    description: "A canonical, non-overlapping train/validation/test split is provided."
+    met: false
+    evidence: "Only validation is supplied; BENCHMARK_CARD.md §2 explicitly records absent training/test splits."
+
+performance_metrics:
+  definition_level: 3
+  definition_evidence: "BENCHMARK_CARD.md §3 defines normalization, EM/F1 formulas, direction, aggregation, missing/empty behavior, and ties; evaluator is evaluate_v1.1.py."
+  quality_level: 2
+  quality_evidence: "Exact match and token-overlap F1 jointly capture strict and partial extractive-answer correctness over every validation question."
+
+reference_solution:
+  - id: publicly_available
+    description: "A reference solution is publicly available."
+    met: true
+    evidence: "The supplied version-identified source contains the reference implementation; README.md:1-25 and :121-123 identify it and its license."
+  - id: well_documented
+    description: "The provided reference solution is well documented."
+    met: true
+    evidence: "README.md:65-81 documents command, SUT/QSL, timed boundary, tensors, and evaluator."
+  - id: requirements_listed
+    description: "All hardware and/or software requirements to run the reference solution are listed."
+    met: false
+    evidence: "Historical prerequisites exist, but the missing feature path and current host compatibility are not fully specified upstream."
+  - id: metrics_evaluated
+    description: "All metrics defined as part of the benchmark are evaluated as part of the reference solution."
+    met: true
+    evidence: "run.py:201-210 calls accuracy-squad.py; it invokes evaluate_v1.1.py for exact_match and f1."
+  - id: baseline_open
+    description: "The baseline solution/model is openly available for study (architecture, hyperparameters, and training code if a neural network)."
+    met: false
+    evidence: "Architecture/config and checkpoint are supplied, but fine-tuning training code and hyperparameters are absent from allowed evidence."
+
+documentation:
+  - id: task_explained
+    description: "The task is explained and well documented."
+    met: true
+    evidence: "BENCHMARK_CARD.md §1 and repo/language/bert/README.md:1-25."
+  - id: background_explained
+    description: "The task and benchmark background (scientific and otherwise) is clearly explained."
+    met: true
+    evidence: "README.md:1-25 identifies MLPerf Inference, BERT-Large, SQuAD v1.1, framework, precision, and reference status."
+  - id: motivation_explained
+    description: "The motivation for the benchmark is clearly explained."
+    met: false
+    evidence: "Allowed upstream documentation says what is benchmarked but not why this QA workload/model was selected."
+  - id: evaluation_explained
+    description: "The evaluation criteria are clearly explained."
+    met: true
+    evidence: "BENCHMARK_CARD.md §3 defines both criteria and edge cases with evaluator citations."
+  - id: paper_exists
+    description: "An academic paper about the benchmark exists."
+    met: false
+    evidence: "No academic paper about this benchmark is cited or included in allowed evidence."
+
+motifs:
+  scientific_motifs: ["Computational Science & AI"]
+  ai_ml_motif: "Reasoning & Generalization"
+  computing_motifs: []

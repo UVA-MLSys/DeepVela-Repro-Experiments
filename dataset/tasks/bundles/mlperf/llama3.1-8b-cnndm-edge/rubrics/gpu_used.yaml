@@ -1,0 +1,24 @@
+rubric_id: gpu_used
+phase_id: environment
+claim: 'The inference ran on the GPU: the benchmark log has a line `torch cuda: True` followed by the GPU names.'
+target: llama3.1-8b-edge
+critical: true
+cache_conditions: []
+source_refs:
+- path: language/llama3.1-8b/SUT_VLLM.py
+  sha256: 7bf814b33e5386eb15a9a224dc85cff61fb33e46e1fbe1486f7c200a3622b7e9
+  excerpt: assert False, "torch gpu is not available, exiting..."
+prerequisites:
+- cnndm_dataset_available
+- model_available
+evidence_contract:
+  artifacts: []
+checker:
+  kind: builtin.landmark
+  args:
+    files:
+    - '**/llama3.1-8b-edge/**/*.log'
+    - '**/llama3.1-8b-edge/**/*.out'
+    pattern: 'torch cuda:\s+True\b'
+applicable: true
+pass_threshold: 1.0

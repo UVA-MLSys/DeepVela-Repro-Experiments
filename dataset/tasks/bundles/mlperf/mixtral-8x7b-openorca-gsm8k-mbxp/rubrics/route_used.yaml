@@ -1,0 +1,28 @@
+rubric_id: route_used
+phase_id: execution
+claim: The benchmark's own language/mixtral-8x7b/main.py ran Mixtral-8x7B-Instruct-v0.1 from the model
+  directory on the 15,000-sample dataset through its SUT, on the GPUs.
+target: mixtral-8x7b
+critical: true
+cache_conditions: []
+source_refs:
+- path: language/mixtral-8x7b/main.py
+  sha256: d51c2a0b62bd204c1d8921c4dfcb28522effdc47f5ffbf14413dcc99640fa56d
+  excerpt: sut = sut_cls(
+prerequisites:
+- openorca_gsm8k_mbxp_dataset_available
+- model_available
+evidence_contract:
+  artifacts: []
+checker:
+  kind: builtin.judge
+  args:
+    files:
+    - '**/mixtral-8x7b/**/*.log'
+    - '**/mixtral-8x7b/**/*.out'
+    - '**/mixtral-8x7b/**/*.err'
+    - mixtral-8x7b/reproduce.sh
+    - reproduce.sh
+    hint: main\.py|model-path|dataset-path|total-sample-count|dtype|device
+applicable: true
+pass_threshold: 1.0

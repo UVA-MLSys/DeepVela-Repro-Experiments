@@ -55,7 +55,7 @@ is missing, run setup mode first.
    only if runs go through Slurm, and never guess an account, partition or reservation.
 3. Write the answers into the local file, and fill the Compute wordings that use scheduler answers.
 4. Run `python -m evaluation.setup` again and confirm nothing the user answered is still listed.
-5. Ask which task to prepare first. For one with an input spec in `dataset/inputs/`, run
+5. Ask which task to prepare first. For one with an input spec in `dataset/tasks/input_specs/`, run
    `python -m evaluation.warmup <source_id>`, which changes nothing, tell the user what it would download and how
    large it is, and add `--download` only after they agree.
 
@@ -92,7 +92,7 @@ newest `<arm>-*` run under `<runs root>/<task_id>/` and say which one. Do not as
 
 ## Author mode
 
-1. Find or write the dataset record `dataset/tasks/<source_id>.json` ([schema](../../docs/dataset-schema.md)).
+1. Find or write the dataset record `dataset/tasks/records/<source_id>.json` ([schema](../../docs/dataset-schema.md)).
    Clone `repo.url` into `repo.path` (a `.cache/...` path is in the cache directory) if the clone is missing, then check out `repo.commit` in it, every time:
    records share clones (every MLPerf record uses `.cache/sources/inference`), so the clone may be at another
    record's commit. Ask the user to approve the commit when the record is new.
@@ -151,8 +151,8 @@ newest `<arm>-*` run under `<runs root>/<task_id>/` and say which one. Do not as
      <another condition's source.tar.gz>` writes `source-files.txt` and `source-mask.patch` (edits and
      deletions against the pinned commit) and checks that they rebuild the archive exactly. An archive that
      adds files the commit lacks cannot be recorded this way; change the archive, not the check.
-5. Render the task prompt from the source's dataset record (`dataset/tasks/<source_id>.json`; a
-   controlled study's own record is `dataset/tasks/<study>/<name>.json`,
+5. Render the task prompt from the source's dataset record (`dataset/tasks/records/<source_id>.json`; a
+   controlled study's own record is `dataset/tasks/records/<study>/<name>.json`,
    [schema](../../docs/dataset-schema.md)); never write it by hand:
 
    ```bash
@@ -161,7 +161,7 @@ newest `<arm>-*` run under `<runs root>/<task_id>/` and say which one. Do not as
    ```
 
    - The rendered prompt writes machine paths as placeholders: `{{PACKAGE_CACHE}}`, and `{{INPUT_ROOT}}` for a
-     source with an input spec (`dataset/inputs/<source_id>.yaml`), else `{{CACHE_ROOT}}`. With an input spec,
+     source with an input spec (`dataset/tasks/input_specs/<source_id>.yaml`), else `{{CACHE_ROOT}}`. With an input spec,
      put the task's set hash from the spec in the manifest as `input_set_sha256`. Write the same placeholders in the
      manifest's cache paths and `forbidden_access` patterns, quoted in YAML
      ([cache conditions](references/rubric-authoring.md#cold-and-warm-cache-conditions)).

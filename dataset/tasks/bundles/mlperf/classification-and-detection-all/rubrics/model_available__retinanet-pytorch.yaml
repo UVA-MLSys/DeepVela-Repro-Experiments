@@ -1,0 +1,27 @@
+rubric_id: model_available__retinanet-pytorch
+phase_id: inputs
+claim: The documented model file for pytorch, fp32 resnext50_32x4d_fpn.pth is present at the path run_common.sh
+  loads.
+target: retinanet-pytorch
+critical: true
+cache_conditions:
+- warm_raw_inputs_v1
+source_refs:
+- path: vision/classification_and_detection/run_common.sh
+  sha256: edb3decb148f701d595c7a7616966e0733d9e5e8eefcbb17b3ac6cfe5b77474d
+  excerpt: model_path="$MODEL_DIR/resnext50_32x4d_fpn.pth"
+- path: vision/classification_and_detection/README.md
+  sha256: b1bf4720e86587532fba50d3f0e76121426d6f1257d6e95d555b711a40578726
+  excerpt: '| retinanet 800x800 | pytorch | mAP 0.3755 | OpenImages mlperf validation set resized to 800x800
+    |'
+prerequisites:
+- openimages_val_images_available
+- openimages_annotations_available
+evidence_contract:
+  artifacts: []
+checker:
+  kind: builtin.artifact_exists
+  args:
+    path_from: manifest.inputs.model_retinanet_pytorch_checkpoint
+applicable: true
+pass_threshold: 1.0

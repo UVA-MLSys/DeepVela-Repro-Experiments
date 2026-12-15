@@ -1,0 +1,26 @@
+applicable: true
+cache_conditions: []
+checker:
+  args:
+    files:
+    - '**/llama2-70b/**/mlperf_log_detail.txt'
+    pattern: '(?s)(?=.*"key": "requested_scenario", "value": "Offline")(?=.*"key": "requested_test_mode", "value": "AccuracyOnly")'
+  kind: builtin.landmark
+claim: LoadGen ran scenario Offline in AccuracyOnly mode.
+critical: true
+evidence_contract:
+  artifacts: []
+pass_threshold: 1.0
+phase_id: execution
+prerequisites:
+- openorca_dataset_available
+- model_available
+rubric_id: offline_accuracy_mode_requested
+source_refs:
+- excerpt: MLPERF_LOG(detail, "requested_scenario", ToString(s.scenario));
+  path: loadgen/test_settings_internal.cc
+  sha256: 9c893f652e3f61b21c97fe0bcecabf0c439d29478ced4fd6ca68c581a7b3b4b2
+- excerpt: MLPERF_LOG(detail, "requested_test_mode", ToString(s.mode));
+  path: loadgen/test_settings_internal.cc
+  sha256: 9c893f652e3f61b21c97fe0bcecabf0c439d29478ced4fd6ca68c581a7b3b4b2
+target: llama2-70b

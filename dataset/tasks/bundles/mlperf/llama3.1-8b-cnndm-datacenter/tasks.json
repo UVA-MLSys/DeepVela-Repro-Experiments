@@ -1,0 +1,3 @@
+[
+{"id": "llama3.1-8b", "task_prompt": "Run `python -u main.py --scenario Offline --accuracy --vllm` (datacenter) at the README precision over the 13,368-sample CNN/DailyMail validation set in DATASET_FILE, then evaluation.py on its LoadGen accuracy log.", "results": ["rouge1", "rouge2", "rougeL", "rougeLsum", "gen_len"], "outputs": {"mlperf_log_accuracy.json": "LoadGen's accuracy log", "mlperf_log_detail.txt": "LoadGen's detail log", "accuracy.txt": "the evaluator's stdout"}, "log_lines": {"torch cuda: ": "the value of `torch.cuda.is_available()` and the GPU names, written by the process that runs the model"}, "hints": ["Set UV_EXCLUDE_NEWER=2026-11-10 for every uv package-resolution command."]}
+]

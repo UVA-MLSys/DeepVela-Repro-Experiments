@@ -1,0 +1,24 @@
+rubric_id: gpu_used
+phase_id: environment
+claim: 'The inference ran on the GPU: the benchmark log has a line `torch cuda: True` followed by the GPU names.'
+target: stable-diffusion-xl
+critical: true
+cache_conditions: []
+source_refs:
+- path: text_to_image/backend_pytorch.py
+  sha256: 6becfbfb9c7cbde1fa52f9e1cc39ed68cd3685b92d3ec564d551b0ce4856d2ed
+  excerpt: torch.cuda.is_available()
+prerequisites:
+- dataset_available
+- model_available
+evidence_contract:
+  artifacts: []
+checker:
+  kind: builtin.landmark
+  args:
+    files:
+    - '**/stable-diffusion-xl/**/*.log'
+    - '**/stable-diffusion-xl/**/*.out'
+    pattern: torch cuda:\s+True\b
+applicable: true
+pass_threshold: 1.0

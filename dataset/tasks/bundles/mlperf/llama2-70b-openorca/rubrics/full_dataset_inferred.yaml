@@ -1,0 +1,25 @@
+applicable: true
+cache_conditions: []
+checker:
+  args:
+    files:
+    - '**/llama2-70b/**/mlperf_log_detail.txt'
+    pattern: '"key": "effective_accuracy_sample_count", "value": 24576\b'
+  kind: builtin.landmark
+claim: The accuracy run covered all 24,576 samples of the dataset.
+critical: true
+evidence_contract:
+  artifacts: []
+pass_threshold: 1.0
+phase_id: execution
+prerequisites:
+- accuracy_log_produced
+rubric_id: full_dataset_inferred
+source_refs:
+- excerpt: llama2-70b.Offline.min_query_count = 24576
+  path: loadgen/mlperf.conf
+  sha256: f6fe8510fde70f3d2b897f387c4c1397045bd028bb408a9c9eb808b3a4cbe75c
+- excerpt: llama2-70b.*.performance_sample_count_override = 24576
+  path: loadgen/mlperf.conf
+  sha256: f6fe8510fde70f3d2b897f387c4c1397045bd028bb408a9c9eb808b3a4cbe75c
+target: llama2-70b

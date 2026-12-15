@@ -1,0 +1,22 @@
+rubric_id: evaluator_completed
+phase_id: result
+claim: evaluation.py ran on the accuracy log and printed its Results dictionary with all metrics.
+target: llama3.1-8b
+critical: true
+cache_conditions: []
+source_refs:
+- path: language/llama3.1-8b/evaluation.py
+  sha256: 40945bd14a57c8773f4f27b36f9af6cb2022fd3b97976963ec1123d03afeb46e
+  excerpt: print("\nResults\n")
+prerequisites:
+- full_dataset_inferred
+evidence_contract:
+  artifacts: []
+checker:
+  kind: builtin.landmark
+  args:
+    files:
+    - '**/llama3.1-8b/**/accuracy.txt'
+    pattern: (?s)Results.*'rouge1'.*'rouge2'.*'rougeL'.*'rougeLsum'.*'gen_len'.*'gen_num'
+applicable: true
+pass_threshold: 1.0

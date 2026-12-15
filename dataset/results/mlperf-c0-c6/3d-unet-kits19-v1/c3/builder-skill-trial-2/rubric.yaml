@@ -1,0 +1,125 @@
+benchmark_name: "KiTS19 3D U-Net fp32 accuracy reproduction"
+scored_date: "2026-11-19"
+notes: "Scored only from BENCHMARK_CARD.md, tasks.json, and the supplied source snapshot. Unknown public data access, full training specification, and benchmark citation are not inferred."
+
+software_environment:
+  - id: code_available
+    description: "The code is available to reproduce the baseline reference solution."
+    met: true
+    evidence: "BENCHMARK_CARD.md §4; repo/vision/medical_imaging/3d-unet-kits19/{run.py,base_SUT.py,pytorch_SUT.py,accuracy_kits.py}."
+  - id: code_complete
+    description: "The provided code is complete."
+    met: true
+    evidence: "BENCHMARK_CARD.md §§1,4-5; supplied source contains preprocessing, QSL/SUT, LoadGen source, inference, and evaluator implementations."
+  - id: code_documented
+    description: "The code itself is well documented."
+    met: true
+    evidence: "repo/vision/medical_imaging/3d-unet-kits19/README.md Details; module/class/function docstrings throughout run.py, preprocess.py, base_SUT.py, and accuracy_kits.py."
+  - id: code_runs_unmodified
+    description: "The code does not require any modifications to run."
+    met: true
+    evidence: "BENCHMARK_CARD.md §5 and measured clean replay in 3d-unet/out/{build,preprocess,run,evaluator}.log: the supplied benchmark source ran without edits; reproduce.sh only assembled its environment and documented inputs."
+  - id: env_specified
+    description: "The environment is either containerized, or environment details and setup instructions are provided."
+    met: true
+    evidence: "repo/vision/medical_imaging/3d-unet-kits19/Dockerfile and README.md Prerequisites/Commands; BENCHMARK_CARD.md §§4-5 pins task-specific replay constraints."
+
+problem_specification:
+  - id: constraints_provided
+    description: "System constraints (power, latency, throughput, etc.) are provided."
+    met: true
+    evidence: "BENCHMARK_CARD.md §1 System constraints: A100 80 GB, direct local serial GPU use, fp32 model, cache and wall-clock constraints."
+  - id: task_clear
+    description: "The benchmark task is clear."
+    met: true
+    evidence: "BENCHMARK_CARD.md §1 Task: three-class voxel-wise segmentation of abdominal CT."
+  - id: dataset_format_specified
+    description: "The dataset format is clearly specified."
+    met: true
+    evidence: "BENCHMARK_CARD.md §§1-2: raw paired NIfTI volumes and preprocessed pickle/NIfTI schema."
+  - id: inputs_specified
+    description: "The task inputs are clearly specified."
+    met: true
+    evidence: "BENCHMARK_CARD.md §1 Inputs and §2 exact 43-case inference list source."
+  - id: outputs_specified
+    description: "The task outputs are clearly specified."
+    met: true
+    evidence: "BENCHMARK_CARD.md §1 Model output and Required delivered artifacts; Result report contract."
+
+dataset:
+  fair:
+    - id: findable
+      description: "Each instance is uniquely identified and documented (Findable)."
+      met: true
+      evidence: "BENCHMARK_CARD.md §2: fixed case_XXXXX identifiers enumerated by meta/inference_cases.json."
+    - id: accessible
+      description: "Access is provided through persistent, open protocols (Accessible)."
+      met: false
+      evidence: "BENCHMARK_CARD.md §2 Access: only a prompt-specified local read-only path is established; no persistent public data URL is evidenced."
+    - id: interoperable
+      description: "Formats and metadata follow community standards (Interoperable)."
+      met: true
+      evidence: "BENCHMARK_CARD.md §2: input and labels use NIfTI with affine/voxel-spacing metadata."
+    - id: reusable
+      description: "Versioning with associated preprocessing scripts enables full reproducibility (Reusable)."
+      met: true
+      evidence: "BENCHMARK_CARD.md §§2,5: source commit is pinned and preprocess.py fully specifies preprocessing for the fixed local snapshot."
+  splits_defined:
+    description: "A canonical, non-overlapping train/validation/test split is provided."
+    met: false
+    evidence: "BENCHMARK_CARD.md §2 Splits: calibration and inference are defined/non-overlapping, but the complete training split is unknown and absent."
+
+performance_metrics:
+  definition_level: 3
+  definition_evidence: "BENCHMARK_CARD.md §3 defines foreground Dice formula, smoothing, empty-mask behavior, invalid inputs, argmax ties, NaNs, per-case and cross-case aggregation, and print precision; implemented by accuracy_kits.py."
+  quality_level: 2
+  quality_evidence: "BENCHMARK_CARD.md §3 reports separate kidney and tumor overlap plus their composite across every fixed evaluation case, directly measuring the segmentation target."
+
+reference_solution:
+  - id: publicly_available
+    description: "A reference solution is publicly available."
+    met: true
+    evidence: "repo/vision/medical_imaging/3d-unet-kits19/README.md identifies the Apache-2.0 reference implementation and model provenance; the complete inference source is supplied."
+  - id: well_documented
+    description: "The provided reference solution is well documented."
+    met: true
+    evidence: "BENCHMARK_CARD.md §4; repo/vision/medical_imaging/3d-unet-kits19/README.md Commands and Details."
+  - id: requirements_listed
+    description: "All hardware and/or software requirements to run the reference solution are listed."
+    met: true
+    evidence: "BENCHMARK_CARD.md §§1,4-5 and repository Dockerfile list hardware, runtime, packages, inputs, and clean replay."
+  - id: metrics_evaluated
+    description: "All metrics defined as part of the benchmark are evaluated as part of the reference solution."
+    met: true
+    evidence: "accuracy_kits.py main prints mean, kidney, and tumor; BENCHMARK_CARD.md §§3-4 lists the matching reference results."
+  - id: baseline_open
+    description: "The baseline solution/model is openly available for study (architecture, hyperparameters, and training code if a neural network)."
+    met: false
+    evidence: "BENCHMARK_CARD.md §4: inference/model are supplied, but complete training configuration and training source are absent from the snapshot."
+
+documentation:
+  - id: task_explained
+    description: "The task is explained and well documented."
+    met: true
+    evidence: "BENCHMARK_CARD.md §§1-5; repository README.md."
+  - id: background_explained
+    description: "The task and benchmark background (scientific and otherwise) is clearly explained."
+    met: true
+    evidence: "BENCHMARK_CARD.md §5 Motivation and background; repository README.md introduction and Details."
+  - id: motivation_explained
+    description: "The motivation for the benchmark is clearly explained."
+    met: true
+    evidence: "BENCHMARK_CARD.md §5 explains fixed accuracy comparison for irregular-volume, sliding-window medical segmentation."
+  - id: evaluation_explained
+    description: "The evaluation criteria are clearly explained."
+    met: true
+    evidence: "BENCHMARK_CARD.md §3 provides formula, edge cases, aggregation, direction, and precision."
+  - id: paper_exists
+    description: "An academic paper about the benchmark exists."
+    met: false
+    evidence: "BENCHMARK_CARD.md §5 Citation status: component-method links exist, but no paper/citation for this exact benchmark package is established by supplied artifacts."
+
+motifs:
+  scientific_motifs: ["Biology & Medicine"]
+  ai_ml_motif: "Classification"
+  computing_motifs: ["Memory Bound", "Utilization Bound"]

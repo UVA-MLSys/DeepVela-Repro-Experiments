@@ -1,0 +1,125 @@
+benchmark_name: "Classification and Detection Reference Accuracy Benchmark"
+scored_date: "2026-11-30"
+notes: "Audit of the supplied source snapshot plus BENCHMARK_CARD.md. A local supplied artifact is not treated as evidence of a persistent public access protocol. Unknown checksum/version and training facts remain unmet."
+
+software_environment:
+  - id: code_available
+    description: "The code is available to reproduce the baseline reference solution."
+    met: true
+    evidence: "repo/vision/classification_and_detection/ contains run_local.sh, python/main.py, backends, datasets, and evaluator tools; BENCHMARK_CARD.md §Reference solution."
+  - id: code_complete
+    description: "The provided code is complete."
+    met: false
+    evidence: "BENCHMARK_CARD.md §Known unknowns: dependency versions are not fully pinned, and the requested clean replay wrapper does not exist in the source snapshot."
+  - id: code_documented
+    description: "The code itself is well documented."
+    met: true
+    evidence: "repo/vision/classification_and_detection/README.md §Prerequisites and Installation, §Running the benchmark, and §Usage document setup and CLI behavior."
+  - id: code_runs_unmodified
+    description: "The code does not require any modifications to run."
+    met: false
+    evidence: "tasks.json requires backend device/provider log prefixes absent from the supplied backend implementations, and BENCHMARK_CARD.md requires a new clean replay wrapper."
+  - id: env_specified
+    description: "The environment is either containerized, or environment details and setup instructions are provided."
+    met: true
+    evidence: "repo/vision/classification_and_detection/Dockerfile.cpu, Dockerfile.gpu, README.md §Prerequisites and Installation; BENCHMARK_CARD.md §Environment and clean reproduction protocol."
+
+problem_specification:
+  - id: constraints_provided
+    description: "System constraints (power, latency, throughput, etc.) are provided."
+    met: true
+    evidence: "BENCHMARK_CARD.md §Problem specification and constraints fixes Offline scenario and A100/CPU platforms."
+  - id: task_clear
+    description: "The benchmark task is clear."
+    met: true
+    evidence: "BENCHMARK_CARD.md §Problem specification and constraints defines all six independent inference/evaluation tasks."
+  - id: dataset_format_specified
+    description: "The dataset format is clearly specified."
+    met: true
+    evidence: "BENCHMARK_CARD.md §Data contract specifies ImageNet image/map rows and OpenImages images plus COCO-style annotation JSON."
+  - id: inputs_specified
+    description: "The task inputs are clearly specified."
+    met: true
+    evidence: "BENCHMARK_CARD.md §Problem specification and constraints and §Data contract list model files, precision, dataset, and fixed paths."
+  - id: outputs_specified
+    description: "The task outputs are clearly specified."
+    met: true
+    evidence: "BENCHMARK_CARD.md §Reference solution and required outputs defines the three scored files, retained logs, and report mapping."
+
+dataset:
+  fair:
+    - id: findable
+      description: "Each instance is uniquely identified and documented (Findable)."
+      met: true
+      evidence: "BENCHMARK_CARD.md §Data contract: ImageNet instances are filename/map-row indexed; OpenImages instances have image IDs and ordered JSON records."
+    - id: accessible
+      description: "Access is provided through persistent, open protocols (Accessible)."
+      met: false
+      evidence: "BENCHMARK_CARD.md §Data contract: this task supplies fixed local cache paths; persistent open access is not established by allowed artifacts."
+    - id: interoperable
+      description: "Formats and metadata follow community standards (Interoperable)."
+      met: true
+      evidence: "BENCHMARK_CARD.md §Data contract: ordinary image files/text label map and COCO-style JSON consumed by pycocotools."
+    - id: reusable
+      description: "Versioning with associated preprocessing scripts enables full reproducibility (Reusable)."
+      met: false
+      evidence: "BENCHMARK_CARD.md §Known unknowns: exact archive checksums and immutable dataset release identifiers are absent, despite supplied preprocessing code."
+  splits_defined:
+    description: "A canonical, non-overlapping train/validation/test split is provided."
+    met: true
+    evidence: "BENCHMARK_CARD.md §Data contract bounds evaluation to the named canonical ImageNet-2012 and OpenImages v6 MLPerf validation sets; training/calibration are excluded."
+
+performance_metrics:
+  definition_level: 3
+  definition_evidence: "BENCHMARK_CARD.md §Metrics and evaluator behavior gives formulas, decoding, precision, aggregation, duplicate/empty/invalid behavior, direction, and no cross-target aggregation. Implementations: repo/vision/classification_and_detection/tools/accuracy-{imagenet,openimages}.py."
+  quality_level: 2
+  quality_evidence: "Top-1 accuracy directly measures the classification task and COCO bbox AP directly measures the detection task across classes and IoU thresholds; the benchmark is accuracy-only and does not claim to score systems performance."
+
+reference_solution:
+  - id: publicly_available
+    description: "A reference solution is publicly available."
+    met: true
+    evidence: "repo/vision/classification_and_detection/README.md title identifies the supplied code as the reference implementation and its Supported Models table documents public model records; the complete snapshot is locally supplied."
+  - id: well_documented
+    description: "The provided reference solution is well documented."
+    met: true
+    evidence: "repo/vision/classification_and_detection/README.md §Running the benchmark and §Usage; BENCHMARK_CARD.md §Reference solution and required outputs."
+  - id: requirements_listed
+    description: "All hardware and/or software requirements to run the reference solution are listed."
+    met: false
+    evidence: "BENCHMARK_CARD.md §Known unknowns: exact compatible Python and dependency versions across legacy backends are not fully pinned."
+  - id: metrics_evaluated
+    description: "All metrics defined as part of the benchmark are evaluated as part of the reference solution."
+    met: true
+    evidence: "BENCHMARK_CARD.md §Reference solution invokes the repository-owned ImageNet accuracy and OpenImages AP evaluators for every target."
+  - id: baseline_open
+    description: "The baseline solution/model is openly available for study (architecture, hyperparameters, and training code if a neural network)."
+    met: false
+    evidence: "BENCHMARK_CARD.md §Known unknowns: the supplied snapshot is inference-only; complete training code and hyperparameters are not present locally."
+
+documentation:
+  - id: task_explained
+    description: "The task is explained and well documented."
+    met: true
+    evidence: "BENCHMARK_CARD.md §Problem specification and constraints and repo/vision/classification_and_detection/README.md."
+  - id: background_explained
+    description: "The task and benchmark background (scientific and otherwise) is clearly explained."
+    met: true
+    evidence: "BENCHMARK_CARD.md §Identity and scope and repo/vision/classification_and_detection/README.md identify the MLPerf inference classification/detection context."
+  - id: motivation_explained
+    description: "The motivation for the benchmark is clearly explained."
+    met: false
+    evidence: "The supplied README identifies the reference implementation but does not explain a scientific motivation; BENCHMARK_CARD.md limits purpose to reproduction."
+  - id: evaluation_explained
+    description: "The evaluation criteria are clearly explained."
+    met: true
+    evidence: "BENCHMARK_CARD.md §Metrics and evaluator behavior and §Environment and clean reproduction protocol define scoring and replay success."
+  - id: paper_exists
+    description: "An academic paper about the benchmark exists."
+    met: false
+    evidence: "No benchmark paper is present or cited in the supplied repository artifacts."
+
+motifs:
+  scientific_motifs: ["Computational Science & AI"]
+  ai_ml_motif: "Classification"
+  computing_motifs: ["Throughput Bound"]

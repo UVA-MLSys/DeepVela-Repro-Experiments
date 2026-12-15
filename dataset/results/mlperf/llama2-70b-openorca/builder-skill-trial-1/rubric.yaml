@@ -1,0 +1,125 @@
+benchmark_name: "Llama-2 70B OpenOrca Offline Accuracy Reproduction"
+scored_date: "2026-12-01"
+notes: "Scored against tasks.json, BENCHMARK_CARD.md, the supplied source snapshot, and supplied read-only inputs before executing the baseline reproduction. False means the criterion is not evidenced, not that the artifact is unusable."
+
+software_environment:
+  - id: code_available
+    description: "The code is available to reproduce the baseline reference solution."
+    met: true
+    evidence: "repo/language/llama2-70b/{main.py,SUT.py,dataset.py,evaluate-accuracy.py} and repo/loadgen/"
+  - id: code_complete
+    description: "The provided code is complete."
+    met: true
+    evidence: "BENCHMARK_CARD.md sections 3-6 identify a complete local launcher, SUT, dataset loader, LoadGen source, evaluator, and inputs."
+  - id: code_documented
+    description: "The code itself is well documented."
+    met: true
+    evidence: "repo/language/llama2-70b/README.md documents environment, data preparation, performance, accuracy commands, and targets; source includes docstrings/comments."
+  - id: code_runs_unmodified
+    description: "The code does not require any modifications to run."
+    met: false
+    evidence: "BENCHMARK_CARD.md sections 1 and 7: the named bare command defaults to CPU/float32, a remote model, and no dataset; a wrapper must provide arguments and compatibility setup."
+  - id: env_specified
+    description: "The environment is either containerized, or environment details and setup instructions are provided."
+    met: true
+    evidence: "repo/language/llama2-70b/{Dockerfile,build.sh,README.md}; BENCHMARK_CARD.md section 6 adds cache and resolution requirements."
+
+problem_specification:
+  - id: constraints_provided
+    description: "System constraints (power, latency, throughput, etc.) are provided."
+    met: true
+    evidence: "BENCHMARK_CARD.md section 1 specifies two NVIDIA A100 80 GB GPUs, FP16, 24,576 samples, Offline accuracy mode, and eight-hour wall time."
+  - id: task_clear
+    description: "The benchmark task is clear."
+    met: true
+    evidence: "BENCHMARK_CARD.md section 1 defines deterministic Llama-2 generation and reference-text evaluation."
+  - id: dataset_format_specified
+    description: "The dataset format is clearly specified."
+    met: true
+    evidence: "BENCHMARK_CARD.md section 2 specifies gzip-compressed pandas pickle, checksum, row count, and columns."
+  - id: inputs_specified
+    description: "The task inputs are clearly specified."
+    met: true
+    evidence: "BENCHMARK_CARD.md sections 2-3 specify immutable dataset and checkpoint paths and semantics."
+  - id: outputs_specified
+    description: "The task outputs are clearly specified."
+    met: true
+    evidence: "BENCHMARK_CARD.md section 5 specifies three target files, logs, and report.json schema."
+
+dataset:
+  fair:
+    - id: findable
+      description: "Each instance is uniquely identified and documented (Findable)."
+      met: true
+      evidence: "BENCHMARK_CARD.md section 2 documents unique id and index fields, checksum, schema, and fixed path."
+    - id: accessible
+      description: "Access is provided through persistent, open protocols (Accessible)."
+      met: false
+      evidence: "BENCHMARK_CARD.md sections 2 and 7: access is only through a restricted supplied local filesystem path."
+    - id: interoperable
+      description: "Formats and metadata follow community standards (Interoperable)."
+      met: false
+      evidence: "BENCHMARK_CARD.md section 2: Python/pandas pickle is implementation-specific, not a community interchange standard."
+    - id: reusable
+      description: "Versioning with associated preprocessing scripts enables full reproducibility (Reusable)."
+      met: true
+      evidence: "Dataset checksum and exact schema are in BENCHMARK_CARD.md section 2; repo/language/llama2-70b/processorca.py records filtering, seeds, and sampling."
+  splits_defined:
+    description: "A canonical, non-overlapping train/validation/test split is provided."
+    met: false
+    evidence: "BENCHMARK_CARD.md section 2 states only the fixed validation set is supplied; no canonical training/test split is provided."
+
+performance_metrics:
+  definition_level: 3
+  definition_evidence: "BENCHMARK_CARD.md section 4 gives evaluator, formulas, precision, deduplication, empty-output behavior, invalid-input behavior, and comparison direction."
+  quality_level: 2
+  quality_evidence: "ROUGE-1/2/L measure lexical overlap quality for this fixed text-generation target and generated tokens/sample exposes output-length behavior; all requested solution outputs are covered (BENCHMARK_CARD.md section 4)."
+
+reference_solution:
+  - id: publicly_available
+    description: "A reference solution is publicly available."
+    met: false
+    evidence: "Only a local source snapshot and restricted model/data are evidenced; public availability was not verified and prohibited external sources were not accessed."
+  - id: well_documented
+    description: "The provided reference solution is well documented."
+    met: true
+    evidence: "repo/language/llama2-70b/README.md plus BENCHMARK_CARD.md sections 3-6 document model, commands, generation, evaluation, and outputs."
+  - id: requirements_listed
+    description: "All hardware and/or software requirements to run the reference solution are listed."
+    met: true
+    evidence: "BENCHMARK_CARD.md sections 1 and 6; repo/language/llama2-70b/{README.md,Dockerfile,build.sh}."
+  - id: metrics_evaluated
+    description: "All metrics defined as part of the benchmark are evaluated as part of the reference solution."
+    met: true
+    evidence: "repo/language/llama2-70b/evaluate-accuracy.py prints rouge1, rouge2, rougeL, and tokens_per_sample as specified in BENCHMARK_CARD.md section 4."
+  - id: baseline_open
+    description: "The baseline solution/model is openly available for study (architecture, hyperparameters, and training code if a neural network)."
+    met: false
+    evidence: "The checkpoint and inference architecture are locally supplied, but no training code/hyperparameters or evidence of open model access is present."
+
+documentation:
+  - id: task_explained
+    description: "The task is explained and well documented."
+    met: true
+    evidence: "BENCHMARK_CARD.md sections 1-6 and repo/language/llama2-70b/README.md."
+  - id: background_explained
+    description: "The task and benchmark background (scientific and otherwise) is clearly explained."
+    met: true
+    evidence: "BENCHMARK_CARD.md sections 1-3 and repo/language/llama2-70b/README.md explain OpenOrca generation, model, and MLPerf Offline accuracy context."
+  - id: motivation_explained
+    description: "The motivation for the benchmark is clearly explained."
+    met: false
+    evidence: "The artifacts explain what to run but do not state a scientific motivation or intended decision enabled by the benchmark."
+  - id: evaluation_explained
+    description: "The evaluation criteria are clearly explained."
+    met: true
+    evidence: "BENCHMARK_CARD.md sections 4-6 specify formulas, edge cases, output evidence, and replay pass conditions."
+  - id: paper_exists
+    description: "An academic paper about the benchmark exists."
+    met: false
+    evidence: "No academic paper is included or cited in the supplied benchmark artifacts."
+
+motifs:
+  scientific_motifs: ["Computational Science & AI"]
+  ai_ml_motif: "Generative"
+  computing_motifs: ["Memory Bound", "Throughput Bound"]

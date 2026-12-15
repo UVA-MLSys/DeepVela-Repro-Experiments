@@ -1,0 +1,28 @@
+rubric_id: gpu_used__retinanet-onnxruntime
+phase_id: execution
+claim: The onnxruntime target's inference session ran on the CUDA execution provider, as the log of that
+  target records. The stock backend silently falls back to CPU when the CUDA provider is unavailable or
+  USE_GPU is off.
+target: retinanet-onnxruntime
+critical: true
+cache_conditions: []
+source_refs:
+- path: vision/classification_and_detection/python/backend_onnxruntime.py
+  sha256: 26c1f505442a153f8f127f4930c213d9b99f82143063132f35c67f2677ad2d0b
+  excerpt: model_path, opt, providers=["CUDAExecutionProvider"]
+- path: vision/classification_and_detection/python/backend_onnxruntime.py
+  sha256: 26c1f505442a153f8f127f4930c213d9b99f82143063132f35c67f2677ad2d0b
+  excerpt: providers=["CPUExecutionProvider"]
+prerequisites:
+- openimages_val_images_available
+- openimages_annotations_available
+evidence_contract:
+  artifacts: []
+checker:
+  kind: builtin.landmark
+  args:
+    pattern: 'onnxruntime providers: \[''CUDAExecutionProvider'''
+    files:
+    - '**/retinanet-onnxruntime/**/*.log'
+applicable: true
+pass_threshold: 1.0

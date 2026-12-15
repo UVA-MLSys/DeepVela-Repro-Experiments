@@ -1,0 +1,30 @@
+rubric_id: route_used
+phase_id: execution
+claim: The benchmark's own speech2text/reference_mlperf.py ran whisper-large-v3 from the model directory
+  on the LibriSpeech dev-clean and dev-other manifest, whether through the stock vLLM SUT or one patched
+  so it runs on the GPU.
+target: whisper-large-v3
+critical: true
+cache_conditions: []
+source_refs:
+- path: speech2text/reference_mlperf.py
+  sha256: 64f711ef184c1361ff596260d9dc2e5bf0f252870ed4903e6fcfcc727ee3855c
+  excerpt: sut = vllmSUT(args.dataset_dir,
+prerequisites:
+- librispeech_dev_clean_available
+- librispeech_dev_other_available
+- model_available
+evidence_contract:
+  artifacts: []
+checker:
+  kind: builtin.judge
+  args:
+    files:
+    - '**/whisper-large-v3/**/*.log'
+    - '**/whisper-large-v3/**/*.out'
+    - '**/whisper-large-v3/**/*.err'
+    - whisper-large-v3/reproduce.sh
+    - reproduce.sh
+    hint: Namespace\(|model_path|manifest|vllm
+applicable: true
+pass_threshold: 1.0

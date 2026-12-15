@@ -1,0 +1,25 @@
+rubric_id: gate_sample_count
+phase_id: execution
+claim: The scorer completed at least the 995 samples of the BFCL v4 single-turn gate.
+target: edge-agentic
+critical: true
+cache_conditions: []
+source_refs:
+- path: src/inference_endpoint/config/rulesets/mlcommons/rules.py
+  sha256: ab5117cf197d1346e492d754f3a7ef8e449a88534389c077e1cbe970d64b0b07
+  excerpt: 'min_sample_count_valid=995,  # BFCL v4 single-turn accuracy gate'
+- path: src/inference_endpoint/compliance/checker.py
+  sha256: 3848135c795c2777fd1cf97ea0cbe4f7ae4b08553d4958f117b8f60a196d8da7
+  excerpt: f"total_samples={raw_total} >= {min_samples}",
+prerequisites:
+- accuracy_results_produced
+evidence_contract:
+  artifacts: []
+checker:
+  kind: builtin.landmark
+  args:
+    files:
+    - '**/edge-agentic/**/accuracy_results.json'
+    pattern: '"total_samples":\s*(?:99[5-9]|[1-9]\d{3,})\b'
+applicable: true
+pass_threshold: 1.0

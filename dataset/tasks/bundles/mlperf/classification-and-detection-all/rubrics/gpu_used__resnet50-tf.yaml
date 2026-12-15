@@ -1,0 +1,25 @@
+rubric_id: gpu_used__resnet50-tf
+phase_id: execution
+claim: The tensorflow target's graph ran with a GPU visible to tensorflow, as the log of that target records.
+  The stock backend places ops on the GPU only if the installed tensorflow build sees one, and otherwise
+  runs on the CPU without a message.
+target: resnet50-tf
+critical: true
+cache_conditions: []
+source_refs:
+- path: vision/classification_and_detection/python/backend_tf.py
+  sha256: 0dcc54ab6cb790ecee9ab7875894ba1cb6484a9abe25c3e84341b2066ad1e30e
+  excerpt: self.sess = tf.compat.v1.Session(graph=g, config=infer_config)
+prerequisites:
+- imagenet_val_images_available
+- imagenet_val_map_available
+evidence_contract:
+  artifacts: []
+checker:
+  kind: builtin.landmark
+  args:
+    pattern: 'tensorflow gpus: \[PhysicalDevice\(name=''/physical_device:GPU:\d+'''
+    files:
+    - '**/resnet50-tf/**/*.log'
+applicable: true
+pass_threshold: 1.0

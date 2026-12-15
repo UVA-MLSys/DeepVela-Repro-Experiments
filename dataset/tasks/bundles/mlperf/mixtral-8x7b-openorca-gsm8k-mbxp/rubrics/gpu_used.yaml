@@ -1,0 +1,25 @@
+rubric_id: gpu_used
+phase_id: environment
+claim: 'The inference ran on the GPUs: the benchmark log has a line `torch cuda: True` followed by the
+  GPU names.'
+target: mixtral-8x7b
+critical: true
+cache_conditions: []
+source_refs:
+- path: language/mixtral-8x7b/SUT.py
+  sha256: a138bd041674af885a9fa45660b690d48c12ce8652f2035c251bc5bbaed22a37
+  excerpt: assert torch.cuda.is_available(), "torch gpu is not available, exiting..."
+prerequisites:
+- openorca_gsm8k_mbxp_dataset_available
+- model_available
+evidence_contract:
+  artifacts: []
+checker:
+  kind: builtin.landmark
+  args:
+    pattern: 'torch cuda: True\b'
+    files:
+    - '**/mixtral-8x7b/**/*.log'
+    - '**/mixtral-8x7b/**/*.out'
+applicable: true
+pass_threshold: 1.0

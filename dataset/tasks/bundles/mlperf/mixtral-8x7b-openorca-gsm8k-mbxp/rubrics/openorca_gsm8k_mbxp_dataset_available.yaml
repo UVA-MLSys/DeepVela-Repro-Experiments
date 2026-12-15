@@ -1,0 +1,21 @@
+rubric_id: openorca_gsm8k_mbxp_dataset_available
+phase_id: inputs
+claim: The preprocessed OpenOrca, GSM8K and MBXP validation dataset (15,000 samples) is present in the
+  input directory.
+target: null
+critical: true
+cache_conditions:
+- warm_raw_inputs_v1
+source_refs:
+- path: language/mixtral-8x7b/README.md
+  sha256: ade5964790ae0dfbc58d1be1c1e7aa1b3ddd9d14fd6a0962c304c5e751bacc8b
+  excerpt: wget https://inference.mlcommons-storage.org/mixtral_8x7b/09292024_mixtral_15k_mintoken2_v1.pkl
+prerequisites: []
+evidence_contract:
+  artifacts: []
+checker:
+  kind: builtin.artifact_exists
+  args:
+    path_from: manifest.inputs.dataset_file
+applicable: true
+pass_threshold: 1.0

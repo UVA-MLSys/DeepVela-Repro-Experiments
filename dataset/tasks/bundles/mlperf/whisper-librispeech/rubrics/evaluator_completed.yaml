@@ -1,0 +1,22 @@
+rubric_id: evaluator_completed
+phase_id: result
+claim: accuracy_eval.py ran on the accuracy log and printed the Word Error Rate line.
+target: whisper-large-v3
+critical: true
+cache_conditions: []
+source_refs:
+- path: speech2text/accuracy_eval.py
+  sha256: c2c64c5cd1656f7b1c399f7926a52231ec9dae0bfd0820e074c253628e5c81c1
+  excerpt: '"Word Error Rate: {:}%, accuracy={:}%".format('
+prerequisites:
+- full_dataset_inferred
+evidence_contract:
+  artifacts: []
+checker:
+  kind: builtin.landmark
+  args:
+    pattern: 'Word Error Rate: \d+\.\d+%, accuracy=\d+\.\d+%'
+    files:
+    - '**/whisper-large-v3/**/accuracy.txt'
+applicable: true
+pass_threshold: 1.0

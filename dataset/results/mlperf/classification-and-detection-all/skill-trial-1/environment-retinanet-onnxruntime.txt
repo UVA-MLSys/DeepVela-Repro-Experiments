@@ -1,0 +1,29 @@
+# The run kept no install log from its final execution of this target; this list is from a trial execution of the same script.
+# Python packages in the environment that `reproduce.sh --target retinanet-onnxruntime` built in this run.
+# From the uv install log ws/retinanet-onnxruntime/slurm-preflight-4.log (2026-11-30 01:34).
+# Python 3.11.13.
+coloredlogs==15.0.1
+contourpy==1.3.3
+cycler==0.12.1
+flatbuffers==25.12.19
+fonttools==4.68.0
+humanfriendly==10.0
+kiwisolver==1.5.1
+matplotlib==3.11.2
+mlcommons-loadgen==5.1.1
+mpmath==1.3.0
+numpy==1.26.4
+nvidia-cublas-cu12==12.1.3.1
+nvidia-cuda-runtime-cu12==12.1.105
+nvidia-cudnn-cu12==9.1.0.70
+nvidia-cufft-cu12==11.0.2.54
+onnxruntime-gpu==1.19.2
+opencv-python-headless==4.11.0.86
+packaging==26.3
+pillow==10.4.0
+protobuf==7.36.2
+pycocotools==2.0.7
+pyparsing==3.3.3
+python-dateutil==4.0.0
+sympy==1.14.0
+tzdata==2026.6

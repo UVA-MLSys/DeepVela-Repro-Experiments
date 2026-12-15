@@ -1,0 +1,33 @@
+rubric_id: quality_rule_satisfied
+phase_id: result
+claim: The reported overall_accuracy and normalized_single_turn_score are at least 0.97 of the README's single-turn references
+  (no upper bound).
+target: edge-agentic
+critical: true
+cache_conditions: []
+source_refs:
+- path: examples/11_Edge_Agentic_Example/README.md
+  sha256: 046200b48d4857b76f2d0be9cee7a753e49e56f9caebce921ecc486d6252190f
+  excerpt: "score is **\u2265 0.97 \xD7 reference**, with no upper bound"
+- path: examples/11_Edge_Agentic_Example/README.md
+  sha256: 046200b48d4857b76f2d0be9cee7a753e49e56f9caebce921ecc486d6252190f
+  excerpt: "| Overall         | 86.23%    | **\u2265 83.64%**            |"
+- path: examples/11_Edge_Agentic_Example/README.md
+  sha256: 046200b48d4857b76f2d0be9cee7a753e49e56f9caebce921ecc486d6252190f
+  excerpt: "| Normalized (ST) | 87.96%    | **\u2265 85.32%**            |"
+prerequisites:
+- reported_value_in_evaluator_output
+evidence_contract:
+  artifacts: []
+checker:
+  kind: builtin.metric_bounds
+  args:
+    report_path:
+    - edge-agentic
+    bounds:
+      overall_accuracy:
+        min: 83.6431
+      normalized_single_turn_score:
+        min: 85.3212
+applicable: true
+pass_threshold: 1.0

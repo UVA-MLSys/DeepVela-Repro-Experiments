@@ -1,0 +1,21 @@
+rubric_id: accuracy_log_produced__retinanet-pytorch
+phase_id: execution
+claim: The accuracy-mode run wrote mlperf_log_accuracy.json, the file accuracy-openimages.py reads.
+target: retinanet-pytorch
+critical: true
+cache_conditions: []
+source_refs:
+- path: vision/classification_and_detection/tools/accuracy-openimages.py
+  sha256: 26942572f9ce1f5d43b794cbcfe0b771f849bb39107563d832b2d8a9b9f58cbd
+  excerpt: results = json.load(f)
+prerequisites:
+- openimages_val_images_available
+- openimages_annotations_available
+evidence_contract:
+  artifacts: []
+checker:
+  kind: builtin.artifact_exists
+  args:
+    path: '**/retinanet-pytorch/**/mlperf_log_accuracy.json'
+applicable: true
+pass_threshold: 1.0

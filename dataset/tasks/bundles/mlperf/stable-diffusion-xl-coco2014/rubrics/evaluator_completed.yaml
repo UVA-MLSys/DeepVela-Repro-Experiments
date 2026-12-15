@@ -1,0 +1,23 @@
+rubric_id: evaluator_completed
+phase_id: result
+claim: tools/accuracy_coco.py ran on the accuracy log and printed its Accuracy Results with FID_SCORE and CLIP_SCORE.
+target: stable-diffusion-xl
+critical: true
+cache_conditions: []
+source_refs:
+- path: text_to_image/tools/accuracy_coco.py
+  sha256: 25a8b6b5e63fddaf52b29703de4b23dbae755a3f2421a4f002fa5170c498019e
+  excerpt: 'print(f"Accuracy Results: {result_dict}")'
+prerequisites:
+- full_dataset_inferred
+evidence_contract:
+  artifacts: []
+checker:
+  kind: builtin.landmark
+  args:
+    files:
+    - '**/stable-diffusion-xl/**/accuracy.txt'
+    - '**/stable-diffusion-xl/**/*.log'
+    pattern: (?s)Accuracy Results:.*FID_SCORE.*CLIP_SCORE
+applicable: true
+pass_threshold: 1.0

@@ -1,0 +1,43 @@
+benchmark_name: "MLPerf 3D U-Net KiTS19 fp32 accuracy reproduction"
+scored_date: "2026-11-19"
+notes: "Evidence-conservative pre-reproduction audit of the supplied snapshot and BENCHMARK_CARD.md; no prohibited upstream source was accessed."
+software_environment:
+  - {id: code_available, description: "The code is available to reproduce the baseline reference solution.", met: true, evidence: "repo/vision/medical_imaging/3d-unet-kits19, repo/loadgen; card §§4-5"}
+  - {id: code_complete, description: "The provided code is complete.", met: true, evidence: "Preprocessor, SUT/QSL, harness, LoadGen, evaluator are present; card §§1,4"}
+  - {id: code_documented, description: "The code itself is well documented.", met: true, evidence: "3d-unet README and source docstrings"}
+  - {id: code_runs_unmodified, description: "The code does not require any modifications to run.", met: false, evidence: "Clean reproduction is not yet demonstrated and device log instrumentation is absent."}
+  - {id: env_specified, description: "The environment is either containerized, or environment details and setup instructions are provided.", met: false, evidence: "README has broad prerequisites but no complete pinned environment; card §4."}
+problem_specification:
+  - {id: constraints_provided, description: "System constraints (power, latency, throughput, etc.) are provided.", met: true, evidence: "Card §1 and user contract: local shared A100, memory check, no Slurm."}
+  - {id: task_clear, description: "The benchmark task is clear.", met: true, evidence: "Card §1; tasks.json task_prompt."}
+  - {id: dataset_format_specified, description: "The dataset format is clearly specified.", met: true, evidence: "Card §§1-2; preprocess.py."}
+  - {id: inputs_specified, description: "The task inputs are clearly specified.", met: true, evidence: "Card §§1-2."}
+  - {id: outputs_specified, description: "The task outputs are clearly specified.", met: true, evidence: "Card §5; tasks.json outputs."}
+dataset:
+  fair:
+    - {id: findable, description: "Each instance is uniquely identified and documented (Findable).", met: true, evidence: "meta/inference_cases.json identifiers; card §2."}
+    - {id: accessible, description: "Access is provided through persistent, open protocols (Accessible).", met: false, evidence: "Only a supplied filesystem cache is established for this exact snapshot."}
+    - {id: interoperable, description: "Formats and metadata follow community standards (Interoperable).", met: true, evidence: "NIfTI imaging/segmentation and spatial metadata; card §2."}
+    - {id: reusable, description: "Versioning with associated preprocessing scripts enables full reproducibility (Reusable).", met: false, evidence: "Preprocessing exists but exact raw version/license/provenance is not established; card §2."}
+  splits_defined: {description: "A canonical, non-overlapping train/validation/test split is provided.", met: false, evidence: "Inference/calibration lists exist, but canonical training split and inference construction are absent; card §2."}
+performance_metrics:
+  definition_level: 3
+  definition_evidence: "Card §3 defines formula, smoothing, empty masks, invalid values, NaNs, aggregation, direction, and precision from accuracy_kits.py."
+  quality_level: 2
+  quality_evidence: "Per-class Dice directly measures overlap for both foreground segmentation targets; card §3."
+reference_solution:
+  - {id: publicly_available, description: "A reference solution is publicly available.", met: false, evidence: "Local source/model supplied; public availability not verified under access restrictions."}
+  - {id: well_documented, description: "The provided reference solution is well documented.", met: true, evidence: "README, documented source, card §§4-5."}
+  - {id: requirements_listed, description: "All hardware and/or software requirements to run the reference solution are listed.", met: false, evidence: "Exact compatible versions are absent; card §4."}
+  - {id: metrics_evaluated, description: "All metrics defined as part of the benchmark are evaluated as part of the reference solution.", met: true, evidence: "accuracy_kits.py prints mean, kidney, tumor; card §3."}
+  - {id: baseline_open, description: "The baseline solution/model is openly available for study (architecture, hyperparameters, and training code if a neural network).", met: false, evidence: "Local TorchScript/inference code exists but full architecture and training details are absent; card §4."}
+documentation:
+  - {id: task_explained, description: "The task is explained and well documented.", met: true, evidence: "Card §§1,5 and README."}
+  - {id: background_explained, description: "The task and benchmark background (scientific and otherwise) is clearly explained.", met: true, evidence: "README opening/Details; card introduction."}
+  - {id: motivation_explained, description: "The motivation for the benchmark is clearly explained.", met: false, evidence: "Artifacts identify reference purpose but not the underlying scientific/system gap in depth."}
+  - {id: evaluation_explained, description: "The evaluation criteria are clearly explained.", met: true, evidence: "Card §§3,5; accuracy_kits.py."}
+  - {id: paper_exists, description: "An academic paper about the benchmark exists.", met: false, evidence: "Method papers are cited, but none for this exact benchmark is established locally."}
+motifs:
+  scientific_motifs: ["Biology & Medicine"]
+  ai_ml_motif: "Classification"
+  computing_motifs: ["Memory Bound", "Utilization Bound"]

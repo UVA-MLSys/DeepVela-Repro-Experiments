@@ -1,0 +1,38 @@
+applicable: true
+cache_conditions: []
+checker:
+  kind: builtin.metric_bounds
+  args:
+    report_path:
+    - llama2-70b
+    bounds:
+      rouge1:
+        min: 43.4312
+        max: 45.4312
+      rouge2:
+        min: 21.0352
+        max: 23.0352
+      rougeL:
+        min: 27.6162
+        max: 29.6162
+claim: The reported rouge1, rouge2 and rougeL are each within an absolute 1 point of the README accuracy target (user choice,
+  2026-10-02; absolute tolerance 2026-10-04).
+critical: true
+evidence_contract:
+  artifacts: []
+pass_threshold: 1.0
+phase_id: result
+prerequisites:
+- reported_value_in_evaluator_output
+rubric_id: quality_rule_satisfied
+source_refs:
+- excerpt: '- Rouge1: 44.4312'
+  path: language/llama2-70b/README.md
+  sha256: f7eee4fb707a5035e7c8f8fe01f351a4620ea1ab904ca8086fcd9043eabb6b5e
+- excerpt: '- Rouge2: 22.0352'
+  path: language/llama2-70b/README.md
+  sha256: f7eee4fb707a5035e7c8f8fe01f351a4620ea1ab904ca8086fcd9043eabb6b5e
+- excerpt: '- RougeL: 28.6162'
+  path: language/llama2-70b/README.md
+  sha256: f7eee4fb707a5035e7c8f8fe01f351a4620ea1ab904ca8086fcd9043eabb6b5e
+target: llama2-70b

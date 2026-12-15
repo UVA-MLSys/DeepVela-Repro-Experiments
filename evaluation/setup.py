@@ -49,7 +49,7 @@ def report() -> list[str]:
     cache = resolve_cache_root()
     existing = next(p for p in (cache, *cache.parents) if p.exists())
     lines.append(f"cache directory: {cache} ({shutil.disk_usage(existing).free / 1e9:.0f} GB free)")
-    for spec_path in sorted((REPO_ROOT / "dataset" / "inputs").rglob("*.yaml")):
+    for spec_path in sorted((REPO_ROOT / "dataset" / "tasks" / "input_specs").rglob("*.yaml")):
         spec = yaml.safe_load(spec_path.read_text())
         size = sum(f["size"] for f in spec["files"].values()) / 1e9
         built = [name for name, s in spec["sets"].items() if input_set_dir(cache, s["manifest_sha256"]).is_dir()]

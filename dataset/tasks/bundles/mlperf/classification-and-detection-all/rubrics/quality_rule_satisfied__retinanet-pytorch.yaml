@@ -1,0 +1,28 @@
+rubric_id: quality_rule_satisfied__retinanet-pytorch
+phase_id: result
+claim: 'The reported mAP for retinanet-pytorch is within an absolute 1 percentage point of its documented README row,
+  37.55% (README: 0.3755) (pytorch, fp32 resnext50_32x4d_fpn.pth).'
+target: retinanet-pytorch
+critical: true
+cache_conditions: []
+source_refs:
+- path: vision/classification_and_detection/README.md
+  sha256: b1bf4720e86587532fba50d3f0e76121426d6f1257d6e95d555b711a40578726
+  excerpt: '| retinanet 800x800 | pytorch | mAP 0.3755 | OpenImages mlperf validation set resized to 800x800
+    |'
+prerequisites:
+- openimages_val_images_available
+- openimages_annotations_available
+evidence_contract:
+  artifacts: []
+checker:
+  kind: builtin.metric_bounds
+  args:
+    report_path:
+    - retinanet-pytorch
+    bounds:
+      mAP:
+        min: 36.55
+        max: 38.55
+applicable: true
+pass_threshold: 1.0

@@ -1,0 +1,25 @@
+rubric_id: gpu_used
+phase_id: environment
+claim: 'The inference ran on the GPU: main.py ran with --gpu and the benchmark log has a line `pytorch device: cuda` naming
+  the device the model''s parameters are on.'
+target: gpt-j
+critical: true
+cache_conditions: []
+source_refs:
+- path: language/gpt-j/backend_PyTorch.py
+  sha256: a917204434e95dbdbac1cc2a3a927eff244408a66fa0ea6e200e6fcf331af11e
+  excerpt: assert torch.cuda.is_available(), "torch gpu is not available, exiting..."
+prerequisites:
+- cnndm_dataset_available
+- model_available
+evidence_contract:
+  artifacts: []
+checker:
+  kind: builtin.landmark
+  args:
+    files:
+    - '**/gpt-j/**/*.log'
+    - '**/gpt-j/**/*.out'
+    pattern: 'pytorch device: cuda\b'
+applicable: true
+pass_threshold: 1.0

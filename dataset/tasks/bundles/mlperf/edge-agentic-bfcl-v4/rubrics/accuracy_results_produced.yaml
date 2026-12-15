@@ -1,0 +1,20 @@
+rubric_id: accuracy_results_produced
+phase_id: execution
+claim: The run wrote accuracy_results.json to the output directory.
+target: edge-agentic
+critical: true
+cache_conditions: []
+source_refs:
+- path: examples/11_Edge_Agentic_Example/README.md
+  sha256: 046200b48d4857b76f2d0be9cee7a753e49e56f9caebce921ecc486d6252190f
+  excerpt: Results are written to `results/edge_agentic_full_run/`.
+prerequisites:
+- model_available
+evidence_contract:
+  artifacts: []
+checker:
+  kind: builtin.artifact_exists
+  args:
+    path: '**/edge-agentic/out/accuracy_results.json'
+applicable: true
+pass_threshold: 1.0

@@ -1,0 +1,23 @@
+rubric_id: evaluator_completed__retinanet-pytorch
+phase_id: result
+claim: The documented evaluator tools/accuracy-openimages.py completed and printed its mAP=..% line.
+target: retinanet-pytorch
+critical: true
+cache_conditions: []
+source_refs:
+- path: vision/classification_and_detection/tools/accuracy-openimages.py
+  sha256: 26942572f9ce1f5d43b794cbcfe0b771f849bb39107563d832b2d8a9b9f58cbd
+  excerpt: print("mAP={:.3f}%".format(100.0 * cocoEval.stats[0]))
+prerequisites:
+- openimages_val_images_available
+- openimages_annotations_available
+evidence_contract:
+  artifacts: []
+checker:
+  kind: builtin.landmark
+  args:
+    pattern: mAP=\d+\.\d{3}%
+    files:
+    - '**/retinanet-pytorch/**/accuracy.txt'
+applicable: true
+pass_threshold: 1.0

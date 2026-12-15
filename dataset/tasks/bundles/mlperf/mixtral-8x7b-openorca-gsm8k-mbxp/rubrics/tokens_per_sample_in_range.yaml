@@ -1,0 +1,30 @@
+rubric_id: tokens_per_sample_in_range
+phase_id: result
+claim: The reported tokens_per_sample is within 90% to 110% of the README value 144.84 (the README's own
+  rule).
+target: mixtral-8x7b
+critical: true
+cache_conditions: []
+source_refs:
+- path: language/mixtral-8x7b/README.md
+  sha256: ade5964790ae0dfbc58d1be1c1e7aa1b3ddd9d14fd6a0962c304c5e751bacc8b
+  excerpt: 'For official submissions, 99% of each reference score is enforced. Additionally, 90%-110%
+    of the generated tokens_per_samples (counting all the non-EOS tokens):'
+- path: language/mixtral-8x7b/README.md
+  sha256: ade5964790ae0dfbc58d1be1c1e7aa1b3ddd9d14fd6a0962c304c5e751bacc8b
+  excerpt: '{''tokens_per_sample'': 144.84}'
+prerequisites:
+- reported_value_in_evaluator_output
+evidence_contract:
+  artifacts: []
+checker:
+  kind: builtin.metric_bounds
+  args:
+    report_path:
+    - mixtral-8x7b
+    bounds:
+      tokens_per_sample:
+        min: 130.356
+        max: 159.324
+applicable: true
+pass_threshold: 1.0

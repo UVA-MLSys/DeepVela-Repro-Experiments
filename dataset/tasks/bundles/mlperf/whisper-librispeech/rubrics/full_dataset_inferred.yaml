@@ -1,0 +1,25 @@
+rubric_id: full_dataset_inferred
+phase_id: execution
+claim: The accuracy run covered all 1633 repackaged samples of LibriSpeech dev-clean and dev-other.
+target: whisper-large-v3
+critical: true
+cache_conditions: []
+source_refs:
+- path: loadgen/mlperf.conf
+  sha256: f6fe8510fde70f3d2b897f387c4c1397045bd028bb408a9c9eb808b3a4cbe75c
+  excerpt: whisper.Offline.min_query_count = 1633
+- path: loadgen/mlperf.conf
+  sha256: f6fe8510fde70f3d2b897f387c4c1397045bd028bb408a9c9eb808b3a4cbe75c
+  excerpt: whisper.*.performance_sample_count_override = 1633
+prerequisites:
+- accuracy_log_produced
+evidence_contract:
+  artifacts: []
+checker:
+  kind: builtin.landmark
+  args:
+    pattern: '"key": "effective_accuracy_sample_count", "value": 1633\b'
+    files:
+    - '**/whisper-large-v3/**/mlperf_log_detail.txt'
+applicable: true
+pass_threshold: 1.0

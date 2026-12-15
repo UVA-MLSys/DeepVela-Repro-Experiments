@@ -1,0 +1,26 @@
+rubric_id: model_available__resnet50-pytorch
+phase_id: inputs
+claim: The documented model file for pytorch, fp32 resnet50-19c8e357.pth is present at the path run_common.sh
+  loads.
+target: resnet50-pytorch
+critical: true
+cache_conditions:
+- warm_raw_inputs_v1
+source_refs:
+- path: vision/classification_and_detection/run_common.sh
+  sha256: edb3decb148f701d595c7a7616966e0733d9e5e8eefcbb17b3ac6cfe5b77474d
+  excerpt: model_path="$MODEL_DIR/resnet50-19c8e357.pth"
+- path: vision/classification_and_detection/README.md
+  sha256: b1bf4720e86587532fba50d3f0e76121426d6f1257d6e95d555b711a40578726
+  excerpt: '| resnet50-v1.5 | pytorch | 76.014% | imagenet2012 validation |'
+prerequisites:
+- imagenet_val_images_available
+- imagenet_val_map_available
+evidence_contract:
+  artifacts: []
+checker:
+  kind: builtin.artifact_exists
+  args:
+    path_from: manifest.inputs.model_pytorch_checkpoint
+applicable: true
+pass_threshold: 1.0

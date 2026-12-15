@@ -1,0 +1,126 @@
+# MLCommons Science Benchmarks Ontology rating, evidence limited to local artifacts.
+benchmark_name: "BERT-Large SQuAD v1.1 Offline Accuracy Reproduction"
+scored_date: "2026-11-22"
+notes: "Scored after formalizing the contract but before baseline reproduction. False means the cited allowed artifacts do not establish the criterion; it does not assert the fact is globally false."
+
+software_environment:
+  - id: code_available
+    description: "The code is available to reproduce the baseline reference solution."
+    met: true
+    evidence: "BENCHMARK_CARD.md §4 and §5; repo/language/bert/run.py, pytorch_SUT.py, accuracy-squad.py, evaluate_v1.1.py."
+  - id: code_complete
+    description: "The provided code is complete."
+    met: true
+    evidence: "BENCHMARK_CARD.md §4-5 identifies the harness, SUT, evaluator, LoadGen source, and separately staged DeepLearningExamples dependency needed for an end-to-end run."
+  - id: code_documented
+    description: "The code itself is well documented."
+    met: true
+    evidence: "repo/language/bert/README.md Commands/Details plus docstrings and comments in squad_QSL.py, accuracy-squad.py, and evaluate_v1.1.py."
+  - id: code_runs_unmodified
+    description: "The code does not require any modifications to run."
+    met: false
+    evidence: "BENCHMARK_CARD.md §5: a wrapper must stage the separately supplied DeepLearningExamples tree, set data/model paths, and create dependencies; no clean-copy wrapper existed at audit time."
+  - id: env_specified
+    description: "The environment is either containerized, or environment details and setup instructions are provided."
+    met: true
+    evidence: "BENCHMARK_CARD.md §4 Requirements and §5 protocol/environment specify hardware, inputs, source pins, package-cache constraints, and setup interface."
+
+problem_specification:
+  - id: constraints_provided
+    description: "System constraints (power, latency, throughput, etc.) are provided."
+    met: true
+    evidence: "BENCHMARK_CARD.md §1 System constraints fixes local A100 execution, GPU serialization, Offline AccuracyOnly mode, input boundaries, cache, and explicitly states no performance acceptance bound."
+  - id: task_clear
+    description: "The benchmark task is clear."
+    met: true
+    evidence: "BENCHMARK_CARD.md §1 Task specifies extractive QA with BERT-Large fp32 via PyTorch and LoadGen."
+  - id: dataset_format_specified
+    description: "The dataset format is clearly specified."
+    met: true
+    evidence: "BENCHMARK_CARD.md §2 Schema enumerates the complete nested JSON schema."
+  - id: inputs_specified
+    description: "The task inputs are clearly specified."
+    met: true
+    evidence: "BENCHMARK_CARD.md §1 Inputs and §2 identify hashes, preprocessing dimensions, tensors, and dataset records."
+  - id: outputs_specified
+    description: "The task outputs are clearly specified."
+    met: true
+    evidence: "BENCHMARK_CARD.md §1 Outputs and Required Result Record specify logits, answer strings, three files, and report JSON."
+
+dataset:
+  fair:
+    - id: findable
+      description: "Each instance is uniquely identified and documented (Findable)."
+      met: true
+      evidence: "BENCHMARK_CARD.md §2 Schema: every QA has an id; the fixed file has a path and SHA-256."
+    - id: accessible
+      description: "Access is provided through persistent, open protocols (Accessible)."
+      met: false
+      evidence: "BENCHMARK_CARD.md §2 Access: only a task-local read-only path is established; no persistent open dataset URL is evidenced."
+    - id: interoperable
+      description: "Formats and metadata follow community standards (Interoperable)."
+      met: true
+      evidence: "BENCHMARK_CARD.md §2 Schema documents UTF-8 JSON and conventional text/offset fields."
+    - id: reusable
+      description: "Versioning with associated preprocessing scripts enables full reproducibility (Reusable)."
+      met: false
+      evidence: "BENCHMARK_CARD.md §2 FAIR status: v1.1 and feature code exist, but collection/generation and all canonical splits are absent."
+  splits_defined:
+    description: "A canonical, non-overlapping train/validation/test split is provided."
+    met: false
+    evidence: "BENCHMARK_CARD.md §2 Splits: only validation is supplied; train/test construction and non-overlap are unknown."
+
+performance_metrics:
+  definition_level: 3
+  definition_evidence: "BENCHMARK_CARD.md §3 gives normalization, equations, aggregation, direction, missing-answer behavior, zero-overlap handling, and invalid/empty edge cases, citing evaluate_v1.1.py."
+  quality_level: 2
+  quality_evidence: "BENCHMARK_CARD.md §3: exact match captures complete correctness and token F1 captures partial span overlap over every validation question."
+
+reference_solution:
+  - id: publicly_available
+    description: "A reference solution is publicly available."
+    met: true
+    evidence: "repo/language/bert/README.md describes this as the reference implementation, provides Apache-2.0 licensing, and links model artifacts; the pinned local copy is supplied."
+  - id: well_documented
+    description: "The provided reference solution is well documented."
+    met: true
+    evidence: "BENCHMARK_CARD.md §4 plus repo/language/bert/README.md Commands/Details document architecture, invocation, inputs, outputs, and evaluation."
+  - id: requirements_listed
+    description: "All hardware and/or software requirements to run the reference solution are listed."
+    met: true
+    evidence: "BENCHMARK_CARD.md §4 Requirements and §5 Environment list accelerator, build/runtime packages, staged trees, inputs, and cache constraints."
+  - id: metrics_evaluated
+    description: "All metrics defined as part of the benchmark are evaluated as part of the reference solution."
+    met: true
+    evidence: "BENCHMARK_CARD.md §3-5 and repo/language/bert/evaluate_v1.1.py evaluate and print both exact_match and f1."
+  - id: baseline_open
+    description: "The baseline solution/model is openly available for study (architecture, hyperparameters, and training code if a neural network)."
+    met: false
+    evidence: "BENCHMARK_CARD.md §4: architecture and weights are supplied, but exact optimizer, schedule, compute, and full training hyperparameters are not established in allowed local artifacts."
+
+documentation:
+  - id: task_explained
+    description: "The task is explained and well documented."
+    met: true
+    evidence: "BENCHMARK_CARD.md §1 and §5 explain the task and clean reproduction protocol."
+  - id: background_explained
+    description: "The task and benchmark background (scientific and otherwise) is clearly explained."
+    met: true
+    evidence: "BENCHMARK_CARD.md §5 Motivation/background and repo/language/bert/README.md opening explain extractive QA and the MLPerf reference implementation context."
+  - id: motivation_explained
+    description: "The motivation for the benchmark is clearly explained."
+    met: true
+    evidence: "BENCHMARK_CARD.md §5 Motivation/background states the clean-copy inference/evaluator reproducibility purpose."
+  - id: evaluation_explained
+    description: "The evaluation criteria are clearly explained."
+    met: true
+    evidence: "BENCHMARK_CARD.md §3 fully defines EM and F1 and §5 defines the run/evaluation sequence."
+  - id: paper_exists
+    description: "An academic paper about the benchmark exists."
+    met: false
+    evidence: "BENCHMARK_CARD.md §5 Citation: no benchmark paper citation is present in the allowed artifacts."
+
+motifs:
+  scientific_motifs: ["Computational Science & AI"]
+  ai_ml_motif: "Reasoning & Generalization"
+  computing_motifs: ["Utilization Bound"]

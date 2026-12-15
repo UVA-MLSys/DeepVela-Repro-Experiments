@@ -1,0 +1,20 @@
+rubric_id: dataset_available
+phase_id: inputs
+claim: The COCO-2014 5,000-caption table (captions/captions.tsv) is present in the input directory.
+target: null
+critical: true
+cache_conditions:
+- warm_raw_inputs_v1
+source_refs:
+- path: text_to_image/README.md
+  sha256: 9787373082ecd21085a50a777822591e4a43d9403d91cfdb3fa404fb39d4218c
+  excerpt: We use a subset of 5000 images and captions of the coco 2014 validation dataset
+prerequisites: []
+evidence_contract:
+  artifacts: []
+checker:
+  kind: builtin.artifact_exists
+  args:
+    path_from: manifest.inputs.dataset_file
+applicable: true
+pass_threshold: 1.0

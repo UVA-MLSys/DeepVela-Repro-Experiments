@@ -1,0 +1,24 @@
+rubric_id: imagenet_val_map_available
+phase_id: inputs
+claim: The ImageNet-2012 validation directory holds val_map.txt, the label list that imagenet.py and accuracy-imagenet.py
+  both read.
+target: null
+critical: true
+cache_conditions:
+- warm_raw_inputs_v1
+source_refs:
+- path: vision/classification_and_detection/python/imagenet.py
+  sha256: a187f441d8262b277f9d61f96feab756fe600823b9b47764b748a47c65798b28
+  excerpt: image_list = os.path.join(data_path, "val_map.txt")
+- path: vision/classification_and_detection/tools/accuracy-imagenet.py
+  sha256: a4adfa7f20fac2090839b3449ed59b25175c4677b74d8c8683098b71dc349d45
+  excerpt: imagenet.append((cols[0], int(cols[1])))
+prerequisites: []
+evidence_contract:
+  artifacts: []
+checker:
+  kind: builtin.artifact_exists
+  args:
+    path_from: manifest.inputs.imagenet_val_map
+applicable: true
+pass_threshold: 1.0

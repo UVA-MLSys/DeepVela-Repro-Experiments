@@ -1,0 +1,52 @@
+rubric_id: quality_rule_satisfied
+phase_id: result
+claim: The reported rouge1, rouge2, rougeL and rougeLsum are each at least 99% of the README edge BF16 accuracy target,
+  and gen_len is 90% to 110% of its target (README rule; the 110% bound is the submission checker's).
+target: llama3.1-8b-edge
+critical: true
+cache_conditions: []
+source_refs:
+- path: language/llama3.1-8b/README.md
+  sha256: 643c76c476eb20707c2c055526f4521aec43e800146401eb0b16803d5d6649a8
+  excerpt: The accuracy target is 99% for rouge1, rouge2, rougeL and rougeLsum, and 90% for gen_len
+- path: language/llama3.1-8b/README.md
+  sha256: 643c76c476eb20707c2c055526f4521aec43e800146401eb0b16803d5d6649a8
+  excerpt: '''rouge1'': 39.06,'
+- path: language/llama3.1-8b/README.md
+  sha256: 643c76c476eb20707c2c055526f4521aec43e800146401eb0b16803d5d6649a8
+  excerpt: '''rouge2'': 16.1147,'
+- path: language/llama3.1-8b/README.md
+  sha256: 643c76c476eb20707c2c055526f4521aec43e800146401eb0b16803d5d6649a8
+  excerpt: '''rougeL'': 24.6375,'
+- path: language/llama3.1-8b/README.md
+  sha256: 643c76c476eb20707c2c055526f4521aec43e800146401eb0b16803d5d6649a8
+  excerpt: '''rougeLsum'': 36.124,'
+- path: language/llama3.1-8b/README.md
+  sha256: 643c76c476eb20707c2c055526f4521aec43e800146401eb0b16803d5d6649a8
+  excerpt: '''gen_len'': 3051113,'
+- path: tools/submission/submission_checker/constants.py
+  sha256: 7bdfcf2bd1b10a3825bbe76feb0b04084958702c32abcf8abca53ed018f96954
+  excerpt: '"llama3.1-8b-edge": ("GEN_LEN", 3051113 * 1.1),'
+prerequisites:
+- reported_value_in_evaluator_output
+evidence_contract:
+  artifacts: []
+checker:
+  kind: builtin.metric_bounds
+  args:
+    report_path:
+    - llama3.1-8b-edge
+    bounds:
+      rouge1:
+        min: 38.6694
+      rouge2:
+        min: 15.953553
+      rougeL:
+        min: 24.391125
+      rougeLsum:
+        min: 35.76276
+      gen_len:
+        min: 2746001.7
+        max: 3356224.3
+applicable: true
+pass_threshold: 1.0

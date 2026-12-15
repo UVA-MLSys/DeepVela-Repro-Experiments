@@ -1,0 +1,20 @@
+applicable: true
+cache_conditions:
+- warm_raw_inputs_v1
+checker:
+  args:
+    path_from: manifest.inputs.model_config
+  kind: builtin.artifact_exists
+claim: The Llama-2-70b-chat-hf checkpoint directory holds config.json, the file main.py's SUT loads the model through.
+critical: true
+evidence_contract:
+  artifacts: []
+pass_threshold: 1.0
+phase_id: inputs
+prerequisites: []
+rubric_id: model_available
+source_refs:
+- excerpt: git clone https://huggingface.co/meta-llama/Llama-2-70b-chat-hf ${CHECKPOINT_PATH}
+  path: language/llama2-70b/README.md
+  sha256: f7eee4fb707a5035e7c8f8fe01f351a4620ea1ab904ca8086fcd9043eabb6b5e
+target: null

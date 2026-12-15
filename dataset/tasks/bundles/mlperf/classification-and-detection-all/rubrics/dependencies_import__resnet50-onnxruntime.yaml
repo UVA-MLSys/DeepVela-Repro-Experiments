@@ -1,0 +1,28 @@
+rubric_id: dependencies_import__resnet50-onnxruntime
+phase_id: environment
+claim: python/main.py got past its imports and argument parsing in the created environment.
+target: resnet50-onnxruntime
+critical: true
+cache_conditions: []
+source_refs:
+- path: vision/classification_and_detection/python/main.py
+  sha256: 49c2f2e6923171bf0989c83240ceca6aaecce80b22d41d3db994a43b1cd28b45
+  excerpt: import mlperf_loadgen as lg
+- path: vision/classification_and_detection/python/main.py
+  sha256: 49c2f2e6923171bf0989c83240ceca6aaecce80b22d41d3db994a43b1cd28b45
+  excerpt: log.info(args)
+prerequisites:
+- imagenet_val_images_available
+- imagenet_val_map_available
+evidence_contract:
+  artifacts: []
+checker:
+  kind: builtin.landmark
+  args:
+    pattern: main:Namespace\(
+    files:
+    - '**/resnet50-onnxruntime/**/*.log'
+    - '**/resnet50-onnxruntime/**/*.out'
+    - '**/resnet50-onnxruntime/**/*.err'
+applicable: true
+pass_threshold: 1.0

@@ -1,0 +1,28 @@
+rubric_id: gpu_used__resnet50-pytorch
+phase_id: execution
+claim: The pytorch target's model ran on a CUDA device, as the log of that target records. Both stock
+  pytorch backends choose cuda only if torch.cuda.is_available() and otherwise run on the CPU without
+  a message.
+target: resnet50-pytorch
+critical: true
+cache_conditions: []
+source_refs:
+- path: vision/classification_and_detection/python/backend_pytorch_native.py
+  sha256: 4584ebbac81b8ab2bdfa72eede2901900090c8c1927e613c7139c0f9c390e59c
+  excerpt: self.device = "cuda:0" if torch.cuda.is_available() else "cpu"
+- path: vision/classification_and_detection/python/backend_pytorch.py
+  sha256: 76634ad97c89848ad6ceeca9b2e32c2ff3ffa0b94ce2010d4e38683f8bc2e8a7
+  excerpt: device = "CUDA:0" if torch.cuda.is_available() else "CPU"
+prerequisites:
+- imagenet_val_images_available
+- imagenet_val_map_available
+evidence_contract:
+  artifacts: []
+checker:
+  kind: builtin.landmark
+  args:
+    pattern: 'pytorch device: cuda'
+    files:
+    - '**/resnet50-pytorch/**/*.log'
+applicable: true
+pass_threshold: 1.0

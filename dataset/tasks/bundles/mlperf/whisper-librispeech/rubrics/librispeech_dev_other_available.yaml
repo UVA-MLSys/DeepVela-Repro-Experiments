@@ -1,0 +1,21 @@
+rubric_id: librispeech_dev_other_available
+phase_id: inputs
+claim: The LibriSpeech dev-other split, one of the two splits the benchmark documents, is present in the
+  input directory.
+target: null
+critical: true
+cache_conditions:
+- warm_raw_inputs_v1
+source_refs:
+- path: speech2text/README.md
+  sha256: dff52810fa1bbb8f16ae54330817074d7a0164cf9628fcb0956351a84256abb2
+  excerpt: We use dev-clean and dev-other splits, which are approximately 10 hours.
+prerequisites: []
+evidence_contract:
+  artifacts: []
+checker:
+  kind: builtin.artifact_exists
+  args:
+    path_from: manifest.inputs.librispeech_dev_other
+applicable: true
+pass_threshold: 1.0

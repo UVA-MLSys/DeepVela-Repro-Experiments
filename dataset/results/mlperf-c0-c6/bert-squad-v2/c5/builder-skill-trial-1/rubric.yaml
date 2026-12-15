@@ -1,0 +1,50 @@
+benchmark_name: "BERT-Large FP32 SQuAD v1.1 Accuracy"
+scored_date: "2026-11-23"
+notes: "Pre-reproduction evidence audit. The absent pytorch_SUT.py is an implementation defect; later wrapper repairs do not alter this score."
+
+software_environment:
+  - {id: code_available, met: true, evidence: "repo/language/bert, repo/loadgen, and BENCHMARK_CARD.md sections 4-5 provide the intended chain."}
+  - {id: code_complete, description: "The provided code is complete.", met: false, evidence: "run.py imports pytorch_SUT, but repo/language/bert/pytorch_SUT.py is absent; card section 4."}
+  - {id: code_documented, met: true, evidence: "repo/language/bert/README.md documents commands, SUT/QSL roles, interfaces, and evaluation."}
+  - {id: code_runs_unmodified, description: "The code does not require any modifications to run.", met: false, evidence: "The missing PyTorch SUT prevents the requested backend import; card section 4."}
+  - {id: env_specified, met: true, evidence: "Dockerfile, prompt.md, and card sections 1 and 5 specify package, hardware, cache, and execution environment."}
+
+problem_specification:
+  - {id: constraints_provided, met: true, evidence: "Card section 1 fixes Offline AccuracyOnly, FP32, full split, local shared A100, serial GPU work, and access/cache constraints."}
+  - {id: task_clear, met: true, evidence: "Card section 1 defines extractive QA and the canonical command."}
+  - {id: dataset_format_specified, met: true, evidence: "Card section 2 defines JSON hierarchy, fields, version, counts, identifiers, and hash."}
+  - {id: inputs_specified, met: true, evidence: "Card sections 1, 2, and 4 specify data features, dataset, vocabulary, model, config, and DLE snapshot."}
+  - {id: outputs_specified, met: true, evidence: "Card sections 1, 3, and 4 specify logits, predictions, metrics, artifacts, logs, and report schema."}
+
+dataset:
+  fair:
+    - {id: findable, met: true, evidence: "Card section 2 pins path/hash and documents 10,570 unique question IDs."}
+    - {id: accessible, met: true, evidence: "README and Makefile document open retrieval; prompt.md supplies the fixed local path."}
+    - {id: interoperable, met: true, evidence: "Card section 2 documents UTF-8 JSON and the established SQuAD v1.1 schema."}
+    - {id: reusable, met: true, evidence: "Card section 2 pins version/hash/vocabulary; create_squad_data.py and squad_QSL.py implement preprocessing."}
+  splits_defined: {met: true, evidence: "tasks.json and card section 2 exclusively bind evaluation to canonical SQuAD v1.1 validation and forbid alternate splits."}
+
+performance_metrics:
+  definition_level: 3
+  definition_evidence: "Card section 3 defines normalization, EM/F1 formulas, max over truths, aggregation, direction, and edge cases."
+  quality_level: 2
+  quality_evidence: "EM and token F1 jointly measure strict and partial answer correctness over every bounded validation question."
+
+reference_solution:
+  - {id: publicly_available, met: true, evidence: "README identifies reference code and artifact sources; pinned source/model are supplied locally."}
+  - {id: well_documented, met: true, evidence: "README and card sections 4-5 document model, task, tensor interface, evaluator, and replay."}
+  - {id: requirements_listed, met: true, evidence: "README prerequisites, Dockerfile, prompt.md, and card sections 1 and 5 list requirements."}
+  - {id: metrics_evaluated, met: true, evidence: "evaluate_v1.1.py emits both exact_match and f1; card section 3 makes it canonical."}
+  - {id: baseline_open, met: true, evidence: "bert_config.json exposes architecture; prompt supplies model and pinned DLE modeling/training source."}
+
+documentation:
+  - {id: task_explained, met: true, evidence: "Card sections 1-5 define task, data, metrics, reference, artifacts, and replay."}
+  - {id: background_explained, met: true, evidence: "README introduces MLPerf NLP, BERT-Large, and SQuAD; card status classifies the task."}
+  - {id: motivation_explained, met: true, evidence: "Card status and sections 1 and 3 define a bounded comparison of extractive-QA correctness on the Offline path."}
+  - {id: evaluation_explained, met: true, evidence: "Card section 3 fully defines EM/F1 and evaluator edge cases."}
+  - {id: paper_exists, description: "An academic paper about the benchmark exists.", met: false, evidence: "No benchmark academic paper is identified in supplied artifacts; no external evidence is assumed."}
+
+motifs:
+  scientific_motifs: ["Computational Science & AI"]
+  ai_ml_motif: "Reasoning & Generalization"
+  computing_motifs: ["Throughput Bound"]

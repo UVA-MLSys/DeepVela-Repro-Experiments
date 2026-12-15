@@ -1,0 +1,125 @@
+benchmark_name: "GPT-J CNN/DailyMail Offline Accuracy Benchmark"
+scored_date: "2026-11-30"
+notes: "Audit of the supplied snapshot plus BENCHMARK_CARD.md before baseline reproduction; false means the cited artifacts do not establish the criterion."
+
+software_environment:
+  - id: code_available
+    description: "The code is available to reproduce the baseline reference solution."
+    met: true
+    evidence: "repo/language/gpt-j/main.py; repo/language/gpt-j/evaluation.py; repo/loadgen/setup.py"
+  - id: code_complete
+    description: "The provided code is complete."
+    met: true
+    evidence: "repo/language/gpt-j/ contains dataset, QSL, SUT/backend, launch, and evaluation modules; repo/loadgen/ contains LoadGen sources and Python build configuration."
+  - id: code_documented
+    description: "The code itself is well documented."
+    met: true
+    evidence: "repo/language/gpt-j/README.md documents setup, build, run, evaluation, and reference scores; source modules contain functional comments/docstrings."
+  - id: code_runs_unmodified
+    description: "The code does not require any modifications to run."
+    met: false
+    evidence: "BENCHMARK_CARD.md §5 records unresolved clean-replay work; tokenizer and Evaluate assets are referenced by remote identifiers, and tasks.json requires a device-prefix log absent from the supplied source."
+  - id: env_specified
+    description: "The environment is either containerized, or environment details and setup instructions are provided."
+    met: true
+    evidence: "repo/language/gpt-j/README.md §Setup Instructions and §Build Loadgen; repo/language/gpt-j/requirements.txt; BENCHMARK_CARD.md §5"
+
+problem_specification:
+  - id: constraints_provided
+    description: "System constraints (power, latency, throughput, etc.) are provided."
+    met: true
+    evidence: "prompt.md Platform specifies one NVIDIA A100 80GB per run; BENCHMARK_CARD.md §1 fixes Offline, fp32, beam 4, and generation bounds."
+  - id: task_clear
+    description: "The benchmark task is clear."
+    met: true
+    evidence: "tasks.json task_prompt; BENCHMARK_CARD.md §1"
+  - id: dataset_format_specified
+    description: "The dataset format is clearly specified."
+    met: true
+    evidence: "BENCHMARK_CARD.md §2 defines JSON array schema, cardinality, identifiers, and checksum."
+  - id: inputs_specified
+    description: "The task inputs are clearly specified."
+    met: true
+    evidence: "prompt.md Inputs; BENCHMARK_CARD.md §§2-3"
+  - id: outputs_specified
+    description: "The task outputs are clearly specified."
+    met: true
+    evidence: "tasks.json outputs/results; BENCHMARK_CARD.md §5"
+
+dataset:
+  fair:
+    - id: findable
+      description: "Each instance is uniquely identified and documented (Findable)."
+      met: true
+      evidence: "BENCHMARK_CARD.md §2 defines array position as qsl_idx and documents all fields; evaluation.py uses qsl_idx."
+    - id: accessible
+      description: "Access is provided through persistent, open protocols (Accessible)."
+      met: true
+      evidence: "repo/language/gpt-j/DATASETS_MODELS.md identifies and links the public Hugging Face cnn_dailymail source; prompt.md provides the fixed local input."
+    - id: interoperable
+      description: "Formats and metadata follow community standards (Interoperable)."
+      met: true
+      evidence: "BENCHMARK_CARD.md §2 specifies UTF-8 JSON with plain string fields; repo/language/gpt-j/dataset.py consumes it directly."
+    - id: reusable
+      description: "Versioning with associated preprocessing scripts enables full reproducibility (Reusable)."
+      met: true
+      evidence: "BENCHMARK_CARD.md §2 fixes the artifact by SHA-256; repo/language/gpt-j/download_cnndm.py is the associated preparation script."
+  splits_defined:
+    description: "A canonical, non-overlapping train/validation/test split is provided."
+    met: false
+    evidence: "BENCHMARK_CARD.md §2: only the fixed validation split is supplied; no canonical train/test split is part of the artifacts."
+
+performance_metrics:
+  definition_level: 3
+  definition_evidence: "BENCHMARK_CARD.md §4 specifies preprocessing, deduplication, dtype, evaluator parameters, aggregation, rounding, directions, and error/empty behavior; repo/language/gpt-j/evaluation.py is the implementation."
+  quality_level: 2
+  quality_evidence: "ROUGE-1/2/L/Lsum cover complementary lexical and sequence overlap for generated summaries; gen_num verifies coverage and gen_len describes output volume (BENCHMARK_CARD.md §4)."
+
+reference_solution:
+  - id: publicly_available
+    description: "A reference solution is publicly available."
+    met: true
+    evidence: "The complete reference source is supplied in repo/; repo/language/gpt-j/README.md documents its Apache-2.0 license."
+  - id: well_documented
+    description: "The provided reference solution is well documented."
+    met: true
+    evidence: "repo/language/gpt-j/README.md §Setup Instructions through §Evaluate accuracy run; BENCHMARK_CARD.md §5"
+  - id: requirements_listed
+    description: "All hardware and/or software requirements to run the reference solution are listed."
+    met: true
+    evidence: "prompt.md Platform and Inputs; repo/language/gpt-j/README.md §Setup Instructions; requirements.txt; BENCHMARK_CARD.md §§1,5"
+  - id: metrics_evaluated
+    description: "All metrics defined as part of the benchmark are evaluated as part of the reference solution."
+    met: true
+    evidence: "repo/language/gpt-j/evaluation.py prints rouge1, rouge2, rougeL, rougeLsum, gen_len, and gen_num; BENCHMARK_CARD.md §4."
+  - id: baseline_open
+    description: "The baseline solution/model is openly available for study (architecture, hyperparameters, and training code if a neural network)."
+    met: false
+    evidence: "MODEL_DIR and BENCHMARK_CARD.md §3 expose architecture/weights and inference hyperparameters, but the supplied artifacts do not contain the fine-tuning training code required by this criterion."
+
+documentation:
+  - id: task_explained
+    description: "The task is explained and well documented."
+    met: true
+    evidence: "tasks.json task_prompt; repo/language/gpt-j/README.md; BENCHMARK_CARD.md §§1-6"
+  - id: background_explained
+    description: "The task and benchmark background (scientific and otherwise) is clearly explained."
+    met: false
+    evidence: "The supplied README identifies the use case and commands but does not explain the broader summarization/benchmark background."
+  - id: motivation_explained
+    description: "The motivation for the benchmark is clearly explained."
+    met: false
+    evidence: "No supplied artifact explains why this summarization accuracy benchmark is needed or what decision it supports."
+  - id: evaluation_explained
+    description: "The evaluation criteria are clearly explained."
+    met: true
+    evidence: "BENCHMARK_CARD.md §§4,6; repo/language/gpt-j/evaluation.py"
+  - id: paper_exists
+    description: "An academic paper about the benchmark exists."
+    met: false
+    evidence: "No benchmark paper is present or cited in repo/language/gpt-j/README.md, DATASETS_MODELS.md, tasks.json, or prompt.md."
+
+motifs:
+  scientific_motifs: ["Computational Science & AI"]
+  ai_ml_motif: "Generative"
+  computing_motifs: ["Memory Bound"]

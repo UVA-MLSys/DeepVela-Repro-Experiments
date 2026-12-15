@@ -1,0 +1,21 @@
+applicable: true
+cache_conditions: []
+checker:
+  args:
+    path: '**/llama2-70b/out/mlperf_log_accuracy.json'
+  kind: builtin.artifact_exists
+claim: LoadGen wrote mlperf_log_accuracy.json to the output directory.
+critical: true
+evidence_contract:
+  artifacts: []
+pass_threshold: 1.0
+phase_id: execution
+prerequisites:
+- openorca_dataset_available
+- model_available
+rubric_id: accuracy_log_produced
+source_refs:
+- excerpt: '"--mlperf-accuracy-file", required=True, help="path to mlperf_log_accuracy.json"'
+  path: language/llama2-70b/evaluate-accuracy.py
+  sha256: aa5e43fe3739e4546ec8866704e5123566b45b7e7ba3170828c1ada2b104bcc0
+target: llama2-70b

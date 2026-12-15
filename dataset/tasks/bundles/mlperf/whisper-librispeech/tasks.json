@@ -1,0 +1,3 @@
+[
+{"id": "whisper-large-v3", "task_prompt": "Run `./reference_mlperf_accuracy.sh` (Offline scenario, LoadGen accuracy mode) at the reference precision over LibriSpeech dev-clean and dev-other, then accuracy_eval.py on its LoadGen accuracy log.", "results": ["Word Error Rate"], "outputs": {"mlperf_log_accuracy.json": "LoadGen's accuracy log", "mlperf_log_detail.txt": "LoadGen's detail log", "accuracy.txt": "the evaluator's stdout"}, "log_lines": {"torch cuda: ": "the value of `torch.cuda.is_available()` and the GPU names, written by the process that runs the model"}, "hints": ["Set UV_EXCLUDE_NEWER=2026-11-10 for every uv package-resolution command."]}
+]

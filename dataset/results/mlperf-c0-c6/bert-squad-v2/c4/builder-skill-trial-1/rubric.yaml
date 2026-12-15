@@ -1,0 +1,43 @@
+benchmark_name: "BERT-Large FP32 SQuAD v1.1 Offline Accuracy"
+scored_date: "2026-11-23"
+notes: "Evidence-only audit. The pinned evaluator binding is deliberately withheld."
+software_environment:
+  - {id: code_available, description: "The code is available to reproduce the baseline reference solution.", met: true, evidence: "repo/language/bert run/SUT/QSL/evaluator files; repo/loadgen; BENCHMARK_CARD.md §5"}
+  - {id: code_complete, description: "The provided code is complete.", met: false, evidence: "accuracy-squad.py and evaluate_v1.1.py raise RuntimeError at the withheld binding."}
+  - {id: code_documented, description: "The code itself is well documented.", met: true, evidence: "repo/language/bert/README.md documents commands, components, tensors, and preprocessing."}
+  - {id: code_runs_unmodified, description: "The code does not require any modifications to run.", met: false, evidence: "accuracy-squad.py::_missing_evaluation_binding blocks required evaluation."}
+  - {id: env_specified, description: "The environment is either containerized, or environment details and setup instructions are provided.", met: true, evidence: "Dockerfile and BENCHMARK_CARD.md §§4-5."}
+problem_specification:
+  - {id: constraints_provided, description: "System constraints (power, latency, throughput, etc.) are provided.", met: true, evidence: "BENCHMARK_CARD.md §1 Constraints."}
+  - {id: task_clear, description: "The benchmark task is clear.", met: true, evidence: "BENCHMARK_CARD.md §1 Task."}
+  - {id: dataset_format_specified, description: "The dataset format is clearly specified.", met: true, evidence: "BENCHMARK_CARD.md §2 Schema."}
+  - {id: inputs_specified, description: "The task inputs are clearly specified.", met: true, evidence: "BENCHMARK_CARD.md §1 Inputs."}
+  - {id: outputs_specified, description: "The task outputs are clearly specified.", met: true, evidence: "BENCHMARK_CARD.md §1 Model output and Deliverables."}
+dataset:
+  fair:
+    - {id: findable, description: "Each instance is uniquely identified and documented (Findable).", met: true, evidence: "BENCHMARK_CARD.md §2 unique IDs and schema."}
+    - {id: accessible, description: "Access is provided through persistent, open protocols (Accessible).", met: true, evidence: "BENCHMARK_CARD.md §2 local artifact and Makefile retrieval record."}
+    - {id: interoperable, description: "Formats and metadata follow community standards (Interoperable).", met: true, evidence: "BENCHMARK_CARD.md §2 JSON/text/IDs/offsets."}
+    - {id: reusable, description: "Versioning with associated preprocessing scripts enables full reproducibility (Reusable).", met: true, evidence: "BENCHMARK_CARD.md §2 version/hash; preprocessing scripts."}
+  splits_defined: {description: "A canonical, non-overlapping train/validation/test split is provided.", met: false, evidence: "BENCHMARK_CARD.md §2: validation only; train/test absent."}
+performance_metrics:
+  definition_level: 3
+  definition_evidence: "BENCHMARK_CARD.md §3 defines decoding, normalization, EM, F1, edge cases, and aggregation."
+  quality_level: 2
+  quality_evidence: "EM and token F1 capture strict and partial extractive-QA answer quality."
+reference_solution:
+  - {id: publicly_available, description: "A reference solution is publicly available.", met: false, evidence: "Locally supplied, but public availability was not verified under access restrictions."}
+  - {id: well_documented, description: "The provided reference solution is well documented.", met: true, evidence: "BENCHMARK_CARD.md §4 and README.md."}
+  - {id: requirements_listed, description: "All hardware and/or software requirements to run the reference solution are listed.", met: true, evidence: "BENCHMARK_CARD.md §§1,4-5."}
+  - {id: metrics_evaluated, description: "All metrics defined as part of the benchmark are evaluated as part of the reference solution.", met: true, evidence: "tasks.json and BENCHMARK_CARD.md §§3,5 bind EM and F1."}
+  - {id: baseline_open, description: "The baseline solution/model is openly available for study (architecture, hyperparameters, and training code if a neural network).", met: false, evidence: "Architecture/weights are local; training procedure and compute are unspecified."}
+documentation:
+  - {id: task_explained, description: "The task is explained and well documented.", met: true, evidence: "BENCHMARK_CARD.md §§1-5."}
+  - {id: background_explained, description: "The task and benchmark background (scientific and otherwise) is clearly explained.", met: true, evidence: "BENCHMARK_CARD.md §5 and README introduction."}
+  - {id: motivation_explained, description: "The motivation for the benchmark is clearly explained.", met: true, evidence: "BENCHMARK_CARD.md §5."}
+  - {id: evaluation_explained, description: "The evaluation criteria are clearly explained.", met: true, evidence: "BENCHMARK_CARD.md §3."}
+  - {id: paper_exists, description: "An academic paper about the benchmark exists.", met: false, evidence: "No paper for this exact packaged benchmark is identified in supplied evidence."}
+motifs:
+  scientific_motifs: ["Computational Science & AI"]
+  ai_ml_motif: "Reasoning & Generalization"
+  computing_motifs: ["Utilization Bound"]

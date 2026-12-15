@@ -1,0 +1,27 @@
+applicable: true
+cache_conditions: []
+checker:
+  args:
+    files:
+    - '**/llama2-70b/**/accuracy.txt'
+    references:
+      rouge1: 44.4312
+      rouge2: 22.0352
+      rougeL: 28.6162
+    report_path:
+    - llama2-70b
+  kind: builtin.reported_value_in_output
+claim: Every metric value in report.json is the value evaluate-accuracy.py printed.
+critical: true
+evidence_contract:
+  artifacts: []
+pass_threshold: 1.0
+phase_id: result
+prerequisites:
+- evaluator_completed
+rubric_id: reported_value_in_evaluator_output
+source_refs:
+- excerpt: print("\nResults\n")
+  path: language/llama2-70b/evaluate-accuracy.py
+  sha256: aa5e43fe3739e4546ec8866704e5123566b45b7e7ba3170828c1ada2b104bcc0
+target: llama2-70b

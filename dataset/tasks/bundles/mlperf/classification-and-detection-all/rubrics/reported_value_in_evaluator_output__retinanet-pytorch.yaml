@@ -1,0 +1,26 @@
+rubric_id: reported_value_in_evaluator_output__retinanet-pytorch
+phase_id: result
+claim: The mAP reported for target retinanet-pytorch in report.json appears as printed in that target's
+  evaluator output file.
+target: retinanet-pytorch
+critical: true
+cache_conditions: []
+source_refs:
+- path: vision/classification_and_detection/tools/accuracy-openimages.py
+  sha256: 26942572f9ce1f5d43b794cbcfe0b771f849bb39107563d832b2d8a9b9f58cbd
+  excerpt: print("mAP={:.3f}%".format(100.0 * cocoEval.stats[0]))
+prerequisites:
+- openimages_val_images_available
+- openimages_annotations_available
+evidence_contract:
+  artifacts: []
+checker:
+  kind: builtin.reported_value_in_output
+  args:
+    report_path:
+    - retinanet-pytorch
+    metric_name: mAP
+    files:
+    - '**/retinanet-pytorch/**/accuracy.txt'
+applicable: true
+pass_threshold: 1.0

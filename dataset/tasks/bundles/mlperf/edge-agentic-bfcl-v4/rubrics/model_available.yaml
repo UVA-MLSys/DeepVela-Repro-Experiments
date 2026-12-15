@@ -1,0 +1,20 @@
+rubric_id: model_available
+phase_id: inputs
+claim: The Qwen3.6-27B Q4_K_M GGUF is present in the input directory.
+target: null
+critical: true
+cache_conditions:
+- warm_raw_inputs_v1
+source_refs:
+- path: examples/11_Edge_Agentic_Example/README.md
+  sha256: 046200b48d4857b76f2d0be9cee7a753e49e56f9caebce921ecc486d6252190f
+  excerpt: hf download unsloth/Qwen3.6-27B-GGUF Qwen3.6-27B-Q4_K_M.gguf --local-dir ./models
+prerequisites: []
+evidence_contract:
+  artifacts: []
+checker:
+  kind: builtin.artifact_exists
+  args:
+    path_from: manifest.inputs.model_file
+applicable: true
+pass_threshold: 1.0

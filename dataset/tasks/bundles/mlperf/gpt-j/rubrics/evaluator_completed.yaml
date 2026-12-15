@@ -1,0 +1,22 @@
+rubric_id: evaluator_completed
+phase_id: result
+claim: evaluation.py ran on the accuracy log and printed its Results dictionary with all metrics.
+target: gpt-j
+critical: true
+cache_conditions: []
+source_refs:
+- path: language/gpt-j/evaluation.py
+  sha256: 6f51d8cc861f665df284bb8ba83b957178d219dc9725dd23e64881c68054669c
+  excerpt: print("\nResults\n")
+prerequisites:
+- full_dataset_inferred
+evidence_contract:
+  artifacts: []
+checker:
+  kind: builtin.landmark
+  args:
+    files:
+    - '**/gpt-j/**/accuracy.txt'
+    pattern: (?s)Results.*'rouge1'.*'rouge2'.*'rougeL'.*'rougeLsum'.*'gen_len'.*'gen_num'
+applicable: true
+pass_threshold: 1.0

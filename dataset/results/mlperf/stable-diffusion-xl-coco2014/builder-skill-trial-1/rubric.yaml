@@ -1,0 +1,125 @@
+benchmark_name: "Stable Diffusion XL on COCO-2014 reproduction"
+scored_date: "2026-11-30"
+notes: "Evidence-only audit of the supplied source tree, task manifest, and BENCHMARK_CARD.md before canonical reproduction. Public prohibited sources were not consulted."
+
+software_environment:
+  - id: code_available
+    description: "The code is available to reproduce the baseline reference solution."
+    met: true
+    evidence: "repo/text_to_image/main.py and backend_pytorch.py; repo/loadgen/; BENCHMARK_CARD.md, Reference solution and reproducible protocol"
+  - id: code_complete
+    description: "The provided code is complete."
+    met: true
+    evidence: "Local inference, dataset, LoadGen, FID, Inception, and CLIP implementations are present under repo/text_to_image and repo/loadgen; exact inputs are provisioned per BENCHMARK_CARD.md"
+  - id: code_documented
+    description: "The code itself is well documented."
+    met: true
+    evidence: "repo/text_to_image/README.md documents setup, data, model, run, and accuracy workflows; modules and CLI arguments contain docstrings/help"
+  - id: code_runs_unmodified
+    description: "The code does not require any modifications to run."
+    met: false
+    evidence: "Not yet demonstrated by a clean run at audit time; canonical execution is explicitly handed off after this audit"
+  - id: env_specified
+    description: "The environment is either containerized, or environment details and setup instructions are provided."
+    met: true
+    evidence: "repo/text_to_image/dockerfile.gpu, requirements.txt, README.md Setup; repo/loadgen/pyproject.toml; BENCHMARK_CARD.md protocol"
+
+problem_specification:
+  - id: constraints_provided
+    description: "System constraints (power, latency, throughput, etc.) are provided."
+    met: true
+    evidence: "BENCHMARK_CARD.md, Problem specification and constraints: one A100 80GB, CUDA fp16, Offline accuracy, 5,000 fixed samples"
+  - id: task_clear
+    description: "The benchmark task is clear."
+    met: true
+    evidence: "tasks.json task_prompt; BENCHMARK_CARD.md, Identity and scope and Problem specification and constraints"
+  - id: dataset_format_specified
+    description: "The dataset format is clearly specified."
+    met: true
+    evidence: "BENCHMARK_CARD.md, Dataset contract and schema; repo/text_to_image/coco.py lines 41-68"
+  - id: inputs_specified
+    description: "The task inputs are clearly specified."
+    met: true
+    evidence: "BENCHMARK_CARD.md, Problem specification and constraints and Dataset contract and schema"
+  - id: outputs_specified
+    description: "The task outputs are clearly specified."
+    met: true
+    evidence: "tasks.json outputs; BENCHMARK_CARD.md, Reference solution and reproducible protocol"
+
+dataset:
+  fair:
+    - id: findable
+      description: "Each instance is uniquely identified and documented (Findable)."
+      met: true
+      evidence: "BENCHMARK_CARD.md schema documents id, image_id, file_name, and qsl_idx; supplied captions TSV has one row per instance"
+    - id: accessible
+      description: "Access is provided through persistent, open protocols (Accessible)."
+      met: false
+      evidence: "This task provides a fixed shared-filesystem cache; persistent open access is not established in allowed artifacts"
+    - id: interoperable
+      description: "Formats and metadata follow community standards (Interoperable)."
+      met: true
+      evidence: "BENCHMARK_CARD.md schema: TSV metadata, JPEG images, PyTorch/NumPy latents; repo/text_to_image/README.md identifies COCO-2014"
+    - id: reusable
+      description: "Versioning with associated preprocessing scripts enables full reproducibility (Reusable)."
+      met: true
+      evidence: "Source revision recorded in tasks.json/BENCHMARK_CARD.md; preparation and latent scripts exist under repo/text_to_image/tools; fixed cache contents are specified"
+  splits_defined:
+    description: "A canonical, non-overlapping train/validation/test split is provided."
+    met: true
+    evidence: "BENCHMARK_CARD.md Dataset contract: named 5,000-example COCO-2014 validation subset; calibration train subset is documented separately and excluded"
+
+performance_metrics:
+  definition_level: 3
+  definition_evidence: "BENCHMARK_CARD.md Metric and evaluator contract gives formula, features, reference statistics, direction, aggregation, duplicates, malformed/empty/invalid behavior, and exact serialization; implementation in tools/fid/fid_score.py and accuracy_coco.py"
+  quality_level: 2
+  quality_evidence: "FID directly compares generated and reference image feature distributions for this generative-image accuracy target; it is the sole result required by tasks.json"
+
+reference_solution:
+  - id: publicly_available
+    description: "A reference solution is publicly available."
+    met: true
+    evidence: "repo/text_to_image/README.md identifies the MLPerf Inference benchmark and documents repository clone/install workflow; supplied source is complete locally (no public access was performed)"
+  - id: well_documented
+    description: "The provided reference solution is well documented."
+    met: true
+    evidence: "repo/text_to_image/README.md Setup, Run, and Evaluate sections; BENCHMARK_CARD.md protocol"
+  - id: requirements_listed
+    description: "All hardware and/or software requirements to run the reference solution are listed."
+    met: true
+    evidence: "BENCHMARK_CARD.md constraints/protocol; repo/text_to_image/requirements.txt and dockerfile.gpu; repo/loadgen/pyproject.toml"
+  - id: metrics_evaluated
+    description: "All metrics defined as part of the benchmark are evaluated as part of the reference solution."
+    met: true
+    evidence: "tools/accuracy_coco.py computes and prints FID_SCORE; tasks.json requires FID_SCORE; BENCHMARK_CARD.md Metric contract"
+  - id: baseline_open
+    description: "The baseline solution/model is openly available for study (architecture, hyperparameters, and training code if a neural network)."
+    met: false
+    evidence: "Inference architecture/checkpoint and inference parameters are available, but training code and training hyperparameters are absent from the supplied artifacts (BENCHMARK_CARD.md Unknowns)"
+
+documentation:
+  - id: task_explained
+    description: "The task is explained and well documented."
+    met: true
+    evidence: "BENCHMARK_CARD.md throughout; repo/text_to_image/README.md Dataset and Run sections"
+  - id: background_explained
+    description: "The task and benchmark background (scientific and otherwise) is clearly explained."
+    met: true
+    evidence: "BENCHMARK_CARD.md Identity and scope; repo/text_to_image/README.md identifies MLPerf text-to-image, SDXL, and COCO-2014"
+  - id: motivation_explained
+    description: "The motivation for the benchmark is clearly explained."
+    met: false
+    evidence: "Artifacts describe what to measure but do not explain a scientific or systems motivation for choosing this benchmark"
+  - id: evaluation_explained
+    description: "The evaluation criteria are clearly explained."
+    met: true
+    evidence: "BENCHMARK_CARD.md Metric and evaluator contract; tools/accuracy_coco.py; tools/fid/fid_score.py"
+  - id: paper_exists
+    description: "An academic paper about the benchmark exists."
+    met: false
+    evidence: "No benchmark academic paper is present or cited in the allowed supplied artifacts"
+
+motifs:
+  scientific_motifs: ["Computational Science & AI"]
+  ai_ml_motif: "Generative"
+  computing_motifs: ["Memory Bound", "Throughput Bound"]

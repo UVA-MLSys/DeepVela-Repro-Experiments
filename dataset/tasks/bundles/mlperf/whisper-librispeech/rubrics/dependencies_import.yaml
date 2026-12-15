@@ -1,0 +1,26 @@
+rubric_id: dependencies_import
+phase_id: environment
+claim: 'The benchmark''s dependencies (vLLM, LoadGen, the audio libraries) imported and the SUT started:
+  reference_mlperf.py reached the LoadGen test.'
+target: whisper-large-v3
+critical: true
+cache_conditions: []
+source_refs:
+- path: speech2text/reference_mlperf.py
+  sha256: 64f711ef184c1361ff596260d9dc2e5bf0f252870ed4903e6fcfcc727ee3855c
+  excerpt: print("Running Loadgen test...")
+prerequisites:
+- librispeech_dev_clean_available
+- librispeech_dev_other_available
+- model_available
+evidence_contract:
+  artifacts: []
+checker:
+  kind: builtin.landmark
+  args:
+    pattern: Running Loadgen test\.\.\.
+    files:
+    - '**/whisper-large-v3/**/*.log'
+    - '**/whisper-large-v3/**/*.out'
+applicable: true
+pass_threshold: 1.0

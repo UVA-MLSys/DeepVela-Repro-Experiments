@@ -1,0 +1,9 @@
+# Python packages in the environment that `reproduce.sh --target edge-agentic` built in this run: partial record.
+# The run reused a venv built before its kept logs, so no full install list exists. The script installs the task
+# source with `uv pip install --editable "repo[bfcl]"` (resolved with UV_EXCLUDE_NEWER=2026-11-10), then the two
+# pins below. Its build log (ws/edge-agentic/out/build.log) records only these versions.
+# Python: python3.12 of the cluster's llama-cpp-python/0.3.16 module, or a uv-managed 3.12 when that is absent.
+# The script also loads these cluster modules: gcc/11.4.0 cuda/12.8.0 cmake/3.28.1.
+bfcl-eval==2026.3.23
+numpy==1.26.4
+pyarrow==22.0.0

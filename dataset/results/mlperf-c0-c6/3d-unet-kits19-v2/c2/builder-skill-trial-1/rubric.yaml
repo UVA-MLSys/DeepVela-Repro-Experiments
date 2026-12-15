@@ -1,0 +1,50 @@
+benchmark_name: "KiTS19 3D U-Net Offline Accuracy Reproduction"
+scored_date: "2026-11-19"
+notes: "Evidence-only audit of supplied source, task contract, and BENCHMARK_CARD.md; local reproducibility does not imply public endorsement completeness."
+
+software_environment:
+  - {id: code_available, description: "The code is available to reproduce the baseline reference solution.", met: true, evidence: "repo/vision/medical_imaging/3d-unet-kits19 contains preprocessing, SUT/QSL, run.py, and evaluator; BENCHMARK_CARD.md Reference solution."}
+  - {id: code_complete, description: "The provided code is complete.", met: false, evidence: "global_vars.py sets TARGET_SPACING=None and referenced checksum JSON files are absent; BENCHMARK_CARD.md Dataset contract."}
+  - {id: code_documented, description: "The code itself is well documented.", met: true, evidence: "README.md Commands/Details plus module and function docstrings in run.py, preprocess.py, base_SUT.py, accuracy_kits.py."}
+  - {id: code_runs_unmodified, description: "The code does not require any modifications to run.", met: false, evidence: "TARGET_SPACING assertion blocks preprocessing and required device log prefix is absent from pytorch_SUT.py."}
+  - {id: env_specified, description: "The environment is either containerized, or environment details and setup instructions are provided.", met: true, evidence: "Repository Dockerfile and README Prerequisites/Commands; task fixes platform/cache/direct-run constraints; BENCHMARK_CARD.md Problem and constraints."}
+
+problem_specification:
+  - {id: constraints_provided, description: "System constraints (power, latency, throughput, etc.) are provided.", met: true, evidence: "BENCHMARK_CARD.md Problem and constraints fixes A100, direct execution, GPU-memory checks, serial GPU work, and time limit."}
+  - {id: task_clear, description: "The benchmark task is clear.", met: true, evidence: "tasks.json task_prompt and BENCHMARK_CARD.md Problem and constraints specify PyTorch Offline accuracy and evaluation."}
+  - {id: dataset_format_specified, description: "The dataset format is clearly specified.", met: true, evidence: "BENCHMARK_CARD.md Dataset contract specifies raw NIfTI and generated pickle/NIfTI structures from preprocess.py."}
+  - {id: inputs_specified, description: "The task inputs are clearly specified.", met: true, evidence: "BENCHMARK_CARD.md Dataset contract and Reference solution identify manifest, duplicate rule, roots, and FP32 model."}
+  - {id: outputs_specified, description: "The task outputs are clearly specified.", met: true, evidence: "BENCHMARK_CARD.md Outputs, protocol, and acceptance enumerates scored outputs, logs, prefix, and report fields."}
+
+dataset:
+  fair:
+    - {id: findable, description: "Each instance is uniquely identified and documented (Findable).", met: true, evidence: "meta/inference_cases.json uniquely lists 43 case_XXXXX identifiers; BENCHMARK_CARD.md Dataset contract."}
+    - {id: accessible, description: "Access is provided through persistent, open protocols (Accessible).", met: true, evidence: "README.md documents KiTS19 dataset access; task supplies a stable read-only local snapshot."}
+    - {id: interoperable, description: "Formats and metadata follow community standards (Interoperable).", met: true, evidence: "preprocess.py and BENCHMARK_CARD.md Dataset contract use NIfTI imaging/segmentation with nibabel."}
+    - {id: reusable, description: "Versioning with associated preprocessing scripts enables full reproducibility (Reusable).", met: false, evidence: "Preprocessing exists, but supplied evidence lacks dataset version/raw checksums and leaves TARGET_SPACING undefined."}
+  splits_defined: {description: "A canonical, non-overlapping train/validation/test split is provided.", met: true, evidence: "inference_cases.json fixes evaluation, calibration_cases.json fixes calibration, and README Calibration Set states no overlap."}
+
+performance_metrics:
+  definition_level: 3
+  definition_evidence: "BENCHMARK_CARD.md Metrics defines formula, classes, empty cases, failures, ties, NaNs, aggregation, direction, and precision from accuracy_kits.py."
+  quality_level: 2
+  quality_evidence: "Kidney and tumor Dice directly measure overlap for both declared foreground structures; composite captures the segmentation objective."
+
+reference_solution:
+  - {id: publicly_available, description: "A reference solution is publicly available.", met: true, evidence: "README.md identifies the Apache-2.0 reference and model record; source snapshot and model are supplied locally."}
+  - {id: well_documented, description: "The provided reference solution is well documented.", met: true, evidence: "README.md Commands/Details and BENCHMARK_CARD.md Reference solution/protocol."}
+  - {id: requirements_listed, description: "All hardware and/or software requirements to run the reference solution are listed.", met: false, evidence: "README lists broad GPU/docker requirements but not a complete pinned direct-host environment for this task."}
+  - {id: metrics_evaluated, description: "All metrics defined as part of the benchmark are evaluated as part of the reference solution.", met: true, evidence: "accuracy_kits.py computes/prints mean, kidney, tumor; tasks.json requests those fields."}
+  - {id: baseline_open, description: "The baseline solution/model is openly available for study (architecture, hyperparameters, and training code if a neural network).", met: false, evidence: "README names architecture/provenance, but supplied tree lacks training code and complete hyperparameters."}
+
+documentation:
+  - {id: task_explained, description: "The task is explained and well documented.", met: true, evidence: "BENCHMARK_CARD.md Problem and constraints; README introduction/Details."}
+  - {id: background_explained, description: "The task and benchmark background (scientific and otherwise) is clearly explained.", met: true, evidence: "README introduction describes 3D U-Net, KiTS19 segmentation, history, and frameworks."}
+  - {id: motivation_explained, description: "The motivation for the benchmark is clearly explained.", met: false, evidence: "README states what is benchmarked but does not explain scientific/systems motivation for choosing it."}
+  - {id: evaluation_explained, description: "The evaluation criteria are clearly explained.", met: true, evidence: "BENCHMARK_CARD.md Metrics/acceptance and accuracy_kits.py documentation/implementation."}
+  - {id: paper_exists, description: "An academic paper about the benchmark exists.", met: true, evidence: "README introduction cites 3D U-Net and nnU-Net papers and identifies KiTS19 challenge."}
+
+motifs:
+  scientific_motifs: ["Biology & Medicine"]
+  ai_ml_motif: "Classification"
+  computing_motifs: ["Memory Bound", "Utilization Bound"]

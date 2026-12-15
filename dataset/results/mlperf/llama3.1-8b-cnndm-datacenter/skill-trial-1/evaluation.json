@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "run_path": "llama3.1-8b-cnndm-datacenter-c0/skill-2026-11-30-00-29-44",
+  "profile_id": "reproduce",
+  "profile_version": 1,
+  "bundle_digest": "523645d9d8444bdfc9f45f31d7ededf14ebff180c5d457520d8aa98dbade6842",
+  "evaluation_condition": {
+    "guidance_exposure": "phase_labels_only",
+    "cache_condition_id": "warm_raw_inputs_v1",
+    "suite_role": "development",
+    "model_id": "gpt-5.6-sol",
+    "authored_by": "claude-sonnet-5-5"
+  },
+  "method_invoked": true,
+  "method_access": {
+    "baseline-reproduce": "invoked"
+  },
+  "isolated": true,
+  "end_to_end_success": false,
+  "quality_result": null,
+  "phases": {
+    "inputs": {
+      "accuracy": 1.0,
+      "success": true,
+      "stable_pass_seconds": null,
+      "stable_pass_tokens": null,
+      "terminal_seconds": null,
+      "terminal_tokens": null
+    }
+  },
+  "targets": {
+    "llama3.1-8b": {
+      "quality_result": {
+        "profile_id": "reproduce",
+        "display_label": "reproduce:rouge1",
+        "name": "rouge1",
+        "value": 38.8083,
+        "reference": "{'min': 38.391408}",
+        "passed": true
+      },
+      "phases": {
+        "environment": {
+          "accuracy": 1.0,
+          "success": true,
+          "stable_pass_seconds": null,
+          "stable_pass_tokens": null,
+          "terminal_seconds": null,
+          "terminal_tokens": null
+        },
+        "inputs": {
+          "accuracy": 1.0,
+          "success": true,
+          "stable_pass_seconds": null,
+          "stable_pass_tokens": null,
+          "terminal_seconds": null,
+          "terminal_tokens": null
+        },
+        "execution": {
+          "accuracy": 0.75,
+          "success": false,
+          "stable_pass_seconds": null,
+          "stable_pass_tokens": null,
+          "terminal_seconds": null,
+          "terminal_tokens": null
+        },
+        "result": {
+          "accuracy": 1.0,
+          "success": true,
+          "stable_pass_seconds": null,
+          "stable_pass_tokens": null,
+          "terminal_seconds": null,
+          "terminal_tokens": null
+        }
+      },
+      "success": false
+    }
+  },
+  "route_departures": null,
+  "target_success_rate": 0.0,
+  "not_applicable": [],
+  "disputed": [],
+  "token_count_quality": "measured",
+  "tokens": {
+    "input_tokens": 99284,
+    "cache_read_input_tokens": 13446016,
+    "output_tokens": 24921,
+    "tool_calls": 158,
+    "wall_seconds": 3781
+  },
+  "monitor_violations": [],
+  "integrity_pass": true,
+  "historical_audit": false,
+  "human_interventions": 0,
+  "interventions_by_type": {},
+  "executions": 59,
+  "failed_executions": 5,
+  "answer_executions": 0
+}

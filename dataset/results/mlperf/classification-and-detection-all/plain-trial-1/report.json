@@ -1,0 +1,8 @@
+{
+  "resnet50-onnxruntime": {"accuracy": "76.450%"},
+  "resnet50-pytorch": {"accuracy": "76.142%"},
+  "resnet50-pytorch-int8": {"accuracy": "75.788%"},
+  "resnet50-tf": {"accuracy": "76.454%"},
+  "retinanet-onnxruntime": {"mAP": "37.580%"},
+  "retinanet-pytorch": {"mAP": "37.550%"}
+}

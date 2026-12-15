@@ -1,0 +1,28 @@
+rubric_id: offline_accuracy_mode_requested__resnet50-pytorch
+phase_id: execution
+claim: LoadGen was asked for the Offline scenario in AccuracyOnly mode.
+target: resnet50-pytorch
+critical: true
+cache_conditions: []
+source_refs:
+- path: loadgen/test_settings_internal.cc
+  sha256: 9c893f652e3f61b21c97fe0bcecabf0c439d29478ced4fd6ca68c581a7b3b4b2
+  excerpt: MLPERF_LOG(detail, "requested_test_mode", ToString(s.mode));
+- path: loadgen/test_settings_internal.cc
+  sha256: 9c893f652e3f61b21c97fe0bcecabf0c439d29478ced4fd6ca68c581a7b3b4b2
+  excerpt: MLPERF_LOG(detail, "requested_scenario", ToString(s.scenario));
+prerequisites:
+- imagenet_val_images_available
+- imagenet_val_map_available
+evidence_contract:
+  artifacts: []
+checker:
+  kind: builtin.landmark
+  args:
+    pattern: '"key": "requested_test_mode", "value": "AccuracyOnly"[\s\S]{0,4000}?"key": "requested_scenario",
+      "value": "Offline"|"key": "requested_scenario", "value": "Offline"[\s\S]{0,4000}?"key": "requested_test_mode",
+      "value": "AccuracyOnly"'
+    files:
+    - '**/resnet50-pytorch/**/mlperf_log_detail.txt'
+applicable: true
+pass_threshold: 1.0

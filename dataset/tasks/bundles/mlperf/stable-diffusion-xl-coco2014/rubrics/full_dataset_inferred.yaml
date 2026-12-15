@@ -1,0 +1,25 @@
+rubric_id: full_dataset_inferred
+phase_id: execution
+claim: The accuracy run covered all 5,000 captions.
+target: stable-diffusion-xl
+critical: true
+cache_conditions: []
+source_refs:
+- path: loadgen/mlperf.conf
+  sha256: f6fe8510fde70f3d2b897f387c4c1397045bd028bb408a9c9eb808b3a4cbe75c
+  excerpt: stable-diffusion-xl.Offline.min_query_count = 5000
+- path: loadgen/mlperf.conf
+  sha256: f6fe8510fde70f3d2b897f387c4c1397045bd028bb408a9c9eb808b3a4cbe75c
+  excerpt: stable-diffusion-xl.*.performance_sample_count_override = 5000
+prerequisites:
+- accuracy_log_produced
+evidence_contract:
+  artifacts: []
+checker:
+  kind: builtin.landmark
+  args:
+    files:
+    - '**/stable-diffusion-xl/**/mlperf_log_detail.txt'
+    pattern: '"key": "effective_accuracy_sample_count", "value": 5000\b'
+applicable: true
+pass_threshold: 1.0

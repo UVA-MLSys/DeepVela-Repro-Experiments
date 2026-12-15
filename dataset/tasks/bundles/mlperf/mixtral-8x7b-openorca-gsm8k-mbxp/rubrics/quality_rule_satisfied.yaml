@@ -1,0 +1,44 @@
+rubric_id: quality_rule_satisfied
+phase_id: result
+claim: The reported rouge1, rouge2, rougeL, gsm8k and mbxp are each within an absolute 1 percentage point of the README
+  accuracy target (user choice, 2026-10-02).
+target: mixtral-8x7b
+critical: true
+cache_conditions: []
+source_refs:
+- path: language/mixtral-8x7b/README.md
+  sha256: ade5964790ae0dfbc58d1be1c1e7aa1b3ddd9d14fd6a0962c304c5e751bacc8b
+  excerpt: '{''rouge1'': 45.5989, ''rouge2'': 23.3526, ''rougeL'': 30.4608}'
+- path: language/mixtral-8x7b/README.md
+  sha256: ade5964790ae0dfbc58d1be1c1e7aa1b3ddd9d14fd6a0962c304c5e751bacc8b
+  excerpt: '{''gsm8k'': 73.66}'
+- path: language/mixtral-8x7b/README.md
+  sha256: ade5964790ae0dfbc58d1be1c1e7aa1b3ddd9d14fd6a0962c304c5e751bacc8b
+  excerpt: '{''mbxp'': 60.16}'
+prerequisites:
+- reported_value_in_evaluator_output
+evidence_contract:
+  artifacts: []
+checker:
+  kind: builtin.metric_bounds
+  args:
+    report_path:
+    - mixtral-8x7b
+    bounds:
+      rouge1:
+        min: 44.5989
+        max: 46.5989
+      rouge2:
+        min: 22.3526
+        max: 24.3526
+      rougeL:
+        min: 29.4608
+        max: 31.4608
+      gsm8k:
+        min: 72.66
+        max: 74.66
+      mbxp:
+        min: 59.16
+        max: 61.16
+applicable: true
+pass_threshold: 1.0

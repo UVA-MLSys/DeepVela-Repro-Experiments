@@ -1,0 +1,125 @@
+benchmark_name: "Llama 3.1 8B CNN/DailyMail Offline Accuracy Benchmark"
+scored_date: "2026-11-30"
+notes: "Evidence-only audit of the supplied task artifacts and the benchmark card; no external repositories or results were consulted."
+
+software_environment:
+  - id: code_available
+    description: "The code is available to reproduce the baseline reference solution."
+    met: true
+    evidence: "repo/language/llama3.1-8b/{main.py,SUT_VLLM.py,dataset.py,evaluation.py}; repo/loadgen/"
+  - id: code_complete
+    description: "The provided code is complete."
+    met: true
+    evidence: "BENCHMARK_CARD.md, Canonical clean-environment protocol; complete launcher, SUT, dataset loader, evaluator, and LoadGen source are supplied."
+  - id: code_documented
+    description: "The code itself is well documented."
+    met: true
+    evidence: "repo/language/llama3.1-8b/README.md documents setup, data, model, performance and accuracy commands; source contains interface comments/docstrings."
+  - id: code_runs_unmodified
+    description: "The code does not require any modifications to run."
+    met: true
+    evidence: "BENCHMARK_CARD.md, Canonical clean-environment protocol passes paths and required settings through existing command-line arguments without source edits."
+  - id: env_specified
+    description: "The environment is either containerized, or environment details and setup instructions are provided."
+    met: true
+    evidence: "repo/language/llama3.1-8b/{Dockerfile,requirements.txt,README.md}; BENCHMARK_CARD.md, Model and reference solution."
+
+problem_specification:
+  - id: constraints_provided
+    description: "System constraints (power, latency, throughput, etc.) are provided."
+    met: true
+    evidence: "tasks.json and BENCHMARK_CARD.md, Problem and constraints: one NVIDIA A100 80GB, Offline, bfloat16, fixed sample count."
+  - id: task_clear
+    description: "The benchmark task is clear."
+    met: true
+    evidence: "BENCHMARK_CARD.md, Problem and constraints."
+  - id: dataset_format_specified
+    description: "The dataset format is clearly specified."
+    met: true
+    evidence: "BENCHMARK_CARD.md, Dataset contract; repo/language/llama3.1-8b/dataset.py."
+  - id: inputs_specified
+    description: "The task inputs are clearly specified."
+    met: true
+    evidence: "BENCHMARK_CARD.md, Problem and constraints and Dataset contract."
+  - id: outputs_specified
+    description: "The task outputs are clearly specified."
+    met: true
+    evidence: "tasks.json outputs/results; BENCHMARK_CARD.md, Problem and constraints."
+
+dataset:
+  fair:
+    - id: findable
+      description: "Each instance is uniquely identified and documented (Findable)."
+      met: true
+      evidence: "BENCHMARK_CARD.md, Dataset contract defines zero-based qsl_idx and pins path, size, schema, and SHA-256."
+    - id: accessible
+      description: "Access is provided through persistent, open protocols (Accessible)."
+      met: true
+      evidence: "repo/language/llama3.1-8b/README.md, Get Dataset documents an HTTPS metadata downloader; task provides the read-only local input."
+    - id: interoperable
+      description: "Formats and metadata follow community standards (Interoperable)."
+      met: true
+      evidence: "BENCHMARK_CARD.md, Dataset contract: standard JSON array with explicitly typed fields."
+    - id: reusable
+      description: "Versioning with associated preprocessing scripts enables full reproducibility (Reusable)."
+      met: true
+      evidence: "BENCHMARK_CARD.md pins source commit and dataset SHA-256; repo/language/llama3.1-8b/download_cnndm.py supplies preprocessing."
+  splits_defined:
+    description: "A canonical, non-overlapping train/validation/test split is provided."
+    met: false
+    evidence: "BENCHMARK_CARD.md, Dataset contract and Known limitations: only the validation set is supplied and no train/test split is defined."
+
+performance_metrics:
+  definition_level: 3
+  definition_evidence: "BENCHMARK_CARD.md, Metrics and exact evaluation behavior defines five results, preprocessing, aggregation, direction, duplicates, empties, invalid values, and canonical implementation."
+  quality_level: 2
+  quality_evidence: "ROUGE-1/2/L/Lsum capture lexical and sequence overlap against reference summaries; gen_len records output extent. All task-requested accuracy results are covered."
+
+reference_solution:
+  - id: publicly_available
+    description: "A reference solution is publicly available."
+    met: false
+    evidence: "The source is supplied locally, but the audited artifacts do not establish public availability; BENCHMARK_CARD.md makes no such claim."
+  - id: well_documented
+    description: "The provided reference solution is well documented."
+    met: true
+    evidence: "repo/language/llama3.1-8b/README.md and BENCHMARK_CARD.md document setup, model, dataset, run, and evaluation."
+  - id: requirements_listed
+    description: "All hardware and/or software requirements to run the reference solution are listed."
+    met: true
+    evidence: "tasks.json platform; repo/language/llama3.1-8b/{README.md,requirements.txt}; BENCHMARK_CARD.md, Model and reference solution."
+  - id: metrics_evaluated
+    description: "All metrics defined as part of the benchmark are evaluated as part of the reference solution."
+    met: true
+    evidence: "repo/language/llama3.1-8b/evaluation.py computes all requested ROUGE fields and gen_len."
+  - id: baseline_open
+    description: "The baseline solution/model is openly available for study (architecture, hyperparameters, and training code if a neural network)."
+    met: false
+    evidence: "Local weights/config and inference hyperparameters are supplied, but audited artifacts do not provide model training code or establish open availability."
+
+documentation:
+  - id: task_explained
+    description: "The task is explained and well documented."
+    met: true
+    evidence: "BENCHMARK_CARD.md, Problem and constraints; repo/language/llama3.1-8b/README.md."
+  - id: background_explained
+    description: "The task and benchmark background (scientific and otherwise) is clearly explained."
+    met: true
+    evidence: "BENCHMARK_CARD.md, Status and scope, Problem and constraints, and Model and reference solution."
+  - id: motivation_explained
+    description: "The motivation for the benchmark is clearly explained."
+    met: false
+    evidence: "Neither supplied README nor BENCHMARK_CARD.md states a scientific or operational motivation beyond measuring summarization accuracy."
+  - id: evaluation_explained
+    description: "The evaluation criteria are clearly explained."
+    met: true
+    evidence: "BENCHMARK_CARD.md, Metrics and exact evaluation behavior and Canonical clean-environment protocol."
+  - id: paper_exists
+    description: "An academic paper about the benchmark exists."
+    met: false
+    evidence: "No academic paper is supplied or cited by the audited benchmark artifacts."
+
+motifs:
+  scientific_motifs: ["Computational Science & AI"]
+  ai_ml_motif: "Generative"
+  computing_motifs: ["Memory Bound"]

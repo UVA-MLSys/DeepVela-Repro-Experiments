@@ -1,0 +1,21 @@
+applicable: true
+cache_conditions:
+- warm_raw_inputs_v1
+checker:
+  args:
+    path_from: manifest.inputs.dataset_file
+  kind: builtin.artifact_exists
+claim: The preprocessed OpenOrca validation dataset (24,576 samples) is present in the input directory.
+critical: true
+evidence_contract:
+  artifacts: []
+pass_threshold: 1.0
+phase_id: inputs
+prerequisites: []
+rubric_id: openorca_dataset_available
+source_refs:
+- excerpt: bash <(curl -s https://raw.githubusercontent.com/mlcommons/r2-downloader/refs/heads/main/mlc-r2-downloader.sh)
+    https://inference.mlcommons-storage.org/metadata/llama-2-70b-open-orca-dataset.uri
+  path: language/llama2-70b/README.md
+  sha256: f7eee4fb707a5035e7c8f8fe01f351a4620ea1ab904ca8086fcd9043eabb6b5e
+target: null

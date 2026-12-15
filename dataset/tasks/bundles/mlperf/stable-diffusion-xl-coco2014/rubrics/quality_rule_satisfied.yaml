@@ -1,0 +1,29 @@
+rubric_id: quality_rule_satisfied
+phase_id: result
+claim: The reported FID_SCORE is within the submission checker's accuracy interval (23.01085758 to 23.95007626); CLIP_SCORE
+  is not graded (user choice 2026-10-14).
+target: stable-diffusion-xl
+critical: true
+cache_conditions: []
+source_refs:
+- path: tools/submission/submission_checker/constants.py
+  sha256: 7bdfcf2bd1b10a3825bbe76feb0b04084958702c32abcf8abca53ed018f96954
+  excerpt: 23.01085758,
+- path: tools/submission/submission_checker/constants.py
+  sha256: 7bdfcf2bd1b10a3825bbe76feb0b04084958702c32abcf8abca53ed018f96954
+  excerpt: 23.95007626,
+prerequisites:
+- reported_value_in_evaluator_output
+evidence_contract:
+  artifacts: []
+checker:
+  kind: builtin.metric_bounds
+  args:
+    report_path:
+    - stable-diffusion-xl
+    bounds:
+      FID_SCORE:
+        min: 23.01085758
+        max: 23.95007626
+applicable: true
+pass_threshold: 1.0

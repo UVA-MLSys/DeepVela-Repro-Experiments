@@ -1,0 +1,21 @@
+rubric_id: accuracy_log_produced
+phase_id: execution
+claim: LoadGen wrote mlperf_log_accuracy.json to the output directory.
+target: mixtral-8x7b
+critical: true
+cache_conditions: []
+source_refs:
+- path: language/mixtral-8x7b/evaluate-accuracy.py
+  sha256: 60c950d084fc4ee8e64d46f735e5766d66ec69dc3bf4cce525c5f5ba382373a8
+  excerpt: '"--mlperf-accuracy-file", required=True, help="path to mlperf_log_accuracy.json"'
+prerequisites:
+- openorca_gsm8k_mbxp_dataset_available
+- model_available
+evidence_contract:
+  artifacts: []
+checker:
+  kind: builtin.artifact_exists
+  args:
+    path: '**/mixtral-8x7b/out/mlperf_log_accuracy.json'
+applicable: true
+pass_threshold: 1.0

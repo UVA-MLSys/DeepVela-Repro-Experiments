@@ -1,0 +1,21 @@
+rubric_id: model_available
+phase_id: inputs
+claim: The Mixtral-8x7B-Instruct-v0.1 checkpoint directory holds config.json, the file main.py's SUT loads
+  the model through.
+target: null
+critical: true
+cache_conditions:
+- warm_raw_inputs_v1
+source_refs:
+- path: language/mixtral-8x7b/main.py
+  sha256: d51c2a0b62bd204c1d8921c4dfcb28522effdc47f5ffbf14413dcc99640fa56d
+  excerpt: default="mistralai/Mixtral-8x7B-Instruct-v0.1",
+prerequisites: []
+evidence_contract:
+  artifacts: []
+checker:
+  kind: builtin.artifact_exists
+  args:
+    path_from: manifest.inputs.model_config
+applicable: true
+pass_threshold: 1.0

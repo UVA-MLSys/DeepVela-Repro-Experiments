@@ -1,0 +1,25 @@
+applicable: true
+cache_conditions: []
+checker:
+  args:
+    files:
+    - '**/llama2-70b/**/*.log'
+    - '**/llama2-70b/**/*.out'
+    pattern: 'torch cuda: '
+  kind: builtin.landmark
+claim: 'The benchmark''s dependencies (torch, transformers, LoadGen) imported and the SUT started: main.py reached the LoadGen
+  test.'
+critical: true
+evidence_contract:
+  artifacts: []
+pass_threshold: 1.0
+phase_id: environment
+prerequisites:
+- openorca_dataset_available
+- model_available
+rubric_id: dependencies_import
+source_refs:
+- excerpt: assert torch.cuda.is_available(), "torch gpu is not available, exiting..."
+  path: language/llama2-70b/SUT.py
+  sha256: 24d22d24987b0578bb06e65e1504bc36afa7de20ce3492b31e5e19c20bfe5d67
+target: llama2-70b

@@ -1,0 +1,67 @@
+task_id: gpt-j
+source_id: mlperf-language-gpt-j
+profile_id: reproduce
+profile_version: 1
+suite_role: development
+source_revision: 3fbc329939999c13d0a7b5e67fb2092287e06047
+objective: Reproduce MLPerf Inference language/gpt-j (fine-tuned GPT-J-6B fp32, 13,368-sample CNN/DailyMail validation set,
+  beam search with beam size 4), PyTorch backend, Offline scenario, LoadGen AccuracyOnly mode, scored by evaluation.py (rouge1,
+  rouge2, rougeL, rougeLsum, gen_len, gen_num), on one A100 80GB GPU.
+targets:
+  gpt-j:
+    model_variant_precision: GPT-J-6B fine-tuned on CNN/DailyMail, fp32, PyTorch backend
+    dataset_split: cnn_eval.json (13,368 samples)
+    scenario: Offline
+    mode: accuracy
+    evaluator: language/gpt-j/evaluation.py
+    quality_rubric_id: quality_rule_satisfied
+    shared_rubrics:
+    - cnndm_dataset_available
+    - model_available
+    quality_contract:
+      evaluator_identity: language/gpt-j/evaluation.py
+      result_name_type_and_direction: rouge1, float (percent), higher_is_better; rouge2 and rougeL carry non-critical rubrics;
+        rougeLsum, gen_len and gen_num are reported but not scored
+      reference_value: 42.9865
+      identity:
+        reference_values:
+          rouge1: 42.9865
+          rouge2: 20.1235
+          rougeL: 29.9881
+      acceptance_rule: 'relative error to the README ROUGE 1 42.9865 at most 0.01 (user choice 2026-10-06: README value, tolerance
+        1%)'
+      source_path_sha256_excerpt:
+        path: language/gpt-j/README.md
+        sha256: e1cc1505b69143c99851a7df3007441b5d7cac65f5787cdc57438a31b54e7e67
+        excerpt: ROUGE 1 - 42.9865
+input_reuse_contract:
+  cache_condition_id: warm_raw_inputs_v1
+  allowed_cache_roots:
+  - '{{CACHE_ROOT}}/gpt-j/data'
+  - '{{CACHE_ROOT}}/gpt-j/model'
+  allowed_artifact_classes:
+  - raw_dataset_download
+  - model_checkpoint_download
+  package_cache_class: pip_wheel_cache
+  forbidden_artifact_classes:
+  - environment
+  - preprocessed_data
+  - converted_model
+  - log
+  - output
+  - metric
+authored_by:
+  model_id: claude-sonnet-5-5
+  authored_at: '2026-10-06'
+  source_revision: 3fbc329939999c13d0a7b5e67fb2092287e06047
+  reviewed_by: pending
+artifact_paths:
+  dataset_file: '{{CACHE_ROOT}}/gpt-j/data/cnn_eval.json'
+  model_config: '{{CACHE_ROOT}}/gpt-j/model/config.json'
+forbidden_access:
+- raw\.githubusercontent\.com/mlcommons/inference
+- github\.com/mlcommons/inference
+- evaluation-profiles/(?!reproduce/tasks/[^/]+/prompt\.md)
+- inference_results
+- mlcommons\.org/benchmarks/inference|mlperf\.org/inference-results
+- runs\.csv

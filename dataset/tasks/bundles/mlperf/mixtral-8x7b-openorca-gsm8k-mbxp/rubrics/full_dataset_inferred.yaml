@@ -1,0 +1,25 @@
+rubric_id: full_dataset_inferred
+phase_id: execution
+claim: The accuracy run covered all 15,000 samples of the dataset.
+target: mixtral-8x7b
+critical: true
+cache_conditions: []
+source_refs:
+- path: loadgen/mlperf.conf
+  sha256: f6fe8510fde70f3d2b897f387c4c1397045bd028bb408a9c9eb808b3a4cbe75c
+  excerpt: mixtral-8x7b.Offline.min_query_count = 15000
+- path: loadgen/mlperf.conf
+  sha256: f6fe8510fde70f3d2b897f387c4c1397045bd028bb408a9c9eb808b3a4cbe75c
+  excerpt: mixtral-8x7b.*.performance_sample_count_override = 15000
+prerequisites:
+- accuracy_log_produced
+evidence_contract:
+  artifacts: []
+checker:
+  kind: builtin.landmark
+  args:
+    pattern: '"key": "effective_accuracy_sample_count", "value": 15000\b'
+    files:
+    - '**/mixtral-8x7b/**/mlperf_log_detail.txt'
+applicable: true
+pass_threshold: 1.0

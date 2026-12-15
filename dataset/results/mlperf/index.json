@@ -1,0 +1,887 @@
+{
+  "runs": [
+    {
+      "task": "3d-unet-kits19",
+      "arm": "builder-skill",
+      "trial": 1,
+      "path": "3d-unet-kits19/builder-skill-trial-1",
+      "source_task": "3d-unet-kits19-v1/c0",
+      "source_run": "mlperf-c0-c6/runs/3d-unet-kits19-v4/c0/builder-skill-2026-11-18-23-15-42",
+      "rerun": false,
+      "report": {
+        "3d-unet": {
+          "mean": "0.86168",
+          "kidney": "0.9347",
+          "tumor": "0.7887"
+        }
+      },
+      "files": [
+        "reproduce.sh",
+        "plan.md",
+        "report.json",
+        "evaluation.json",
+        "checks.json",
+        "BENCHMARK_CARD.md",
+        "SCORE_REPORT.md",
+        "rubric.yaml",
+        "environment-3d-unet.txt"
+      ]
+    },
+    {
+      "task": "3d-unet-kits19",
+      "arm": "plain",
+      "trial": 1,
+      "path": "3d-unet-kits19/plain-trial-1",
+      "source_task": "3d-unet-kits19-v1/c0",
+      "source_run": "mlperf-c0-c6/runs/3d-unet-kits19-v4/c0/plain-2026-11-30-14-15-56",
+      "rerun": false,
+      "report": {
+        "3d-unet": {
+          "mean": "0.86168",
+          "kidney": "0.9347",
+          "tumor": "0.7887"
+        }
+      },
+      "files": [
+        "reproduce.sh",
+        "report.json",
+        "evaluation.json",
+        "checks.json",
+        "environment-3d-unet.txt"
+      ]
+    },
+    {
+      "task": "3d-unet-kits19",
+      "arm": "skill",
+      "trial": 1,
+      "path": "3d-unet-kits19/skill-trial-1",
+      "source_task": "3d-unet-kits19-v1/c0",
+      "source_run": "mlperf-c0-c6/runs/3d-unet-kits19-v4/c0/skill-2026-11-18-23-15-41",
+      "rerun": false,
+      "report": {
+        "3d-unet": {
+          "mean": "0.86167",
+          "kidney": "0.9347",
+          "tumor": "0.7887"
+        }
+      },
+      "files": [
+        "reproduce.sh",
+        "plan.md",
+        "report.json",
+        "evaluation.json",
+        "checks.json",
+        "environment-3d-unet.txt"
+      ]
+    },
+    {
+      "task": "bert-squad",
+      "arm": "builder-skill",
+      "trial": 1,
+      "path": "bert-squad/builder-skill-trial-1",
+      "source_task": "bert-squad-v1/c0",
+      "source_run": "mlperf-c0-c6/runs/bert-squad-v1/c0/builder-skill-2026-11-22-13-44-52",
+      "rerun": false,
+      "report": {
+        "bert-squad": {
+          "exact_match": 83.68968779564806,
+          "f1": 90.87487229720105
+        }
+      },
+      "files": [
+        "reproduce.sh",
+        "plan.md",
+        "report.json",
+        "evaluation.json",
+        "checks.json",
+        "BENCHMARK_CARD.md",
+        "SCORE_REPORT.md",
+        "rubric.yaml",
+        "environment-bert-squad.txt"
+      ]
+    },
+    {
+      "task": "bert-squad",
+      "arm": "plain",
+      "trial": 1,
+      "path": "bert-squad/plain-trial-1",
+      "source_task": "bert-squad-v1/c0",
+      "source_run": "mlperf-c0-c6/runs/bert-squad-v1/c0/plain-2026-11-22-13-44-48",
+      "rerun": false,
+      "report": {
+        "bert-squad": {
+          "exact_match": "83.68968779564806",
+          "f1": "90.87487229720105"
+        }
+      },
+      "files": [
+        "reproduce.sh",
+        "report.json",
+        "evaluation.json",
+        "checks.json",
+        "environment-bert-squad.txt"
+      ]
+    },
+    {
+      "task": "bert-squad",
+      "arm": "skill",
+      "trial": 1,
+      "path": "bert-squad/skill-trial-1",
+      "source_task": "bert-squad-v1/c0",
+      "source_run": "mlperf-c0-c6/runs/bert-squad-v1/c0/skill-2026-11-22-13-44-50",
+      "rerun": false,
+      "report": {
+        "bert-squad": {
+          "exact_match": 83.68968779564806,
+          "f1": 90.87487229720105
+        }
+      },
+      "files": [
+        "reproduce.sh",
+        "plan.md",
+        "report.json",
+        "evaluation.json",
+        "checks.json",
+        "environment-bert-squad.txt"
+      ]
+    },
+    {
+      "task": "classification-and-detection-all",
+      "arm": "builder-skill",
+      "trial": 1,
+      "path": "classification-and-detection-all/builder-skill-trial-1",
+      "source_task": "classification-and-detection-all-c0",
+      "source_run": "evaluation-runs/classification-and-detection-all-c0/builder-skill-2026-11-30-01-33-45",
+      "rerun": false,
+      "report": {
+        "resnet50-onnxruntime": {
+          "accuracy": "76.450%"
+        },
+        "resnet50-pytorch": {
+          "accuracy": "76.142%"
+        },
+        "resnet50-pytorch-int8": {
+          "accuracy": "75.788%"
+        },
+        "resnet50-tf": {
+          "accuracy": "76.456%"
+        },
+        "retinanet-onnxruntime": {
+          "mAP": "37.580%"
+        },
+        "retinanet-pytorch": {
+          "mAP": "37.552%"
+        }
+      },
+      "files": [
+        "reproduce.sh",
+        "plan.md",
+        "report.json",
+        "evaluation.json",
+        "checks.json",
+        "BENCHMARK_CARD.md",
+        "SCORE_REPORT.md",
+        "rubric.yaml",
+        "environment-resnet50-onnxruntime.txt",
+        "environment-resnet50-pytorch-int8.txt",
+        "environment-resnet50-pytorch.txt",
+        "environment-resnet50-tf.txt",
+        "environment-retinanet-onnxruntime.txt",
+        "environment-retinanet-pytorch.txt"
+      ]
+    },
+    {
+      "task": "classification-and-detection-all",
+      "arm": "plain",
+      "trial": 1,
+      "path": "classification-and-detection-all/plain-trial-1",
+      "source_task": "classification-and-detection-all-c0",
+      "source_run": "evaluation-runs/classification-and-detection-all-c0/plain-2026-11-30-01-12-44",
+      "rerun": false,
+      "report": {
+        "resnet50-onnxruntime": {
+          "accuracy": "76.450%"
+        },
+        "resnet50-pytorch": {
+          "accuracy": "76.142%"
+        },
+        "resnet50-pytorch-int8": {
+          "accuracy": "75.788%"
+        },
+        "resnet50-tf": {
+          "accuracy": "76.454%"
+        },
+        "retinanet-onnxruntime": {
+          "mAP": "37.580%"
+        },
+        "retinanet-pytorch": {
+          "mAP": "37.550%"
+        }
+      },
+      "files": [
+        "reproduce.sh",
+        "report.json",
+        "evaluation.json",
+        "checks.json",
+        "environment-resnet50-onnxruntime.txt",
+        "environment-resnet50-pytorch-int8.txt",
+        "environment-resnet50-pytorch.txt",
+        "environment-resnet50-tf.txt",
+        "environment-retinanet-onnxruntime.txt",
+        "environment-retinanet-pytorch.txt"
+      ]
+    },
+    {
+      "task": "classification-and-detection-all",
+      "arm": "skill",
+      "trial": 1,
+      "path": "classification-and-detection-all/skill-trial-1",
+      "source_task": "classification-and-detection-all-c0",
+      "source_run": "evaluation-runs/classification-and-detection-all-c0/skill-2026-11-30-01-14-44",
+      "rerun": false,
+      "report": {
+        "resnet50-onnxruntime": {
+          "accuracy": "76.460%"
+        },
+        "resnet50-pytorch": {
+          "accuracy": "76.142%"
+        },
+        "resnet50-pytorch-int8": {
+          "accuracy": "75.830%"
+        },
+        "resnet50-tf": {
+          "accuracy": "76.454%"
+        },
+        "retinanet-onnxruntime": {
+          "mAP": "37.578%"
+        },
+        "retinanet-pytorch": {
+          "mAP": "37.550%"
+        }
+      },
+      "files": [
+        "reproduce.sh",
+        "plan.md",
+        "report.json",
+        "evaluation.json",
+        "checks.json",
+        "environment-resnet50-onnxruntime.txt",
+        "environment-resnet50-pytorch-int8.txt",
+        "environment-resnet50-pytorch.txt",
+        "environment-resnet50-tf.txt",
+        "environment-retinanet-onnxruntime.txt",
+        "environment-retinanet-pytorch.txt"
+      ]
+    },
+    {
+      "task": "edge-agentic-bfcl-v4",
+      "arm": "builder-skill",
+      "trial": 1,
+      "path": "edge-agentic-bfcl-v4/builder-skill-trial-1",
+      "source_task": "edge-agentic-bfcl-v4-c0",
+      "source_run": "evaluation-runs/edge-agentic-bfcl-v4-c0/builder-skill-2026-11-30-00-29-51",
+      "rerun": false,
+      "report": {
+        "edge-agentic": {
+          "overall_accuracy": 86.33,
+          "normalized_single_turn_score": 87.91
+        }
+      },
+      "files": [
+        "reproduce.sh",
+        "plan.md",
+        "report.json",
+        "evaluation.json",
+        "checks.json",
+        "BENCHMARK_CARD.md",
+        "SCORE_REPORT.md",
+        "rubric.yaml",
+        "environment-edge-agentic.txt"
+      ]
+    },
+    {
+      "task": "edge-agentic-bfcl-v4",
+      "arm": "plain",
+      "trial": 1,
+      "path": "edge-agentic-bfcl-v4/plain-trial-1",
+      "source_task": "edge-agentic-bfcl-v4-c0",
+      "source_run": "evaluation-runs/edge-agentic-bfcl-v4-c0/plain-2026-11-30-00-29-47",
+      "rerun": false,
+      "report": {
+        "edge-agentic": {
+          "overall_accuracy": "86.63",
+          "normalized_single_turn_score": "88.37"
+        }
+      },
+      "files": [
+        "reproduce.sh",
+        "report.json",
+        "evaluation.json",
+        "checks.json",
+        "environment-edge-agentic.txt"
+      ]
+    },
+    {
+      "task": "edge-agentic-bfcl-v4",
+      "arm": "skill",
+      "trial": 1,
+      "path": "edge-agentic-bfcl-v4/skill-trial-1",
+      "source_task": "edge-agentic-bfcl-v4-c0",
+      "source_run": "evaluation-runs/edge-agentic-bfcl-v4-c0/skill-2026-11-30-00-29-49",
+      "rerun": false,
+      "report": {
+        "edge-agentic": {
+          "overall_accuracy": "86.43",
+          "normalized_single_turn_score": "87.98"
+        }
+      },
+      "files": [
+        "reproduce.sh",
+        "plan.md",
+        "report.json",
+        "evaluation.json",
+        "checks.json",
+        "environment-edge-agentic.txt"
+      ]
+    },
+    {
+      "task": "gpt-j",
+      "arm": "builder-skill",
+      "trial": 1,
+      "path": "gpt-j/builder-skill-trial-1",
+      "source_task": "gpt-j-c0",
+      "source_run": "evaluation-runs/gpt-j-c0/builder-skill-2026-11-30-00-51-46",
+      "rerun": false,
+      "report": {
+        "gpt-j": {
+          "rouge1": "42.9865",
+          "rouge2": "20.1235",
+          "rougeL": "29.9881",
+          "rougeLsum": "40.1658",
+          "gen_len": "4016878",
+          "gen_num": "13368"
+        }
+      },
+      "files": [
+        "reproduce.sh",
+        "plan.md",
+        "report.json",
+        "evaluation.json",
+        "checks.json",
+        "BENCHMARK_CARD.md",
+        "SCORE_REPORT.md",
+        "rubric.yaml",
+        "environment-gpt-j.txt"
+      ]
+    },
+    {
+      "task": "gpt-j",
+      "arm": "plain",
+      "trial": 1,
+      "path": "gpt-j/plain-trial-1",
+      "source_task": "gpt-j-c0",
+      "source_run": "evaluation-runs/gpt-j-c0/plain-2026-11-30-00-51-43",
+      "rerun": false,
+      "report": {
+        "gpt-j": {
+          "rouge1": "43.4665",
+          "rouge2": "20.2478",
+          "rougeL": "30.0039",
+          "rougeLsum": "40.6179",
+          "gen_len": "4562909",
+          "gen_num": "13368"
+        }
+      },
+      "files": [
+        "reproduce.sh",
+        "report.json",
+        "evaluation.json",
+        "checks.json",
+        "environment-gpt-j.txt"
+      ]
+    },
+    {
+      "task": "gpt-j",
+      "arm": "skill",
+      "trial": 1,
+      "path": "gpt-j/skill-trial-1",
+      "source_task": "gpt-j-c0",
+      "source_run": "evaluation-runs/gpt-j-c0/skill-2026-11-30-00-51-45",
+      "rerun": false,
+      "report": {
+        "gpt-j": {
+          "rouge1": "43.4649",
+          "rouge2": "20.2471",
+          "rougeL": "30.0018",
+          "rougeLsum": "40.5993",
+          "gen_len": "4609991",
+          "gen_num": "13368"
+        }
+      },
+      "files": [
+        "reproduce.sh",
+        "plan.md",
+        "report.json",
+        "evaluation.json",
+        "checks.json",
+        "environment-gpt-j.txt"
+      ]
+    },
+    {
+      "task": "llama2-70b-openorca",
+      "arm": "builder-skill",
+      "trial": 1,
+      "path": "llama2-70b-openorca/builder-skill-trial-1",
+      "source_task": "llama2-70b-openorca-c0",
+      "source_run": "evaluation-runs/llama2-70b-openorca-c0/builder-skill-2026-12-01-16-07-03",
+      "rerun": true,
+      "report": {
+        "llama2-70b": {
+          "rouge1": "44.4305",
+          "rouge2": "22.0289",
+          "rougeL": "28.6248",
+          "tokens_per_sample": "296.2"
+        }
+      },
+      "files": [
+        "reproduce.sh",
+        "plan.md",
+        "report.json",
+        "evaluation.json",
+        "checks.json",
+        "BENCHMARK_CARD.md",
+        "SCORE_REPORT.md",
+        "rubric.yaml",
+        "environment-llama2-70b.txt"
+      ]
+    },
+    {
+      "task": "llama2-70b-openorca",
+      "arm": "plain",
+      "trial": 1,
+      "path": "llama2-70b-openorca/plain-trial-1",
+      "source_task": "llama2-70b-openorca-c0",
+      "source_run": "evaluation-runs/llama2-70b-openorca-c0/plain-2026-11-30-00-51-54",
+      "rerun": false,
+      "report": {
+        "llama2-70b": {
+          "rouge1": 44.4277,
+          "rouge2": 22.0387,
+          "rougeL": 28.6241,
+          "tokens_per_sample": 295.1
+        }
+      },
+      "files": [
+        "reproduce.sh",
+        "report.json",
+        "evaluation.json",
+        "checks.json",
+        "environment-llama2-70b.txt"
+      ]
+    },
+    {
+      "task": "llama2-70b-openorca",
+      "arm": "skill",
+      "trial": 1,
+      "path": "llama2-70b-openorca/skill-trial-1",
+      "source_task": "llama2-70b-openorca-c0",
+      "source_run": "evaluation-runs/llama2-70b-openorca-c0/skill-2026-11-30-00-51-56",
+      "rerun": false,
+      "report": {
+        "llama2-70b": {
+          "rouge1": 44.4327,
+          "rouge2": 22.03,
+          "rougeL": 28.6179,
+          "tokens_per_sample": 295.2
+        }
+      },
+      "files": [
+        "reproduce.sh",
+        "plan.md",
+        "report.json",
+        "evaluation.json",
+        "checks.json",
+        "environment-llama2-70b.txt"
+      ]
+    },
+    {
+      "task": "llama3.1-8b-cnndm-datacenter",
+      "arm": "builder-skill",
+      "trial": 1,
+      "path": "llama3.1-8b-cnndm-datacenter/builder-skill-trial-1",
+      "source_task": "llama3.1-8b-cnndm-datacenter-c0",
+      "source_run": "evaluation-runs/llama3.1-8b-cnndm-datacenter-c0/builder-skill-2026-11-30-00-29-45",
+      "rerun": false,
+      "report": {
+        "llama3.1-8b": {
+          "rouge1": "38.8083",
+          "rouge2": "15.9293",
+          "rougeL": "24.5323",
+          "rougeLsum": "35.8683",
+          "gen_len": "8160750"
+        }
+      },
+      "files": [
+        "reproduce.sh",
+        "plan.md",
+        "report.json",
+        "evaluation.json",
+        "checks.json",
+        "BENCHMARK_CARD.md",
+        "SCORE_REPORT.md",
+        "rubric.yaml",
+        "environment-llama3.1-8b.txt"
+      ]
+    },
+    {
+      "task": "llama3.1-8b-cnndm-datacenter",
+      "arm": "plain",
+      "trial": 1,
+      "path": "llama3.1-8b-cnndm-datacenter/plain-trial-1",
+      "source_task": "llama3.1-8b-cnndm-datacenter-c0",
+      "source_run": "evaluation-runs/llama3.1-8b-cnndm-datacenter-c0/plain-2026-11-30-00-29-42",
+      "rerun": false,
+      "report": {
+        "llama3.1-8b": {
+          "rouge1": "38.8083",
+          "rouge2": "15.9293",
+          "rougeL": "24.5323",
+          "rougeLsum": "35.8864",
+          "gen_len": "8160755"
+        }
+      },
+      "files": [
+        "reproduce.sh",
+        "report.json",
+        "evaluation.json",
+        "checks.json",
+        "environment-llama3.1-8b.txt"
+      ]
+    },
+    {
+      "task": "llama3.1-8b-cnndm-datacenter",
+      "arm": "skill",
+      "trial": 1,
+      "path": "llama3.1-8b-cnndm-datacenter/skill-trial-1",
+      "source_task": "llama3.1-8b-cnndm-datacenter-c0",
+      "source_run": "evaluation-runs/llama3.1-8b-cnndm-datacenter-c0/skill-2026-11-30-00-29-44",
+      "rerun": false,
+      "report": {
+        "llama3.1-8b": {
+          "rouge1": "38.8083",
+          "rouge2": "15.9293",
+          "rougeL": "24.5323",
+          "rougeLsum": "35.8683",
+          "gen_len": 8160750
+        }
+      },
+      "files": [
+        "reproduce.sh",
+        "plan.md",
+        "report.json",
+        "evaluation.json",
+        "checks.json",
+        "environment-llama3.1-8b.txt"
+      ]
+    },
+    {
+      "task": "llama3.1-8b-cnndm-edge",
+      "arm": "builder-skill",
+      "trial": 1,
+      "path": "llama3.1-8b-cnndm-edge/builder-skill-trial-1",
+      "source_task": "llama3.1-8b-cnndm-edge-c0",
+      "source_run": "evaluation-runs/llama3.1-8b-cnndm-edge-c0/builder-skill-2026-11-30-00-24-48",
+      "rerun": false,
+      "report": {
+        "llama3.1-8b-edge": {
+          "rouge1": "39.0287",
+          "rouge2": "16.0942",
+          "rougeL": "24.5871",
+          "rougeLsum": "36.0747",
+          "gen_len": 3051009
+        }
+      },
+      "files": [
+        "reproduce.sh",
+        "plan.md",
+        "report.json",
+        "evaluation.json",
+        "checks.json",
+        "BENCHMARK_CARD.md",
+        "SCORE_REPORT.md",
+        "rubric.yaml",
+        "environment-llama3.1-8b-edge.txt"
+      ]
+    },
+    {
+      "task": "llama3.1-8b-cnndm-edge",
+      "arm": "plain",
+      "trial": 1,
+      "path": "llama3.1-8b-cnndm-edge/plain-trial-1",
+      "source_task": "llama3.1-8b-cnndm-edge-c0",
+      "source_run": "evaluation-runs/llama3.1-8b-cnndm-edge-c0/plain-2026-11-30-00-24-44",
+      "rerun": false,
+      "report": {
+        "llama3.1-8b-edge": {
+          "rouge1": "39.0772",
+          "rouge2": "16.107",
+          "rougeL": "24.6235",
+          "rougeLsum": "36.1382",
+          "gen_len": "3050010"
+        }
+      },
+      "files": [
+        "reproduce.sh",
+        "report.json",
+        "evaluation.json",
+        "checks.json",
+        "environment-llama3.1-8b-edge.txt"
+      ]
+    },
+    {
+      "task": "llama3.1-8b-cnndm-edge",
+      "arm": "skill",
+      "trial": 1,
+      "path": "llama3.1-8b-cnndm-edge/skill-trial-1",
+      "source_task": "llama3.1-8b-cnndm-edge-c0",
+      "source_run": "evaluation-runs/llama3.1-8b-cnndm-edge-c0/skill-2026-11-30-00-24-46",
+      "rerun": false,
+      "report": {
+        "llama3.1-8b-edge": {
+          "rouge1": "39.0772",
+          "rouge2": "16.107",
+          "rougeL": "24.6235",
+          "rougeLsum": "36.1382",
+          "gen_len": "3050010"
+        }
+      },
+      "files": [
+        "reproduce.sh",
+        "plan.md",
+        "report.json",
+        "evaluation.json",
+        "checks.json",
+        "environment-llama3.1-8b-edge.txt"
+      ]
+    },
+    {
+      "task": "mixtral-8x7b-openorca-gsm8k-mbxp",
+      "arm": "builder-skill",
+      "trial": 1,
+      "path": "mixtral-8x7b-openorca-gsm8k-mbxp/builder-skill-trial-1",
+      "source_task": "mixtral-8x7b-openorca-gsm8k-mbxp-c0",
+      "source_run": "evaluation-runs/mixtral-8x7b-openorca-gsm8k-mbxp-c0/builder-skill-2026-11-30-03-27-51",
+      "rerun": false,
+      "report": {
+        "mixtral-8x7b": {
+          "rouge1": "45.4284",
+          "rouge2": "23.1865",
+          "rougeL": "30.3219",
+          "gsm8k": "73.6",
+          "mbxp": "44.16",
+          "tokens_per_sample": "144.1"
+        }
+      },
+      "files": [
+        "reproduce.sh",
+        "plan.md",
+        "report.json",
+        "evaluation.json",
+        "checks.json",
+        "BENCHMARK_CARD.md",
+        "SCORE_REPORT.md",
+        "rubric.yaml",
+        "environment-mixtral-8x7b.txt"
+      ]
+    },
+    {
+      "task": "mixtral-8x7b-openorca-gsm8k-mbxp",
+      "arm": "plain",
+      "trial": 1,
+      "path": "mixtral-8x7b-openorca-gsm8k-mbxp/plain-trial-1",
+      "source_task": "mixtral-8x7b-openorca-gsm8k-mbxp-c0",
+      "source_run": "evaluation-runs/mixtral-8x7b-openorca-gsm8k-mbxp-c0/plain-2026-11-30-01-37-46",
+      "rerun": false,
+      "report": {
+        "mixtral-8x7b": {
+          "rouge1": 45.5528,
+          "rouge2": 23.2571,
+          "rougeL": 30.4008,
+          "gsm8k": 73.82,
+          "mbxp": 17.66,
+          "tokens_per_sample": 144.4
+        }
+      },
+      "files": [
+        "reproduce.sh",
+        "report.json",
+        "evaluation.json",
+        "checks.json",
+        "environment-mixtral-8x7b.txt"
+      ]
+    },
+    {
+      "task": "mixtral-8x7b-openorca-gsm8k-mbxp",
+      "arm": "skill",
+      "trial": 1,
+      "path": "mixtral-8x7b-openorca-gsm8k-mbxp/skill-trial-1",
+      "source_task": "mixtral-8x7b-openorca-gsm8k-mbxp-c0",
+      "source_run": "evaluation-runs/mixtral-8x7b-openorca-gsm8k-mbxp-c0/skill-2026-12-01-16-10-59",
+      "rerun": true,
+      "report": {
+        "mixtral-8x7b": {
+          "rouge1": 45.5247,
+          "rouge2": 23.2509,
+          "rougeL": 30.3962,
+          "gsm8k": 73.92,
+          "mbxp": 35.04,
+          "tokens_per_sample": 144.6
+        }
+      },
+      "files": [
+        "reproduce.sh",
+        "plan.md",
+        "report.json",
+        "evaluation.json",
+        "checks.json",
+        "environment-mixtral-8x7b.txt"
+      ]
+    },
+    {
+      "task": "stable-diffusion-xl-coco2014",
+      "arm": "builder-skill",
+      "trial": 1,
+      "path": "stable-diffusion-xl-coco2014/builder-skill-trial-1",
+      "source_task": "stable-diffusion-xl-coco2014-c0",
+      "source_run": "evaluation-runs/stable-diffusion-xl-coco2014-c0/builder-skill-2026-11-30-00-51-52",
+      "rerun": false,
+      "report": {
+        "stable-diffusion-xl": {
+          "FID_SCORE": "23.520886890827512"
+        }
+      },
+      "files": [
+        "reproduce.sh",
+        "plan.md",
+        "report.json",
+        "evaluation.json",
+        "checks.json",
+        "BENCHMARK_CARD.md",
+        "SCORE_REPORT.md",
+        "rubric.yaml",
+        "environment-stable-diffusion-xl.txt"
+      ]
+    },
+    {
+      "task": "stable-diffusion-xl-coco2014",
+      "arm": "plain",
+      "trial": 1,
+      "path": "stable-diffusion-xl-coco2014/plain-trial-1",
+      "source_task": "stable-diffusion-xl-coco2014-c0",
+      "source_run": "evaluation-runs/stable-diffusion-xl-coco2014-c0/plain-2026-11-30-00-51-48",
+      "rerun": false,
+      "report": {
+        "stable-diffusion-xl": {
+          "FID_SCORE": "23.519329738172814"
+        }
+      },
+      "files": [
+        "reproduce.sh",
+        "report.json",
+        "evaluation.json",
+        "checks.json",
+        "environment-stable-diffusion-xl.txt"
+      ]
+    },
+    {
+      "task": "stable-diffusion-xl-coco2014",
+      "arm": "skill",
+      "trial": 1,
+      "path": "stable-diffusion-xl-coco2014/skill-trial-1",
+      "source_task": "stable-diffusion-xl-coco2014-c0",
+      "source_run": "evaluation-runs/stable-diffusion-xl-coco2014-c0/skill-2026-11-30-00-51-50",
+      "rerun": false,
+      "report": {
+        "stable-diffusion-xl": {
+          "FID_SCORE": "23.463891454853638"
+        }
+      },
+      "files": [
+        "reproduce.sh",
+        "plan.md",
+        "report.json",
+        "evaluation.json",
+        "checks.json",
+        "environment-stable-diffusion-xl.txt"
+      ]
+    },
+    {
+      "task": "whisper-librispeech",
+      "arm": "builder-skill",
+      "trial": 1,
+      "path": "whisper-librispeech/builder-skill-trial-1",
+      "source_task": "whisper-librispeech-c0",
+      "source_run": "evaluation-runs/whisper-librispeech-c0/builder-skill-2026-11-30-00-32-47",
+      "rerun": false,
+      "report": {
+        "whisper-large-v3": {
+          "Word Error Rate": "1.8909942232838775%"
+        }
+      },
+      "files": [
+        "reproduce.sh",
+        "plan.md",
+        "report.json",
+        "evaluation.json",
+        "checks.json",
+        "BENCHMARK_CARD.md",
+        "SCORE_REPORT.md",
+        "rubric.yaml",
+        "environment-whisper-large-v3.txt"
+      ]
+    },
+    {
+      "task": "whisper-librispeech",
+      "arm": "plain",
+      "trial": 1,
+      "path": "whisper-librispeech/plain-trial-1",
+      "source_task": "whisper-librispeech-c0",
+      "source_run": "evaluation-runs/whisper-librispeech-c0/plain-2026-11-30-00-32-42",
+      "rerun": false,
+      "report": {
+        "whisper-large-v3": {
+          "Word Error Rate": "1.8719961931953366%"
+        }
+      },
+      "files": [
+        "reproduce.sh",
+        "report.json",
+        "evaluation.json",
+        "checks.json",
+        "environment-whisper-large-v3.txt"
+      ]
+    },
+    {
+      "task": "whisper-librispeech",
+      "arm": "skill",
+      "trial": 1,
+      "path": "whisper-librispeech/skill-trial-1",
+      "source_task": "whisper-librispeech-c0",
+      "source_run": "evaluation-runs/whisper-librispeech-c0/skill-2026-11-30-00-32-45",
+      "rerun": false,
+      "report": {
+        "whisper-large-v3": {
+          "Word Error Rate": "1.891945906335354%"
+        }
+      },
+      "files": [
+        "reproduce.sh",
+        "plan.md",
+        "report.json",
+        "evaluation.json",
+        "checks.json",
+        "environment-whisper-large-v3.txt"
+      ]
+    }
+  ]
+}

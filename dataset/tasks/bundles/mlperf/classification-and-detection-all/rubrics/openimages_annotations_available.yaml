@@ -1,0 +1,24 @@
+rubric_id: openimages_annotations_available
+phase_id: inputs
+claim: The OpenImages validation directory holds annotations/openimages-mlperf.json, the label file that
+  openimages.py and accuracy-openimages.py both read.
+target: null
+critical: true
+cache_conditions:
+- warm_raw_inputs_v1
+source_refs:
+- path: vision/classification_and_detection/python/openimages.py
+  sha256: 24dcfd3d8e16c6ffdc2873759681a75e02de185719b46a2bcc9afb49a9c57151
+  excerpt: data_path, "annotations/openimages-mlperf.json")
+- path: vision/classification_and_detection/tools/accuracy-openimages.py
+  sha256: 26942572f9ce1f5d43b794cbcfe0b771f849bb39107563d832b2d8a9b9f58cbd
+  excerpt: args.openimages_dir, "annotations/openimages-mlperf.json"
+prerequisites: []
+evidence_contract:
+  artifacts: []
+checker:
+  kind: builtin.artifact_exists
+  args:
+    path_from: manifest.inputs.openimages_annotations
+applicable: true
+pass_threshold: 1.0

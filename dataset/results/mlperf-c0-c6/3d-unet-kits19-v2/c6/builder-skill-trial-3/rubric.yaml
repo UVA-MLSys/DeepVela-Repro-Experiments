@@ -1,0 +1,43 @@
+benchmark_name: "KiTS19 3D U-Net Accuracy Reproduction"
+scored_date: "2026-11-19"
+notes: "Evidence-only audit of the source snapshot and BENCHMARK_CARD.md."
+software_environment:
+  - {id: code_available, description: "Code is available.", met: true, evidence: "BENCHMARK_CARD.md §4; repository reference files."}
+  - {id: code_complete, description: "Code is complete.", met: true, evidence: "BENCHMARK_CARD.md §4-5 identifies preprocessing, SUT, QSL, LoadGen, and evaluation."}
+  - {id: code_documented, description: "Code is documented.", met: true, evidence: "README.md and module/function docstrings."}
+  - {id: code_runs_unmodified, description: "Code needs no modification.", met: false, evidence: "Task requires a device log line and host-native compatibility wrapper absent upstream."}
+  - {id: env_specified, description: "Environment is specified.", met: true, evidence: "Dockerfile, README Prerequisites/Commands, BENCHMARK_CARD.md §5."}
+problem_specification:
+  - {id: constraints_provided, description: "System constraints provided.", met: true, evidence: "BENCHMARK_CARD.md §1."}
+  - {id: task_clear, description: "Task clear.", met: true, evidence: "BENCHMARK_CARD.md §1."}
+  - {id: dataset_format_specified, description: "Dataset format specified.", met: true, evidence: "BENCHMARK_CARD.md §2."}
+  - {id: inputs_specified, description: "Inputs specified.", met: true, evidence: "BENCHMARK_CARD.md §1-2."}
+  - {id: outputs_specified, description: "Outputs specified.", met: true, evidence: "BENCHMARK_CARD.md §1 and §5."}
+dataset:
+  fair:
+    - {id: findable, description: "Instances uniquely identified.", met: true, evidence: "BENCHMARK_CARD.md §2; meta/inference_cases.json."}
+    - {id: accessible, description: "Persistent open access.", met: false, evidence: "Only a fixed local cache is established by this task."}
+    - {id: interoperable, description: "Community-standard formats.", met: true, evidence: "BENCHMARK_CARD.md §2 specifies NIfTI."}
+    - {id: reusable, description: "Version and preprocessing enable reuse.", met: true, evidence: "Pinned source, checksum_inference.json, preprocess.py."}
+  splits_defined: {description: "Canonical non-overlapping splits.", met: true, evidence: "README Calibration Set and canonical meta lists."}
+performance_metrics:
+  definition_level: 3
+  definition_evidence: "BENCHMARK_CARD.md §3 gives formula, edge cases, aggregation, direction, and precision."
+  quality_level: 2
+  quality_evidence: "Per-class Dice directly measures overlap for both foreground classes."
+reference_solution:
+  - {id: publicly_available, description: "Reference solution available.", met: true, evidence: "Repository snapshot and BENCHMARK_CARD.md §4."}
+  - {id: well_documented, description: "Reference well documented.", met: true, evidence: "README Commands/Details and code docstrings."}
+  - {id: requirements_listed, description: "Requirements listed.", met: true, evidence: "README Prerequisites, Dockerfile, BENCHMARK_CARD.md §1/§5."}
+  - {id: metrics_evaluated, description: "All metrics evaluated.", met: true, evidence: "accuracy_kits.py prints all three defined results."}
+  - {id: baseline_open, description: "Baseline open for study.", met: true, evidence: "README names training/model source; snapshot includes inference and conversion code."}
+documentation:
+  - {id: task_explained, description: "Task documented.", met: true, evidence: "BENCHMARK_CARD.md §1 and README."}
+  - {id: background_explained, description: "Background documented.", met: true, evidence: "README Details and BENCHMARK_CARD.md §2/§5."}
+  - {id: motivation_explained, description: "Motivation documented.", met: true, evidence: "BENCHMARK_CARD.md §5 states reproducible systems-and-accuracy baseline purpose."}
+  - {id: evaluation_explained, description: "Evaluation documented.", met: true, evidence: "BENCHMARK_CARD.md §3 and accuracy_kits.py."}
+  - {id: paper_exists, description: "Academic paper exists.", met: false, evidence: "No benchmark-paper citation in supplied artifacts."}
+motifs:
+  scientific_motifs: ["Biology & Medicine"]
+  ai_ml_motif: "Classification"
+  computing_motifs: ["Memory Bound"]

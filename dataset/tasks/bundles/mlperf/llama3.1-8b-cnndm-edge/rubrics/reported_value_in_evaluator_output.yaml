@@ -1,0 +1,30 @@
+rubric_id: reported_value_in_evaluator_output
+phase_id: result
+claim: Every metric value in report.json is the value evaluation.py printed.
+target: llama3.1-8b-edge
+critical: true
+cache_conditions: []
+source_refs:
+- path: language/llama3.1-8b/evaluation.py
+  sha256: 40945bd14a57c8773f4f27b36f9af6cb2022fd3b97976963ec1123d03afeb46e
+  excerpt: print("\nResults\n")
+prerequisites:
+- evaluator_completed
+evidence_contract:
+  artifacts: []
+checker:
+  kind: builtin.reported_value_in_output
+  args:
+    files:
+    - '**/llama3.1-8b-edge/**/accuracy.txt'
+    - '**/llama3.1-8b-edge/**/*.log'
+    references:
+      rouge1: 39.06
+      rouge2: 16.1147
+      rougeL: 24.6375
+      rougeLsum: 36.124
+      gen_len: 3051113
+    report_path:
+    - llama3.1-8b-edge
+applicable: true
+pass_threshold: 1.0

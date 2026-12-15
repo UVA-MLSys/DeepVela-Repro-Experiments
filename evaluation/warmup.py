@@ -1,4 +1,4 @@
-"""Gets a task's raw inputs once and builds verified input sets from them (dataset/inputs/<source_id>.yaml).
+"""Gets a task's raw inputs once and builds verified input sets from them (dataset/tasks/input_specs/<source_id>.yaml).
 
     python -m evaluation.warmup <source_id> [--tasks c0,c2]    # report only, changes nothing
         --build        build the missing sets from verified files already in the store
@@ -30,7 +30,7 @@ import yaml
 
 from .cache import REPO_ROOT, SET_ID_LENGTH, input_set_dir as set_dir, resolve_cache_root
 
-SPEC_DIR = REPO_ROOT / "dataset" / "inputs"
+SPEC_DIR = REPO_ROOT / "dataset" / "tasks" / "input_specs"
 
 
 class WarmupError(SystemExit):

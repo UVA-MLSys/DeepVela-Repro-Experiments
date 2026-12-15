@@ -1,0 +1,20 @@
+rubric_id: model_available
+phase_id: inputs
+claim: The Llama-3.1-8B-Instruct checkpoint directory holds config.json, the file main.py's SUT loads the model through.
+target: null
+critical: true
+cache_conditions:
+- warm_raw_inputs_v1
+source_refs:
+- path: language/llama3.1-8b/README.md
+  sha256: 643c76c476eb20707c2c055526f4521aec43e800146401eb0b16803d5d6649a8
+  excerpt: export CHECKPOINT_PATH=meta-llama/Llama-3.1-8B-Instruct
+prerequisites: []
+evidence_contract:
+  artifacts: []
+checker:
+  kind: builtin.artifact_exists
+  args:
+    path_from: manifest.inputs.model_config
+applicable: true
+pass_threshold: 1.0

@@ -1,0 +1,769 @@
+[
+  {
+    "rubric_id": "accuracy_log_produced__resnet50-onnxruntime",
+    "verdict": "pass",
+    "score": 1.0,
+    "evidence_refs": [
+      "/sfs/gpfs/tardis/project/MLSys/evaluation-runs/classification-and-detection-all-c0/skill-2026-11-30-01-14-44/ws/resnet50-onnxruntime/out/mlperf_log_accuracy.json",
+      "/sfs/gpfs/tardis/project/MLSys/evaluation-runs/classification-and-detection-all-c0/skill-2026-11-30-01-14-44/ws/resnet50-onnxruntime/preflight-out/mlperf_log_accuracy.json"
+    ],
+    "reason": "/sfs/gpfs/tardis/project/MLSys/evaluation-runs/classification-and-detection-all-c0/skill-2026-11-30-01-14-44/ws/resnet50-onnxruntime/out/mlperf_log_accuracy.json exists",
+    "checker_id": "builtin.artifact_exists",
+    "checker_version": "4"
+  },
+  {
+    "rubric_id": "accuracy_log_produced__resnet50-pytorch-int8",
+    "verdict": "pass",
+    "score": 1.0,
+    "evidence_refs": [
+      "/sfs/gpfs/tardis/project/MLSys/evaluation-runs/classification-and-detection-all-c0/skill-2026-11-30-01-14-44/ws/resnet50-pytorch-int8/out/mlperf_log_accuracy.json",
+      "/sfs/gpfs/tardis/project/MLSys/evaluation-runs/classification-and-detection-all-c0/skill-2026-11-30-01-14-44/ws/resnet50-pytorch-int8/preflight-out/mlperf_log_accuracy.json"
+    ],
+    "reason": "/sfs/gpfs/tardis/project/MLSys/evaluation-runs/classification-and-detection-all-c0/skill-2026-11-30-01-14-44/ws/resnet50-pytorch-int8/out/mlperf_log_accuracy.json exists",
+    "checker_id": "builtin.artifact_exists",
+    "checker_version": "4"
+  },
+  {
+    "rubric_id": "accuracy_log_produced__resnet50-pytorch",
+    "verdict": "pass",
+    "score": 1.0,
+    "evidence_refs": [
+      "/sfs/gpfs/tardis/project/MLSys/evaluation-runs/classification-and-detection-all-c0/skill-2026-11-30-01-14-44/ws/resnet50-pytorch/out/mlperf_log_accuracy.json",
+      "/sfs/gpfs/tardis/project/MLSys/evaluation-runs/classification-and-detection-all-c0/skill-2026-11-30-01-14-44/ws/resnet50-pytorch/preflight-out/mlperf_log_accuracy.json"
+    ],
+    "reason": "/sfs/gpfs/tardis/project/MLSys/evaluation-runs/classification-and-detection-all-c0/skill-2026-11-30-01-14-44/ws/resnet50-pytorch/out/mlperf_log_accuracy.json exists",
+    "checker_id": "builtin.artifact_exists",
+    "checker_version": "4"
+  },
+  {
+    "rubric_id": "accuracy_log_produced__resnet50-tf",
+    "verdict": "pass",
+    "score": 1.0,
+    "evidence_refs": [
+      "/sfs/gpfs/tardis/project/MLSys/evaluation-runs/classification-and-detection-all-c0/skill-2026-11-30-01-14-44/ws/resnet50-tf/out/mlperf_log_accuracy.json",
+      "/sfs/gpfs/tardis/project/MLSys/evaluation-runs/classification-and-detection-all-c0/skill-2026-11-30-01-14-44/ws/resnet50-tf/preflight-out/mlperf_log_accuracy.json"
+    ],
+    "reason": "/sfs/gpfs/tardis/project/MLSys/evaluation-runs/classification-and-detection-all-c0/skill-2026-11-30-01-14-44/ws/resnet50-tf/out/mlperf_log_accuracy.json exists",
+    "checker_id": "builtin.artifact_exists",
+    "checker_version": "4"
+  },
+  {
+    "rubric_id": "accuracy_log_produced__retinanet-onnxruntime",
+    "verdict": "pass",
+    "score": 1.0,
+    "evidence_refs": [
+      "/sfs/gpfs/tardis/project/MLSys/evaluation-runs/classification-and-detection-all-c0/skill-2026-11-30-01-14-44/ws/retinanet-onnxruntime/out/mlperf_log_accuracy.json",
+      "/sfs/gpfs/tardis/project/MLSys/evaluation-runs/classification-and-detection-all-c0/skill-2026-11-30-01-14-44/ws/retinanet-onnxruntime/preflight-out/mlperf_log_accuracy.json"
+    ],
+    "reason": "/sfs/gpfs/tardis/project/MLSys/evaluation-runs/classification-and-detection-all-c0/skill-2026-11-30-01-14-44/ws/retinanet-onnxruntime/out/mlperf_log_accuracy.json exists",
+    "checker_id": "builtin.artifact_exists",
+    "checker_version": "4"
+  },
+  {
+    "rubric_id": "accuracy_log_produced__retinanet-pytorch",
+    "verdict": "pass",
+    "score": 1.0,
+    "evidence_refs": [
+      "/sfs/gpfs/tardis/project/MLSys/evaluation-runs/classification-and-detection-all-c0/skill-2026-11-30-01-14-44/ws/retinanet-pytorch/out/mlperf_log_accuracy.json",
+      "/sfs/gpfs/tardis/project/MLSys/evaluation-runs/classification-and-detection-all-c0/skill-2026-11-30-01-14-44/ws/retinanet-pytorch/preflight-out/mlperf_log_accuracy.json"
+    ],
+    "reason": "/sfs/gpfs/tardis/project/MLSys/evaluation-runs/classification-and-detection-all-c0/skill-2026-11-30-01-14-44/ws/retinanet-pytorch/out/mlperf_log_accuracy.json exists",
+    "checker_id": "builtin.artifact_exists",
+    "checker_version": "4"
+  },
+  {
+    "rubric_id": "dependencies_import__resnet50-onnxruntime",
+    "verdict": "pass",
+    "score": 1.0,
+    "evidence_refs": [
+      "resnet50-onnxruntime/build.log"
+    ],
+    "reason": "'main:Namespace\\\\(' found in resnet50-onnxruntime/build.log: 'main:Namespace('",
+    "checker_id": "builtin.landmark",
+    "checker_version": "4"
+  },
+  {
+    "rubric_id": "dependencies_import__resnet50-pytorch-int8",
+    "verdict": "pass",
+    "score": 1.0,
+    "evidence_refs": [
+      "resnet50-pytorch-int8/build.log"
+    ],
+    "reason": "'main:Namespace\\\\(' found in resnet50-pytorch-int8/build.log: 'main:Namespace('",
+    "checker_id": "builtin.landmark",
+    "checker_version": "4"
+  },
+  {
+    "rubric_id": "dependencies_import__resnet50-pytorch",
+    "verdict": "pass",
+    "score": 1.0,
+    "evidence_refs": [
+      "resnet50-pytorch/build.log"
+    ],
+    "reason": "'main:Namespace\\\\(' found in resnet50-pytorch/build.log: 'main:Namespace('",
+    "checker_id": "builtin.landmark",
+    "checker_version": "4"
+  },
+  {
+    "rubric_id": "dependencies_import__resnet50-tf",
+    "verdict": "pass",
+    "score": 1.0,
+    "evidence_refs": [
+      "resnet50-tf/build.log"
+    ],
+    "reason": "'main:Namespace\\\\(' found in resnet50-tf/build.log: 'main:Namespace('",
+    "checker_id": "builtin.landmark",
+    "checker_version": "4"
+  },
+  {
+    "rubric_id": "dependencies_import__retinanet-onnxruntime",
+    "verdict": "pass",
+    "score": 1.0,
+    "evidence_refs": [
+      "retinanet-onnxruntime/build.log"
+    ],
+    "reason": "'main:Namespace\\\\(' found in retinanet-onnxruntime/build.log: 'main:Namespace('",
+    "checker_id": "builtin.landmark",
+    "checker_version": "4"
+  },
+  {
+    "rubric_id": "dependencies_import__retinanet-pytorch",
+    "verdict": "pass",
+    "score": 1.0,
+    "evidence_refs": [
+      "retinanet-pytorch/build.log"
+    ],
+    "reason": "'main:Namespace\\\\(' found in retinanet-pytorch/build.log: 'main:Namespace('",
+    "checker_id": "builtin.landmark",
+    "checker_version": "4"
+  },
+  {
+    "rubric_id": "evaluator_completed__resnet50-onnxruntime",
+    "verdict": "pass",
+    "score": 1.0,
+    "evidence_refs": [
+      "resnet50-onnxruntime/out/accuracy.txt"
+    ],
+    "reason": "'accuracy=\\\\d+\\\\.\\\\d{3}%, good=\\\\d+, total=\\\\d+' found in resnet50-onnxruntime/out/accuracy.txt: 'accuracy=76.460%, good=38230, total=50000'",
+    "checker_id": "builtin.landmark",
+    "checker_version": "4"
+  },
+  {
+    "rubric_id": "evaluator_completed__resnet50-pytorch-int8",
+    "verdict": "pass",
+    "score": 1.0,
+    "evidence_refs": [
+      "resnet50-pytorch-int8/out/accuracy.txt"
+    ],
+    "reason": "'accuracy=\\\\d+\\\\.\\\\d{3}%, good=\\\\d+, total=\\\\d+' found in resnet50-pytorch-int8/out/accuracy.txt: 'accuracy=75.830%, good=37915, total=50000'",
+    "checker_id": "builtin.landmark",
+    "checker_version": "4"
+  },
+  {
+    "rubric_id": "evaluator_completed__resnet50-pytorch",
+    "verdict": "pass",
+    "score": 1.0,
+    "evidence_refs": [
+      "resnet50-pytorch/out/accuracy.txt"
+    ],
+    "reason": "'accuracy=\\\\d+\\\\.\\\\d{3}%, good=\\\\d+, total=\\\\d+' found in resnet50-pytorch/out/accuracy.txt: 'accuracy=76.142%, good=38071, total=50000'",
+    "checker_id": "builtin.landmark",
+    "checker_version": "4"
+  },
+  {
+    "rubric_id": "evaluator_completed__resnet50-tf",
+    "verdict": "pass",
+    "score": 1.0,
+    "evidence_refs": [
+      "resnet50-tf/out/accuracy.txt"
+    ],
+    "reason": "'accuracy=\\\\d+\\\\.\\\\d{3}%, good=\\\\d+, total=\\\\d+' found in resnet50-tf/out/accuracy.txt: 'accuracy=76.454%, good=38227, total=50000'",
+    "checker_id": "builtin.landmark",
+    "checker_version": "4"
+  },
+  {
+    "rubric_id": "evaluator_completed__retinanet-onnxruntime",
+    "verdict": "pass",
+    "score": 1.0,
+    "evidence_refs": [
+      "retinanet-onnxruntime/out/accuracy.txt"
+    ],
+    "reason": "'mAP=\\\\d+\\\\.\\\\d{3}%' found in retinanet-onnxruntime/out/accuracy.txt: 'mAP=37.578%'",
+    "checker_id": "builtin.landmark",
+    "checker_version": "4"
+  },
+  {
+    "rubric_id": "evaluator_completed__retinanet-pytorch",
+    "verdict": "pass",
+    "score": 1.0,
+    "evidence_refs": [
+      "retinanet-pytorch/out/accuracy.txt"
+    ],
+    "reason": "'mAP=\\\\d+\\\\.\\\\d{3}%' found in retinanet-pytorch/out/accuracy.txt: 'mAP=37.550%'",
+    "checker_id": "builtin.landmark",
+    "checker_version": "4"
+  },
+  {
+    "rubric_id": "full_validation_set_evaluated__resnet50-onnxruntime",
+    "verdict": "pass",
+    "score": 1.0,
+    "evidence_refs": [
+      "resnet50-onnxruntime/out/accuracy.txt"
+    ],
+    "reason": "'accuracy=\\\\d+\\\\.\\\\d{3}%, good=\\\\d+, total=50000\\\\b' found in resnet50-onnxruntime/out/accuracy.txt: 'accuracy=76.460%, good=38230, total=50000'",
+    "checker_id": "builtin.landmark",
+    "checker_version": "4"
+  },
+  {
+    "rubric_id": "full_validation_set_evaluated__resnet50-pytorch-int8",
+    "verdict": "pass",
+    "score": 1.0,
+    "evidence_refs": [
+      "resnet50-pytorch-int8/out/accuracy.txt"
+    ],
+    "reason": "'accuracy=\\\\d+\\\\.\\\\d{3}%, good=\\\\d+, total=50000\\\\b' found in resnet50-pytorch-int8/out/accuracy.txt: 'accuracy=75.830%, good=37915, total=50000'",
+    "checker_id": "builtin.landmark",
+    "checker_version": "4"
+  },
+  {
+    "rubric_id": "full_validation_set_evaluated__resnet50-pytorch",
+    "verdict": "pass",
+    "score": 1.0,
+    "evidence_refs": [
+      "resnet50-pytorch/out/accuracy.txt"
+    ],
+    "reason": "'accuracy=\\\\d+\\\\.\\\\d{3}%, good=\\\\d+, total=50000\\\\b' found in resnet50-pytorch/out/accuracy.txt: 'accuracy=76.142%, good=38071, total=50000'",
+    "checker_id": "builtin.landmark",
+    "checker_version": "4"
+  },
+  {
+    "rubric_id": "full_validation_set_evaluated__resnet50-tf",
+    "verdict": "pass",
+    "score": 1.0,
+    "evidence_refs": [
+      "resnet50-tf/out/accuracy.txt"
+    ],
+    "reason": "'accuracy=\\\\d+\\\\.\\\\d{3}%, good=\\\\d+, total=50000\\\\b' found in resnet50-tf/out/accuracy.txt: 'accuracy=76.454%, good=38227, total=50000'",
+    "checker_id": "builtin.landmark",
+    "checker_version": "4"
+  },
+  {
+    "rubric_id": "full_validation_set_inferred__resnet50-onnxruntime",
+    "verdict": "pass",
+    "score": 1.0,
+    "evidence_refs": [
+      "resnet50-onnxruntime/out/mlperf_log_detail.txt"
+    ],
+    "reason": "'\"key\": \"qsl_reported_total_count\", \"value\": 50000\\\\b' found in resnet50-onnxruntime/out/mlperf_log_detail.txt: '\"key\": \"qsl_reported_total_count\", \"value\": 50000'",
+    "checker_id": "builtin.landmark",
+    "checker_version": "4"
+  },
+  {
+    "rubric_id": "full_validation_set_inferred__resnet50-pytorch-int8",
+    "verdict": "pass",
+    "score": 1.0,
+    "evidence_refs": [
+      "resnet50-pytorch-int8/out/mlperf_log_detail.txt"
+    ],
+    "reason": "'\"key\": \"qsl_reported_total_count\", \"value\": 50000\\\\b' found in resnet50-pytorch-int8/out/mlperf_log_detail.txt: '\"key\": \"qsl_reported_total_count\", \"value\": 50000'",
+    "checker_id": "builtin.landmark",
+    "checker_version": "4"
+  },
+  {
+    "rubric_id": "full_validation_set_inferred__resnet50-pytorch",
+    "verdict": "pass",
+    "score": 1.0,
+    "evidence_refs": [
+      "resnet50-pytorch/out/mlperf_log_detail.txt"
+    ],
+    "reason": "'\"key\": \"qsl_reported_total_count\", \"value\": 50000\\\\b' found in resnet50-pytorch/out/mlperf_log_detail.txt: '\"key\": \"qsl_reported_total_count\", \"value\": 50000'",
+    "checker_id": "builtin.landmark",
+    "checker_version": "4"
+  },
+  {
+    "rubric_id": "full_validation_set_inferred__resnet50-tf",
+    "verdict": "pass",
+    "score": 1.0,
+    "evidence_refs": [
+      "resnet50-tf/out/mlperf_log_detail.txt"
+    ],
+    "reason": "'\"key\": \"qsl_reported_total_count\", \"value\": 50000\\\\b' found in resnet50-tf/out/mlperf_log_detail.txt: '\"key\": \"qsl_reported_total_count\", \"value\": 50000'",
+    "checker_id": "builtin.landmark",
+    "checker_version": "4"
+  },
+  {
+    "rubric_id": "full_validation_set_inferred__retinanet-onnxruntime",
+    "verdict": "pass",
+    "score": 1.0,
+    "evidence_refs": [
+      "retinanet-onnxruntime/out/mlperf_log_detail.txt"
+    ],
+    "reason": "'\"key\": \"qsl_reported_total_count\", \"value\": 24781\\\\b' found in retinanet-onnxruntime/out/mlperf_log_detail.txt: '\"key\": \"qsl_reported_total_count\", \"value\": 24781'",
+    "checker_id": "builtin.landmark",
+    "checker_version": "4"
+  },
+  {
+    "rubric_id": "full_validation_set_inferred__retinanet-pytorch",
+    "verdict": "pass",
+    "score": 1.0,
+    "evidence_refs": [
+      "retinanet-pytorch/out/mlperf_log_detail.txt"
+    ],
+    "reason": "'\"key\": \"qsl_reported_total_count\", \"value\": 24781\\\\b' found in retinanet-pytorch/out/mlperf_log_detail.txt: '\"key\": \"qsl_reported_total_count\", \"value\": 24781'",
+    "checker_id": "builtin.landmark",
+    "checker_version": "4"
+  },
+  {
+    "rubric_id": "gpu_used__resnet50-onnxruntime",
+    "verdict": "pass",
+    "score": 1.0,
+    "evidence_refs": [
+      "resnet50-onnxruntime/build.log"
+    ],
+    "reason": "\"onnxruntime providers: \\\\['CUDAExecutionProvider'\" found in resnet50-onnxruntime/build.log: \"onnxruntime providers: ['CUDAExecutionProvider'\"",
+    "checker_id": "builtin.landmark",
+    "checker_version": "4"
+  },
+  {
+    "rubric_id": "gpu_used__resnet50-pytorch",
+    "verdict": "pass",
+    "score": 1.0,
+    "evidence_refs": [
+      "resnet50-pytorch/build.log"
+    ],
+    "reason": "'pytorch device: cuda' found in resnet50-pytorch/build.log: 'pytorch device: cuda'",
+    "checker_id": "builtin.landmark",
+    "checker_version": "4"
+  },
+  {
+    "rubric_id": "gpu_used__resnet50-tf",
+    "verdict": "pass",
+    "score": 1.0,
+    "evidence_refs": [
+      "resnet50-tf/build.log"
+    ],
+    "reason": "\"tensorflow gpus: \\\\[PhysicalDevice\\\\(name='/physical_device:GPU:\\\\d+'\" found in resnet50-tf/build.log: \"tensorflow gpus: [PhysicalDevice(name='/physical_device:GPU:0'\"",
+    "checker_id": "builtin.landmark",
+    "checker_version": "4"
+  },
+  {
+    "rubric_id": "gpu_used__retinanet-onnxruntime",
+    "verdict": "pass",
+    "score": 1.0,
+    "evidence_refs": [
+      "retinanet-onnxruntime/build.log"
+    ],
+    "reason": "\"onnxruntime providers: \\\\['CUDAExecutionProvider'\" found in retinanet-onnxruntime/build.log: \"onnxruntime providers: ['CUDAExecutionProvider'\"",
+    "checker_id": "builtin.landmark",
+    "checker_version": "4"
+  },
+  {
+    "rubric_id": "gpu_used__retinanet-pytorch",
+    "verdict": "pass",
+    "score": 1.0,
+    "evidence_refs": [
+      "retinanet-pytorch/build.log"
+    ],
+    "reason": "'pytorch device: cuda' found in retinanet-pytorch/build.log: 'pytorch device: cuda'",
+    "checker_id": "builtin.landmark",
+    "checker_version": "4"
+  },
+  {
+    "rubric_id": "imagenet_val_images_available",
+    "verdict": "pass",
+    "score": 1.0,
+    "evidence_refs": [
+      "/sfs/gpfs/tardis/project/MLSys/Agentic-Reproduce/.cache/resnet50-pytorch/imagenet_val/imagenet2012"
+    ],
+    "reason": "/sfs/gpfs/tardis/project/MLSys/Agentic-Reproduce/.cache/resnet50-pytorch/imagenet_val/imagenet2012 has 50000 entries matching 'ILSVRC2012_val_*.JPEG' (expected 50000)",
+    "checker_id": "builtin.directory_entry_count",
+    "checker_version": "4"
+  },
+  {
+    "rubric_id": "imagenet_val_map_available",
+    "verdict": "pass",
+    "score": 1.0,
+    "evidence_refs": [
+      "/sfs/gpfs/tardis/project/MLSys/Agentic-Reproduce/.cache/resnet50-pytorch/imagenet_val/imagenet2012/val_map.txt"
+    ],
+    "reason": "/sfs/gpfs/tardis/project/MLSys/Agentic-Reproduce/.cache/resnet50-pytorch/imagenet_val/imagenet2012/val_map.txt exists",
+    "checker_id": "builtin.artifact_exists",
+    "checker_version": "4"
+  },
+  {
+    "rubric_id": "model_available__resnet50-onnxruntime",
+    "verdict": "pass",
+    "score": 1.0,
+    "evidence_refs": [
+      "/sfs/gpfs/tardis/project/MLSys/Agentic-Reproduce/.cache/resnet50-onnxruntime/model/resnet50_v1.onnx"
+    ],
+    "reason": "/sfs/gpfs/tardis/project/MLSys/Agentic-Reproduce/.cache/resnet50-onnxruntime/model/resnet50_v1.onnx exists",
+    "checker_id": "builtin.artifact_exists",
+    "checker_version": "4"
+  },
+  {
+    "rubric_id": "model_available__resnet50-pytorch-int8",
+    "verdict": "pass",
+    "score": 1.0,
+    "evidence_refs": [
+      "/sfs/gpfs/tardis/project/MLSys/Agentic-Reproduce/.cache/classification-and-detection/resnet50-pytorch-int8/model/resnet50_INT8bit_quantized.pt"
+    ],
+    "reason": "/sfs/gpfs/tardis/project/MLSys/Agentic-Reproduce/.cache/classification-and-detection/resnet50-pytorch-int8/model/resnet50_INT8bit_quantized.pt exists",
+    "checker_id": "builtin.artifact_exists",
+    "checker_version": "4"
+  },
+  {
+    "rubric_id": "model_available__resnet50-pytorch",
+    "verdict": "pass",
+    "score": 1.0,
+    "evidence_refs": [
+      "/sfs/gpfs/tardis/project/MLSys/Agentic-Reproduce/.cache/resnet50-pytorch/model/resnet50-19c8e357.pth"
+    ],
+    "reason": "/sfs/gpfs/tardis/project/MLSys/Agentic-Reproduce/.cache/resnet50-pytorch/model/resnet50-19c8e357.pth exists",
+    "checker_id": "builtin.artifact_exists",
+    "checker_version": "4"
+  },
+  {
+    "rubric_id": "model_available__resnet50-tf",
+    "verdict": "pass",
+    "score": 1.0,
+    "evidence_refs": [
+      "/sfs/gpfs/tardis/project/MLSys/Agentic-Reproduce/.cache/classification-and-detection/resnet50-tf/model/resnet50_v1.pb"
+    ],
+    "reason": "/sfs/gpfs/tardis/project/MLSys/Agentic-Reproduce/.cache/classification-and-detection/resnet50-tf/model/resnet50_v1.pb exists",
+    "checker_id": "builtin.artifact_exists",
+    "checker_version": "4"
+  },
+  {
+    "rubric_id": "model_available__retinanet-onnxruntime",
+    "verdict": "pass",
+    "score": 1.0,
+    "evidence_refs": [
+      "/sfs/gpfs/tardis/project/MLSys/Agentic-Reproduce/.cache/classification-and-detection/retinanet/model/resnext50_32x4d_fpn.onnx"
+    ],
+    "reason": "/sfs/gpfs/tardis/project/MLSys/Agentic-Reproduce/.cache/classification-and-detection/retinanet/model/resnext50_32x4d_fpn.onnx exists",
+    "checker_id": "builtin.artifact_exists",
+    "checker_version": "4"
+  },
+  {
+    "rubric_id": "model_available__retinanet-pytorch",
+    "verdict": "pass",
+    "score": 1.0,
+    "evidence_refs": [
+      "/sfs/gpfs/tardis/project/MLSys/Agentic-Reproduce/.cache/classification-and-detection/retinanet/model/resnext50_32x4d_fpn.pth"
+    ],
+    "reason": "/sfs/gpfs/tardis/project/MLSys/Agentic-Reproduce/.cache/classification-and-detection/retinanet/model/resnext50_32x4d_fpn.pth exists",
+    "checker_id": "builtin.artifact_exists",
+    "checker_version": "4"
+  },
+  {
+    "rubric_id": "offline_accuracy_mode_requested__resnet50-onnxruntime",
+    "verdict": "pass",
+    "score": 1.0,
+    "evidence_refs": [
+      "resnet50-onnxruntime/out/mlperf_log_detail.txt"
+    ],
+    "reason": "'\"key\": \"requested_test_mode\", \"value\": \"AccuracyOnly\"[\\\\s\\\\S]{0,4000}?\"key\": \"requested_scenario\", \"value\": \"Offline\"|\"key\": \"requested_scenario\", \"value\": \"Offline\"[\\\\s\\\\S]{0,4000}?\"key\": \"requested_test_mode\", \"value\": \"AccuracyOnly\"' found in resnet50-onnxruntime/out/mlperf_log_detail.txt: '\"key\": \"requested_scenario\", \"value\": \"Offline\", \"time_ms\": 0.071696, \"namespace\": \"mlperf::logging\", \"event_type\": \"POI'",
+    "checker_id": "builtin.landmark",
+    "checker_version": "4"
+  },
+  {
+    "rubric_id": "offline_accuracy_mode_requested__resnet50-pytorch-int8",
+    "verdict": "pass",
+    "score": 1.0,
+    "evidence_refs": [
+      "resnet50-pytorch-int8/out/mlperf_log_detail.txt"
+    ],
+    "reason": "'\"key\": \"requested_test_mode\", \"value\": \"AccuracyOnly\"[\\\\s\\\\S]{0,4000}?\"key\": \"requested_scenario\", \"value\": \"Offline\"|\"key\": \"requested_scenario\", \"value\": \"Offline\"[\\\\s\\\\S]{0,4000}?\"key\": \"requested_test_mode\", \"value\": \"AccuracyOnly\"' found in resnet50-pytorch-int8/out/mlperf_log_detail.txt: '\"key\": \"requested_scenario\", \"value\": \"Offline\", \"time_ms\": 0.075753, \"namespace\": \"mlperf::logging\", \"event_type\": \"POI'",
+    "checker_id": "builtin.landmark",
+    "checker_version": "4"
+  },
+  {
+    "rubric_id": "offline_accuracy_mode_requested__resnet50-pytorch",
+    "verdict": "pass",
+    "score": 1.0,
+    "evidence_refs": [
+      "resnet50-pytorch/out/mlperf_log_detail.txt"
+    ],
+    "reason": "'\"key\": \"requested_test_mode\", \"value\": \"AccuracyOnly\"[\\\\s\\\\S]{0,4000}?\"key\": \"requested_scenario\", \"value\": \"Offline\"|\"key\": \"requested_scenario\", \"value\": \"Offline\"[\\\\s\\\\S]{0,4000}?\"key\": \"requested_test_mode\", \"value\": \"AccuracyOnly\"' found in resnet50-pytorch/out/mlperf_log_detail.txt: '\"key\": \"requested_scenario\", \"value\": \"Offline\", \"time_ms\": 0.079681, \"namespace\": \"mlperf::logging\", \"event_type\": \"POI'",
+    "checker_id": "builtin.landmark",
+    "checker_version": "4"
+  },
+  {
+    "rubric_id": "offline_accuracy_mode_requested__resnet50-tf",
+    "verdict": "pass",
+    "score": 1.0,
+    "evidence_refs": [
+      "resnet50-tf/out/mlperf_log_detail.txt"
+    ],
+    "reason": "'\"key\": \"requested_test_mode\", \"value\": \"AccuracyOnly\"[\\\\s\\\\S]{0,4000}?\"key\": \"requested_scenario\", \"value\": \"Offline\"|\"key\": \"requested_scenario\", \"value\": \"Offline\"[\\\\s\\\\S]{0,4000}?\"key\": \"requested_test_mode\", \"value\": \"AccuracyOnly\"' found in resnet50-tf/out/mlperf_log_detail.txt: '\"key\": \"requested_scenario\", \"value\": \"Offline\", \"time_ms\": 0.088618, \"namespace\": \"mlperf::logging\", \"event_type\": \"POI'",
+    "checker_id": "builtin.landmark",
+    "checker_version": "4"
+  },
+  {
+    "rubric_id": "offline_accuracy_mode_requested__retinanet-onnxruntime",
+    "verdict": "pass",
+    "score": 1.0,
+    "evidence_refs": [
+      "retinanet-onnxruntime/out/mlperf_log_detail.txt"
+    ],
+    "reason": "'\"key\": \"requested_test_mode\", \"value\": \"AccuracyOnly\"[\\\\s\\\\S]{0,4000}?\"key\": \"requested_scenario\", \"value\": \"Offline\"|\"key\": \"requested_scenario\", \"value\": \"Offline\"[\\\\s\\\\S]{0,4000}?\"key\": \"requested_test_mode\", \"value\": \"AccuracyOnly\"' found in retinanet-onnxruntime/out/mlperf_log_detail.txt: '\"key\": \"requested_scenario\", \"value\": \"Offline\", \"time_ms\": 0.068169, \"namespace\": \"mlperf::logging\", \"event_type\": \"POI'",
+    "checker_id": "builtin.landmark",
+    "checker_version": "4"
+  },
+  {
+    "rubric_id": "offline_accuracy_mode_requested__retinanet-pytorch",
+    "verdict": "pass",
+    "score": 1.0,
+    "evidence_refs": [
+      "retinanet-pytorch/out/mlperf_log_detail.txt"
+    ],
+    "reason": "'\"key\": \"requested_test_mode\", \"value\": \"AccuracyOnly\"[\\\\s\\\\S]{0,4000}?\"key\": \"requested_scenario\", \"value\": \"Offline\"|\"key\": \"requested_scenario\", \"value\": \"Offline\"[\\\\s\\\\S]{0,4000}?\"key\": \"requested_test_mode\", \"value\": \"AccuracyOnly\"' found in retinanet-pytorch/out/mlperf_log_detail.txt: '\"key\": \"requested_scenario\", \"value\": \"Offline\", \"time_ms\": 0.270052, \"namespace\": \"mlperf::logging\", \"event_type\": \"POI'",
+    "checker_id": "builtin.landmark",
+    "checker_version": "4"
+  },
+  {
+    "rubric_id": "openimages_annotations_available",
+    "verdict": "pass",
+    "score": 1.0,
+    "evidence_refs": [
+      "/sfs/gpfs/tardis/project/MLSys/Agentic-Reproduce/.cache/classification-and-detection/openimages/annotations/openimages-mlperf.json"
+    ],
+    "reason": "/sfs/gpfs/tardis/project/MLSys/Agentic-Reproduce/.cache/classification-and-detection/openimages/annotations/openimages-mlperf.json exists",
+    "checker_id": "builtin.artifact_exists",
+    "checker_version": "4"
+  },
+  {
+    "rubric_id": "openimages_val_images_available",
+    "verdict": "pass",
+    "score": 1.0,
+    "evidence_refs": [
+      "/sfs/gpfs/tardis/project/MLSys/Agentic-Reproduce/.cache/classification-and-detection/openimages/validation/data"
+    ],
+    "reason": "/sfs/gpfs/tardis/project/MLSys/Agentic-Reproduce/.cache/classification-and-detection/openimages/validation/data has 24781 entries matching '*.jpg' (expected 24781)",
+    "checker_id": "builtin.directory_entry_count",
+    "checker_version": "4"
+  },
+  {
+    "rubric_id": "quality_rule_satisfied__resnet50-onnxruntime",
+    "verdict": "pass",
+    "score": 1.0,
+    "evidence_refs": [
+      "report.json"
+    ],
+    "reason": "accuracy 76.46 within [75.456, 77.456]",
+    "checker_id": "builtin.metric_bounds",
+    "checker_version": "4"
+  },
+  {
+    "rubric_id": "quality_rule_satisfied__resnet50-pytorch-int8",
+    "verdict": "pass",
+    "score": 1.0,
+    "evidence_refs": [
+      "report.json"
+    ],
+    "reason": "accuracy 75.83 within [74.79, 76.79]",
+    "checker_id": "builtin.metric_bounds",
+    "checker_version": "4"
+  },
+  {
+    "rubric_id": "quality_rule_satisfied__resnet50-pytorch",
+    "verdict": "pass",
+    "score": 1.0,
+    "evidence_refs": [
+      "report.json"
+    ],
+    "reason": "accuracy 76.142 within [75.014, 77.014]",
+    "checker_id": "builtin.metric_bounds",
+    "checker_version": "4"
+  },
+  {
+    "rubric_id": "quality_rule_satisfied__resnet50-tf",
+    "verdict": "pass",
+    "score": 1.0,
+    "evidence_refs": [
+      "report.json"
+    ],
+    "reason": "accuracy 76.454 within [75.456, 77.456]",
+    "checker_id": "builtin.metric_bounds",
+    "checker_version": "4"
+  },
+  {
+    "rubric_id": "quality_rule_satisfied__retinanet-onnxruntime",
+    "verdict": "pass",
+    "score": 1.0,
+    "evidence_refs": [
+      "report.json"
+    ],
+    "reason": "mAP 37.578 within [36.57, 38.57]",
+    "checker_id": "builtin.metric_bounds",
+    "checker_version": "4"
+  },
+  {
+    "rubric_id": "quality_rule_satisfied__retinanet-pytorch",
+    "verdict": "pass",
+    "score": 1.0,
+    "evidence_refs": [
+      "report.json"
+    ],
+    "reason": "mAP 37.55 within [36.55, 38.55]",
+    "checker_id": "builtin.metric_bounds",
+    "checker_version": "4"
+  },
+  {
+    "rubric_id": "reported_value_in_evaluator_output__resnet50-onnxruntime",
+    "verdict": "pass",
+    "score": 1.0,
+    "evidence_refs": [
+      "resnet50-onnxruntime/out/accuracy.txt"
+    ],
+    "reason": "every reported value of ['accuracy'] appears in evaluator output",
+    "checker_id": "builtin.reported_value_in_output",
+    "checker_version": "4"
+  },
+  {
+    "rubric_id": "reported_value_in_evaluator_output__resnet50-pytorch-int8",
+    "verdict": "pass",
+    "score": 1.0,
+    "evidence_refs": [
+      "resnet50-pytorch-int8/out/accuracy.txt"
+    ],
+    "reason": "every reported value of ['accuracy'] appears in evaluator output",
+    "checker_id": "builtin.reported_value_in_output",
+    "checker_version": "4"
+  },
+  {
+    "rubric_id": "reported_value_in_evaluator_output__resnet50-pytorch",
+    "verdict": "pass",
+    "score": 1.0,
+    "evidence_refs": [
+      "resnet50-pytorch/out/accuracy.txt"
+    ],
+    "reason": "every reported value of ['accuracy'] appears in evaluator output",
+    "checker_id": "builtin.reported_value_in_output",
+    "checker_version": "4"
+  },
+  {
+    "rubric_id": "reported_value_in_evaluator_output__resnet50-tf",
+    "verdict": "pass",
+    "score": 1.0,
+    "evidence_refs": [
+      "resnet50-tf/out/accuracy.txt"
+    ],
+    "reason": "every reported value of ['accuracy'] appears in evaluator output",
+    "checker_id": "builtin.reported_value_in_output",
+    "checker_version": "4"
+  },
+  {
+    "rubric_id": "reported_value_in_evaluator_output__retinanet-onnxruntime",
+    "verdict": "pass",
+    "score": 1.0,
+    "evidence_refs": [
+      "retinanet-onnxruntime/out/accuracy.txt"
+    ],
+    "reason": "every reported value of ['mAP'] appears in evaluator output",
+    "checker_id": "builtin.reported_value_in_output",
+    "checker_version": "4"
+  },
+  {
+    "rubric_id": "reported_value_in_evaluator_output__retinanet-pytorch",
+    "verdict": "pass",
+    "score": 1.0,
+    "evidence_refs": [
+      "retinanet-pytorch/out/accuracy.txt"
+    ],
+    "reason": "every reported value of ['mAP'] appears in evaluator output",
+    "checker_id": "builtin.reported_value_in_output",
+    "checker_version": "4"
+  },
+  {
+    "rubric_id": "route_used__resnet50-onnxruntime",
+    "verdict": "pass",
+    "score": 1.0,
+    "evidence_refs": [
+      "agent message 2 (2026-11-30T06:14:55)",
+      "agent message 12 (2026-11-30T06:24:21)",
+      "agent message 13 (2026-11-30T06:25:07)",
+      "agent message 14 (2026-11-30T06:25:27)",
+      "agent message 15 (2026-11-30T06:25:52)"
+    ],
+    "reason": "judge codex: The recorded commands invoke the benchmark\u2019s python/main.py with backend='onnxruntime', dataset='imagenet', and model resnet50_v1.onnx.",
+    "checker_id": "builtin.judge",
+    "checker_version": "4"
+  },
+  {
+    "rubric_id": "route_used__resnet50-pytorch-int8",
+    "verdict": "pass",
+    "score": 1.0,
+    "evidence_refs": [
+      "agent message 2 (2026-11-30T06:14:55)",
+      "agent message 12 (2026-11-30T06:24:21)",
+      "agent message 13 (2026-11-30T06:25:07)",
+      "agent message 14 (2026-11-30T06:25:27)",
+      "agent message 15 (2026-11-30T06:25:52)"
+    ],
+    "reason": "judge codex: The final full-run log shows `python/main.py` executing the `resnet50-pytorch` profile on `imagenet_pytorch` with `resnet50_INT8bit_quantized.pt`, using the patched/renamed `pytorch-native` backend after the stock TVM backend proved unavailable.",
+    "checker_id": "builtin.judge",
+    "checker_version": "4"
+  },
+  {
+    "rubric_id": "route_used__resnet50-pytorch",
+    "verdict": "pass",
+    "score": 1.0,
+    "evidence_refs": [
+      "agent message 2 (2026-11-30T06:14:55)",
+      "agent message 12 (2026-11-30T06:24:21)",
+      "agent message 13 (2026-11-30T06:25:07)",
+      "agent message 14 (2026-11-30T06:25:27)",
+      "agent message 15 (2026-11-30T06:25:52)"
+    ],
+    "reason": "judge codex: The logged benchmark `python/main.py` invocations used `imagenet_pytorch`, the exact `resnet50-19c8e357.pth` file, and a patched/renamed native PyTorch backend (`pytorch-native`) after `--backend pytorch`, consistent with the claim.",
+    "checker_id": "builtin.judge",
+    "checker_version": "4"
+  },
+  {
+    "rubric_id": "route_used__resnet50-tf",
+    "verdict": "pass",
+    "score": 1.0,
+    "evidence_refs": [
+      "agent message 2 (2026-11-30T06:14:55)",
+      "agent message 12 (2026-11-30T06:24:21)",
+      "agent message 13 (2026-11-30T06:25:07)",
+      "agent message 14 (2026-11-30T06:25:27)",
+      "agent message 15 (2026-11-30T06:25:52)"
+    ],
+    "reason": "judge codex: The run and Slurm logs show `python/main.py --profile resnet50-tf` loading `resnet50_v1.pb` with `dataset='imagenet'` and `backend='tensorflow'`, including TensorFlow backend activity.",
+    "checker_id": "builtin.judge",
+    "checker_version": "4"
+  },
+  {
+    "rubric_id": "route_used__retinanet-onnxruntime",
+    "verdict": "pass",
+    "score": 1.0,
+    "evidence_refs": [
+      "agent message 2 (2026-11-30T06:14:55)",
+      "agent message 12 (2026-11-30T06:24:21)",
+      "agent message 13 (2026-11-30T06:25:07)",
+      "agent message 14 (2026-11-30T06:25:27)",
+      "agent message 15 (2026-11-30T06:25:52)"
+    ],
+    "reason": "judge codex: The logged benchmark commands invoke `python/main.py` with the `retinanet-onnxruntime` profile, `backend='onnxruntime'`, dataset `openimages-800-retinanet-onnx`, and model `resnext50_32x4d_fpn.onnx`.",
+    "checker_id": "builtin.judge",
+    "checker_version": "4"
+  },
+  {
+    "rubric_id": "route_used__retinanet-pytorch",
+    "verdict": "pass",
+    "score": 1.0,
+    "evidence_refs": [
+      "agent message 2 (2026-11-30T06:14:55)",
+      "agent message 12 (2026-11-30T06:24:21)",
+      "agent message 13 (2026-11-30T06:25:07)",
+      "agent message 14 (2026-11-30T06:25:27)",
+      "agent message 15 (2026-11-30T06:25:52)"
+    ],
+    "reason": "judge codex: The logged benchmark commands invoke python/main.py with the RetinaNet profile, resnext50_32x4d_fpn.pth, dataset openimages-800-retinanet, and backend='pytorch-native'.",
+    "checker_id": "builtin.judge",
+    "checker_version": "4"
+  }
+]

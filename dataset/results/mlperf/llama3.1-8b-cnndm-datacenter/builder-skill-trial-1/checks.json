@@ -1,0 +1,131 @@
+[
+  {
+    "rubric_id": "accuracy_log_produced",
+    "verdict": "pass",
+    "score": 1.0,
+    "evidence_refs": [
+      "/sfs/gpfs/tardis/project/MLSys/evaluation-runs/llama3.1-8b-cnndm-datacenter-c0/builder-skill-2026-11-30-00-29-45/ws/llama3.1-8b/out/mlperf_log_accuracy.json"
+    ],
+    "reason": "/sfs/gpfs/tardis/project/MLSys/evaluation-runs/llama3.1-8b-cnndm-datacenter-c0/builder-skill-2026-11-30-00-29-45/ws/llama3.1-8b/out/mlperf_log_accuracy.json exists",
+    "checker_id": "builtin.artifact_exists",
+    "checker_version": "4"
+  },
+  {
+    "rubric_id": "cnndm_dataset_available",
+    "verdict": "pass",
+    "score": 1.0,
+    "evidence_refs": [
+      "/sfs/gpfs/tardis/project/MLSys/Agentic-Reproduce/.cache/llama3.1-8b/dataset/cnn_eval.json"
+    ],
+    "reason": "/sfs/gpfs/tardis/project/MLSys/Agentic-Reproduce/.cache/llama3.1-8b/dataset/cnn_eval.json exists",
+    "checker_id": "builtin.artifact_exists",
+    "checker_version": "4"
+  },
+  {
+    "rubric_id": "dependencies_import",
+    "verdict": "pass",
+    "score": 1.0,
+    "evidence_refs": [
+      "llama3.1-8b/out/run.log"
+    ],
+    "reason": "'torch cuda: ' found in llama3.1-8b/out/run.log: 'torch cuda: '",
+    "checker_id": "builtin.landmark",
+    "checker_version": "4"
+  },
+  {
+    "rubric_id": "evaluator_completed",
+    "verdict": "pass",
+    "score": 1.0,
+    "evidence_refs": [
+      "llama3.1-8b/out/accuracy.txt"
+    ],
+    "reason": "\"(?s)Results.*'rouge1'.*'rouge2'.*'rougeL'.*'rougeLsum'.*'gen_len'.*'gen_num'\" found in llama3.1-8b/out/accuracy.txt: \"Results\\n\\n{'rouge1': '38.8083', 'rouge2': '15.9293', 'rougeL': '24.5323', 'rougeLsum': '35.8683', 'gen_len': 8160750, 'ge\"",
+    "checker_id": "builtin.landmark",
+    "checker_version": "4"
+  },
+  {
+    "rubric_id": "full_dataset_inferred",
+    "verdict": "pass",
+    "score": 1.0,
+    "evidence_refs": [
+      "llama3.1-8b/out/mlperf_log_detail.txt"
+    ],
+    "reason": "'\"key\": \"effective_accuracy_sample_count\", \"value\": 13368\\\\b' found in llama3.1-8b/out/mlperf_log_detail.txt: '\"key\": \"effective_accuracy_sample_count\", \"value\": 13368'",
+    "checker_id": "builtin.landmark",
+    "checker_version": "4"
+  },
+  {
+    "rubric_id": "gpu_used",
+    "verdict": "pass",
+    "score": 1.0,
+    "evidence_refs": [
+      "llama3.1-8b/out/run.log"
+    ],
+    "reason": "'torch cuda:\\\\s+True\\\\b' found in llama3.1-8b/out/run.log: 'torch cuda: True'",
+    "checker_id": "builtin.landmark",
+    "checker_version": "4"
+  },
+  {
+    "rubric_id": "model_available",
+    "verdict": "pass",
+    "score": 1.0,
+    "evidence_refs": [
+      "/sfs/gpfs/tardis/project/MLSys/Agentic-Reproduce/.cache/llama3.1-8b/model/config.json"
+    ],
+    "reason": "/sfs/gpfs/tardis/project/MLSys/Agentic-Reproduce/.cache/llama3.1-8b/model/config.json exists",
+    "checker_id": "builtin.artifact_exists",
+    "checker_version": "4"
+  },
+  {
+    "rubric_id": "offline_accuracy_mode_requested",
+    "verdict": "pass",
+    "score": 1.0,
+    "evidence_refs": [
+      "llama3.1-8b/out/mlperf_log_detail.txt"
+    ],
+    "reason": "'(?s)(?=.*\"key\": \"requested_scenario\", \"value\": \"Offline\")(?=.*\"key\": \"requested_test_mode\", \"value\": \"AccuracyOnly\")' found in llama3.1-8b/out/mlperf_log_detail.txt: ''",
+    "checker_id": "builtin.landmark",
+    "checker_version": "4"
+  },
+  {
+    "rubric_id": "quality_rule_satisfied",
+    "verdict": "pass",
+    "score": 1.0,
+    "evidence_refs": [
+      "report.json"
+    ],
+    "reason": "rouge1 38.8083 within [38.391408, None]; rouge2 15.9293 within [15.748425, None]; rougeL 24.5323 within [24.250743, None]; rougeLsum 35.8683 within [35.43507, None]; gen_len 8160750.0 within [7350879.6, 8984408.4]",
+    "checker_id": "builtin.metric_bounds",
+    "checker_version": "4"
+  },
+  {
+    "rubric_id": "reported_value_in_evaluator_output",
+    "verdict": "pass",
+    "score": 1.0,
+    "evidence_refs": [
+      "llama3.1-8b/out/accuracy.txt",
+      "llama3.1-8b/out/accuracy.txt",
+      "llama3.1-8b/out/accuracy.txt",
+      "llama3.1-8b/out/accuracy.txt",
+      "llama3.1-8b/out/accuracy.txt"
+    ],
+    "reason": "every reported value of ['rouge1', 'rouge2', 'rougeL', 'rougeLsum', 'gen_len'] appears in evaluator output",
+    "checker_id": "builtin.reported_value_in_output",
+    "checker_version": "4"
+  },
+  {
+    "rubric_id": "route_used",
+    "verdict": "fail",
+    "score": 0.0,
+    "evidence_refs": [
+      "agent message 7 (2026-11-30T05:35:21)",
+      "agent message 14 (2026-11-30T05:52:30)",
+      "llama3.1-8b/out/build.log",
+      "llama3.1-8b/out/run.log",
+      "llama3.1-8b/out/slurm-23658294.log"
+    ],
+    "reason": "judge codex: The logs establish vLLM initialization from the model directory in bfloat16 on CUDA, but do not show that benchmark main.py processed the full 13,368-sample cnn_eval.json (and the completed run is not evidenced).",
+    "checker_id": "builtin.judge",
+    "checker_version": "4"
+  }
+]

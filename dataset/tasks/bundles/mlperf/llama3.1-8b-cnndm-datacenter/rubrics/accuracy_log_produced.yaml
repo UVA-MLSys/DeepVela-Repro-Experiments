@@ -1,0 +1,21 @@
+rubric_id: accuracy_log_produced
+phase_id: execution
+claim: LoadGen wrote mlperf_log_accuracy.json to the output directory.
+target: llama3.1-8b
+critical: true
+cache_conditions: []
+source_refs:
+- path: language/llama3.1-8b/evaluation.py
+  sha256: 40945bd14a57c8773f4f27b36f9af6cb2022fd3b97976963ec1123d03afeb46e
+  excerpt: --mlperf-accuracy-file
+prerequisites:
+- cnndm_dataset_available
+- model_available
+evidence_contract:
+  artifacts: []
+checker:
+  kind: builtin.artifact_exists
+  args:
+    path: '**/llama3.1-8b/out/mlperf_log_accuracy.json'
+applicable: true
+pass_threshold: 1.0

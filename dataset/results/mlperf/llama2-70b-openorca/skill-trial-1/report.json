@@ -1,0 +1,8 @@
+{
+  "llama2-70b": {
+    "rouge1": 44.4327,
+    "rouge2": 22.03,
+    "rougeL": 28.6179,
+    "tokens_per_sample": 295.2
+  }
+}

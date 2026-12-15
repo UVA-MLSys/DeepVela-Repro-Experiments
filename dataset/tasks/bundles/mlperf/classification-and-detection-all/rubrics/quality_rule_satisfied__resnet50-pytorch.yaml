@@ -1,0 +1,27 @@
+rubric_id: quality_rule_satisfied__resnet50-pytorch
+phase_id: result
+claim: The reported top-1 accuracy for resnet50-pytorch is within an absolute 1 percentage point of its documented
+  README row, 76.014% (pytorch, fp32 resnet50-19c8e357.pth).
+target: resnet50-pytorch
+critical: true
+cache_conditions: []
+source_refs:
+- path: vision/classification_and_detection/README.md
+  sha256: b1bf4720e86587532fba50d3f0e76121426d6f1257d6e95d555b711a40578726
+  excerpt: '| resnet50-v1.5 | pytorch | 76.014% | imagenet2012 validation |'
+prerequisites:
+- imagenet_val_images_available
+- imagenet_val_map_available
+evidence_contract:
+  artifacts: []
+checker:
+  kind: builtin.metric_bounds
+  args:
+    report_path:
+    - resnet50-pytorch
+    bounds:
+      accuracy:
+        min: 75.014
+        max: 77.014
+applicable: true
+pass_threshold: 1.0

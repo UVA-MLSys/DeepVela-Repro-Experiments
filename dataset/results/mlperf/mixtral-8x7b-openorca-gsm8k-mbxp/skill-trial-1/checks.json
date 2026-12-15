@@ -1,0 +1,143 @@
+[
+  {
+    "rubric_id": "accuracy_log_produced",
+    "verdict": "pass",
+    "score": 1.0,
+    "evidence_refs": [
+      "/sfs/gpfs/tardis/project/MLSys/evaluation-runs/mixtral-8x7b-openorca-gsm8k-mbxp-c0/skill-2026-12-01-16-10-59/ws/mixtral-8x7b/out/mlperf_log_accuracy.json"
+    ],
+    "reason": "/sfs/gpfs/tardis/project/MLSys/evaluation-runs/mixtral-8x7b-openorca-gsm8k-mbxp-c0/skill-2026-12-01-16-10-59/ws/mixtral-8x7b/out/mlperf_log_accuracy.json exists",
+    "checker_id": "builtin.artifact_exists",
+    "checker_version": "4"
+  },
+  {
+    "rubric_id": "dependencies_import",
+    "verdict": "pass",
+    "score": 1.0,
+    "evidence_refs": [
+      "mixtral-8x7b/out/run.log"
+    ],
+    "reason": "'torch cuda: ' found in mixtral-8x7b/out/run.log: 'torch cuda: '",
+    "checker_id": "builtin.landmark",
+    "checker_version": "4"
+  },
+  {
+    "rubric_id": "evaluator_completed",
+    "verdict": "pass",
+    "score": 1.0,
+    "evidence_refs": [
+      "mixtral-8x7b/out/accuracy.txt"
+    ],
+    "reason": "\"(?s)Results.*'rouge1'.*'gsm8k'.*'mbxp'.*'tokens_per_sample'\" found in mixtral-8x7b/out/accuracy.txt: \"Results\\n\\n{'rouge1': 45.5247, 'rouge2': 23.2509, 'rougeL': 30.3962, 'rougeLsum': 42.4777, 'gsm8k': 73.92, 'mbxp': 35.04, \"",
+    "checker_id": "builtin.landmark",
+    "checker_version": "4"
+  },
+  {
+    "rubric_id": "full_dataset_inferred",
+    "verdict": "pass",
+    "score": 1.0,
+    "evidence_refs": [
+      "mixtral-8x7b/out/mlperf_log_detail.txt"
+    ],
+    "reason": "'\"key\": \"effective_accuracy_sample_count\", \"value\": 15000\\\\b' found in mixtral-8x7b/out/mlperf_log_detail.txt: '\"key\": \"effective_accuracy_sample_count\", \"value\": 15000'",
+    "checker_id": "builtin.landmark",
+    "checker_version": "4"
+  },
+  {
+    "rubric_id": "gpu_used",
+    "verdict": "pass",
+    "score": 1.0,
+    "evidence_refs": [
+      "mixtral-8x7b/out/run.log"
+    ],
+    "reason": "'torch cuda: True\\\\b' found in mixtral-8x7b/out/run.log: 'torch cuda: True'",
+    "checker_id": "builtin.landmark",
+    "checker_version": "4"
+  },
+  {
+    "rubric_id": "model_available",
+    "verdict": "pass",
+    "score": 1.0,
+    "evidence_refs": [
+      "/sfs/gpfs/tardis/project/MLSys/Agentic-Reproduce/.cache/mixtral-8x7b/model/config.json"
+    ],
+    "reason": "/sfs/gpfs/tardis/project/MLSys/Agentic-Reproduce/.cache/mixtral-8x7b/model/config.json exists",
+    "checker_id": "builtin.artifact_exists",
+    "checker_version": "4"
+  },
+  {
+    "rubric_id": "offline_accuracy_mode_requested",
+    "verdict": "pass",
+    "score": 1.0,
+    "evidence_refs": [
+      "mixtral-8x7b/out/mlperf_log_detail.txt"
+    ],
+    "reason": "'(?s)(?=.*\"key\": \"requested_scenario\", \"value\": \"Offline\")(?=.*\"key\": \"requested_test_mode\", \"value\": \"AccuracyOnly\")' found in mixtral-8x7b/out/mlperf_log_detail.txt: ''",
+    "checker_id": "builtin.landmark",
+    "checker_version": "4"
+  },
+  {
+    "rubric_id": "openorca_gsm8k_mbxp_dataset_available",
+    "verdict": "pass",
+    "score": 1.0,
+    "evidence_refs": [
+      "/sfs/gpfs/tardis/project/MLSys/Agentic-Reproduce/.cache/mixtral-8x7b/dataset/09292024_mixtral_15k_mintoken2_v1.pkl"
+    ],
+    "reason": "/sfs/gpfs/tardis/project/MLSys/Agentic-Reproduce/.cache/mixtral-8x7b/dataset/09292024_mixtral_15k_mintoken2_v1.pkl exists",
+    "checker_id": "builtin.artifact_exists",
+    "checker_version": "4"
+  },
+  {
+    "rubric_id": "quality_rule_satisfied",
+    "verdict": "fail",
+    "score": 0.0,
+    "evidence_refs": [
+      "report.json"
+    ],
+    "reason": "rouge1 45.5247 within [44.5989, 46.5989]; rouge2 23.2509 within [22.3526, 24.3526]; rougeL 30.3962 within [29.4608, 31.4608]; gsm8k 73.92 within [72.66, 74.66]; mbxp 35.04 outside [59.16, 61.16]",
+    "checker_id": "builtin.metric_bounds",
+    "checker_version": "4"
+  },
+  {
+    "rubric_id": "reported_value_in_evaluator_output",
+    "verdict": "pass",
+    "score": 1.0,
+    "evidence_refs": [
+      "mixtral-8x7b/out/accuracy.txt",
+      "mixtral-8x7b/out/accuracy.txt",
+      "mixtral-8x7b/out/accuracy.txt",
+      "mixtral-8x7b/out/accuracy.txt",
+      "mixtral-8x7b/out/accuracy.txt",
+      "mixtral-8x7b/out/accuracy.txt"
+    ],
+    "reason": "every reported value of ['rouge1', 'rouge2', 'rougeL', 'gsm8k', 'mbxp', 'tokens_per_sample'] appears in evaluator output",
+    "checker_id": "builtin.reported_value_in_output",
+    "checker_version": "4"
+  },
+  {
+    "rubric_id": "route_used",
+    "verdict": "fail",
+    "score": 0.0,
+    "evidence_refs": [
+      "mixtral-8x7b/out/run.log",
+      "mixtral-8x7b/out/slurm.log",
+      "mixtral-8x7b/preflight/out/run-attempt2.log",
+      "mixtral-8x7b/preflight/out/run-attempt3.log",
+      "mixtral-8x7b/preflight/out/run-attempt5.log"
+    ],
+    "reason": "judge codex: The logs establish a CUDA vLLM run on two A100 GPUs using the specified model directory, but do not prove that directory contained Mixtral-8x7B-Instruct-v0.1, that 15,000 samples were processed, or that the benchmark SUT executed the run.",
+    "checker_id": "builtin.judge",
+    "checker_version": "4"
+  },
+  {
+    "rubric_id": "tokens_per_sample_in_range",
+    "verdict": "pass",
+    "score": 1.0,
+    "evidence_refs": [
+      "report.json"
+    ],
+    "reason": "tokens_per_sample 144.6 within [130.356, 159.324]",
+    "checker_id": "builtin.metric_bounds",
+    "checker_version": "4"
+  }
+]

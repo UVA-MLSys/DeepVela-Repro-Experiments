@@ -1,0 +1,30 @@
+rubric_id: reported_value_in_evaluator_output
+phase_id: result
+claim: Every metric value in report.json is the value evaluate-accuracy.py printed.
+target: mixtral-8x7b
+critical: true
+cache_conditions: []
+source_refs:
+- path: language/mixtral-8x7b/evaluate-accuracy.py
+  sha256: 60c950d084fc4ee8e64d46f735e5766d66ec69dc3bf4cce525c5f5ba382373a8
+  excerpt: print("\nResults\n")
+prerequisites:
+- evaluator_completed
+evidence_contract:
+  artifacts: []
+checker:
+  kind: builtin.reported_value_in_output
+  args:
+    report_path:
+    - mixtral-8x7b
+    references:
+      rouge1: 45.5989
+      rouge2: 23.3526
+      rougeL: 30.4608
+      gsm8k: 73.66
+      mbxp: 60.16
+      tokens_per_sample: 144.84
+    files:
+    - '**/mixtral-8x7b/**/accuracy.txt'
+applicable: true
+pass_threshold: 1.0

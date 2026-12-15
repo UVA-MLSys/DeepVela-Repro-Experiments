@@ -2,7 +2,7 @@
 
 Rendered prompts and bundle manifests hold placeholders in place of its paths, so a bundle and its digest are the
 same on every machine; `evaluation.prepare` fills them in and records the directory in `launch.json`, which the
-scorer reads. `{{PACKAGE_CACHE}}` is the shared uv cache. A task with an input spec (dataset/inputs/) names its
+scorer reads. `{{PACKAGE_CACHE}}` is the shared uv cache. A task with an input spec (dataset/tasks/input_specs/) names its
 inputs under `{{INPUT_ROOT}}`, the input set its manifest pins; any other task names `.cache/...` record paths
 under `{{CACHE_ROOT}}`.
 """

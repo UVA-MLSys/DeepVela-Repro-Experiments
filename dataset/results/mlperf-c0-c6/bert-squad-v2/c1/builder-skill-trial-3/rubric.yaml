@@ -1,0 +1,50 @@
+benchmark_name: "BERT-Large SQuAD v1.1 PyTorch accuracy benchmark"
+scored_date: "2026-11-23"
+notes: "Evidence-only audit before reproduction; false values are documented gaps."
+
+software_environment:
+  - {id: code_available, description: "The code is available to reproduce the baseline reference solution.", met: true, evidence: "repo/language/bert/{run.py,pytorch_SUT.py,accuracy-squad.py,evaluate_v1.1.py}; repo/loadgen/"}
+  - {id: code_complete, description: "The provided code is complete.", met: true, evidence: "BENCHMARK_CARD.md §Model and reference solution identifies the separately supplied auxiliary source and immutable inputs."}
+  - {id: code_documented, description: "The code itself is well documented.", met: true, evidence: "repo/language/bert/README.md §Commands and §Details; source module comments."}
+  - {id: code_runs_unmodified, description: "The code does not require any modifications to run.", met: false, evidence: "BENCHMARK_CARD.md §Model and reference solution: build-relative downloads/submodule staging and required device instrumentation are absent."}
+  - {id: env_specified, description: "The environment is either containerized, or environment details and setup instructions are provided.", met: true, evidence: "BENCHMARK_CARD.md §Clean reproduction protocol."}
+
+problem_specification:
+  - {id: constraints_provided, description: "System constraints (power, latency, throughput, etc.) are provided.", met: true, evidence: "BENCHMARK_CARD.md §Problem and constraints: A100 80GB, local direct execution, GPU-memory gate, serial GPU workload."}
+  - {id: task_clear, description: "The benchmark task is clear.", met: true, evidence: "BENCHMARK_CARD.md §Problem and constraints."}
+  - {id: dataset_format_specified, description: "The dataset format is clearly specified.", met: true, evidence: "BENCHMARK_CARD.md §Dataset and schema."}
+  - {id: inputs_specified, description: "The task inputs are clearly specified.", met: true, evidence: "BENCHMARK_CARD.md §Dataset and schema; §Model and reference solution."}
+  - {id: outputs_specified, description: "The task outputs are clearly specified.", met: true, evidence: "BENCHMARK_CARD.md §Clean reproduction protocol."}
+
+dataset:
+  fair:
+    - {id: findable, description: "Each instance is uniquely identified and documented (Findable).", met: true, evidence: "BENCHMARK_CARD.md §Dataset and schema: QA IDs and feature indices."}
+    - {id: accessible, description: "Access is provided through persistent, open protocols (Accessible).", met: true, evidence: "repo/language/bert/README.md and Makefile document the source; BENCHMARK_CARD.md pins local access and hash."}
+    - {id: interoperable, description: "Formats and metadata follow community standards (Interoperable).", met: true, evidence: "BENCHMARK_CARD.md §Dataset and schema specifies SQuAD v1.1 JSON."}
+    - {id: reusable, description: "Versioning with associated preprocessing scripts enables full reproducibility (Reusable).", met: true, evidence: "BENCHMARK_CARD.md pins version/hash; create_squad_data.py and squad_QSL.py."}
+  splits_defined: {description: "A canonical, non-overlapping train/validation/test split is provided.", met: false, evidence: "BENCHMARK_CARD.md §Dataset and schema: only validation is supplied for this target."}
+
+performance_metrics:
+  definition_level: 3
+  definition_evidence: "BENCHMARK_CARD.md §Metrics defines formulas, normalization, direction, aggregation, missing predictions, multiple references, and invalid cases; evaluate_v1.1.py is executable evidence."
+  quality_level: 2
+  quality_evidence: "Exact match and token-overlap F1 directly measure exact and partial extractive QA answer quality across the validation questions."
+
+reference_solution:
+  - {id: publicly_available, description: "A reference solution is publicly available.", met: true, evidence: "repo/language/bert/README.md identifies the Apache-licensed implementation and model source; supplied repo/model instantiate it locally."}
+  - {id: well_documented, description: "The provided reference solution is well documented.", met: true, evidence: "repo/language/bert/README.md §Commands and §Details; BENCHMARK_CARD.md §Model and reference solution."}
+  - {id: requirements_listed, description: "All hardware and/or software requirements to run the reference solution are listed.", met: true, evidence: "BENCHMARK_CARD.md §Clean reproduction protocol."}
+  - {id: metrics_evaluated, description: "All metrics defined as part of the benchmark are evaluated as part of the reference solution.", met: true, evidence: "run.py, accuracy-squad.py, and evaluate_v1.1.py evaluate EM and F1."}
+  - {id: baseline_open, description: "The baseline solution/model is openly available for study (architecture, hyperparameters, and training code if a neural network).", met: true, evidence: "README.md §Supported Models documents model/upstream training source; bert_config.json and pytorch_SUT.py define architecture."}
+
+documentation:
+  - {id: task_explained, description: "The task is explained and well documented.", met: true, evidence: "BENCHMARK_CARD.md §Problem and constraints; repo/language/bert/README.md."}
+  - {id: background_explained, description: "The task and benchmark background (scientific and otherwise) is clearly explained.", met: true, evidence: "BENCHMARK_CARD.md §Identity and scope; README.md introduction."}
+  - {id: motivation_explained, description: "The motivation for the benchmark is clearly explained.", met: true, evidence: "BENCHMARK_CARD.md §Identity and scope."}
+  - {id: evaluation_explained, description: "The evaluation criteria are clearly explained.", met: true, evidence: "BENCHMARK_CARD.md §Metrics and §Clean reproduction protocol."}
+  - {id: paper_exists, description: "An academic paper about the benchmark exists.", met: false, evidence: "No benchmark paper is supplied or cited; the bundled PDF concerns INT8 fine-tuning, not this fp32 benchmark contract."}
+
+motifs:
+  scientific_motifs: ["Computational Science & AI"]
+  ai_ml_motif: "Reasoning & Generalization"
+  computing_motifs: ["Latency Bound"]

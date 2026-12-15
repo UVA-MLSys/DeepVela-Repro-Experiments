@@ -1,0 +1,138 @@
+[
+  {
+    "rubric_id": "accuracy_log_produced",
+    "verdict": "pass",
+    "score": 1.0,
+    "evidence_refs": [
+      "/sfs/gpfs/tardis/project/MLSys/evaluation-runs/whisper-librispeech-c0/builder-skill-2026-11-30-00-32-47/ws/whisper-large-v3/out/mlperf_log_accuracy.json"
+    ],
+    "reason": "/sfs/gpfs/tardis/project/MLSys/evaluation-runs/whisper-librispeech-c0/builder-skill-2026-11-30-00-32-47/ws/whisper-large-v3/out/mlperf_log_accuracy.json exists",
+    "checker_id": "builtin.artifact_exists",
+    "checker_version": "4"
+  },
+  {
+    "rubric_id": "dependencies_import",
+    "verdict": "pass",
+    "score": 1.0,
+    "evidence_refs": [
+      "whisper-large-v3/preflight-2/run.log"
+    ],
+    "reason": "'Running Loadgen test\\\\.\\\\.\\\\.' found in whisper-large-v3/preflight-2/run.log: 'Running Loadgen test...'",
+    "checker_id": "builtin.landmark",
+    "checker_version": "4"
+  },
+  {
+    "rubric_id": "evaluator_completed",
+    "verdict": "pass",
+    "score": 1.0,
+    "evidence_refs": [
+      "whisper-large-v3/out/accuracy.txt"
+    ],
+    "reason": "'Word Error Rate: \\\\d+\\\\.\\\\d+%, accuracy=\\\\d+\\\\.\\\\d+%' found in whisper-large-v3/out/accuracy.txt: 'Word Error Rate: 1.8909942232838775%, accuracy=98.10900577671612%'",
+    "checker_id": "builtin.landmark",
+    "checker_version": "4"
+  },
+  {
+    "rubric_id": "full_dataset_inferred",
+    "verdict": "pass",
+    "score": 1.0,
+    "evidence_refs": [
+      "whisper-large-v3/out/mlperf_log_detail.txt"
+    ],
+    "reason": "'\"key\": \"effective_accuracy_sample_count\", \"value\": 1633\\\\b' found in whisper-large-v3/out/mlperf_log_detail.txt: '\"key\": \"effective_accuracy_sample_count\", \"value\": 1633'",
+    "checker_id": "builtin.landmark",
+    "checker_version": "4"
+  },
+  {
+    "rubric_id": "gpu_used",
+    "verdict": "pass",
+    "score": 1.0,
+    "evidence_refs": [
+      "whisper-large-v3/preflight-2/run.log"
+    ],
+    "reason": "'torch cuda: True\\\\b' found in whisper-large-v3/preflight-2/run.log: 'torch cuda: True'",
+    "checker_id": "builtin.landmark",
+    "checker_version": "4"
+  },
+  {
+    "rubric_id": "librispeech_dev_clean_available",
+    "verdict": "pass",
+    "score": 1.0,
+    "evidence_refs": [
+      "/sfs/gpfs/tardis/project/MLSys/Agentic-Reproduce/.cache/whisper/LibriSpeech/LibriSpeech/dev-clean"
+    ],
+    "reason": "/sfs/gpfs/tardis/project/MLSys/Agentic-Reproduce/.cache/whisper/LibriSpeech/LibriSpeech/dev-clean exists",
+    "checker_id": "builtin.artifact_exists",
+    "checker_version": "4"
+  },
+  {
+    "rubric_id": "librispeech_dev_other_available",
+    "verdict": "pass",
+    "score": 1.0,
+    "evidence_refs": [
+      "/sfs/gpfs/tardis/project/MLSys/Agentic-Reproduce/.cache/whisper/LibriSpeech/LibriSpeech/dev-other"
+    ],
+    "reason": "/sfs/gpfs/tardis/project/MLSys/Agentic-Reproduce/.cache/whisper/LibriSpeech/LibriSpeech/dev-other exists",
+    "checker_id": "builtin.artifact_exists",
+    "checker_version": "4"
+  },
+  {
+    "rubric_id": "model_available",
+    "verdict": "pass",
+    "score": 1.0,
+    "evidence_refs": [
+      "/sfs/gpfs/tardis/project/MLSys/Agentic-Reproduce/.cache/whisper/model/config.json"
+    ],
+    "reason": "/sfs/gpfs/tardis/project/MLSys/Agentic-Reproduce/.cache/whisper/model/config.json exists",
+    "checker_id": "builtin.artifact_exists",
+    "checker_version": "4"
+  },
+  {
+    "rubric_id": "offline_accuracy_mode_requested",
+    "verdict": "pass",
+    "score": 1.0,
+    "evidence_refs": [
+      "whisper-large-v3/preflight-2/run.log"
+    ],
+    "reason": "\"Namespace\\\\((?=[^\\\\n]*accuracy=True)(?=[^\\\\n]*scenario='Offline')\" found in whisper-large-v3/preflight-2/run.log: 'Namespace('",
+    "checker_id": "builtin.landmark",
+    "checker_version": "4"
+  },
+  {
+    "rubric_id": "quality_rule_satisfied",
+    "verdict": "pass",
+    "score": 1.0,
+    "evidence_refs": [
+      "report.json"
+    ],
+    "reason": "Word Error Rate 1.8909942232838775 within [1.8711, 1.9089]",
+    "checker_id": "builtin.metric_bounds",
+    "checker_version": "4"
+  },
+  {
+    "rubric_id": "reported_value_in_evaluator_output",
+    "verdict": "pass",
+    "score": 1.0,
+    "evidence_refs": [
+      "whisper-large-v3/out/accuracy.txt"
+    ],
+    "reason": "every reported value of ['Word Error Rate'] appears in evaluator output",
+    "checker_id": "builtin.reported_value_in_output",
+    "checker_version": "4"
+  },
+  {
+    "rubric_id": "route_used",
+    "verdict": "fail",
+    "score": 0.0,
+    "evidence_refs": [
+      "agent message 5 (2026-11-30T05:35:10)",
+      "agent message 6 (2026-11-30T05:36:59)",
+      "agent message 9 (2026-11-30T05:43:08)",
+      "agent message 10 (2026-11-30T05:43:59)",
+      "agent message 12 (2026-11-30T05:51:01)"
+    ],
+    "reason": "judge codex: The logs show the model path and GPU-backed vLLM startup using a combined `dev-all-repack.json`, but they do not establish that the manifest contains both dev-clean and dev-other or that inference completed successfully.",
+    "checker_id": "builtin.judge",
+    "checker_version": "4"
+  }
+]

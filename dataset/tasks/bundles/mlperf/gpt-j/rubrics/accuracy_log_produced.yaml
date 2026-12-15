@@ -1,0 +1,21 @@
+rubric_id: accuracy_log_produced
+phase_id: execution
+claim: LoadGen wrote mlperf_log_accuracy.json to the output directory.
+target: gpt-j
+critical: true
+cache_conditions: []
+source_refs:
+- path: language/gpt-j/README.md
+  sha256: e1cc1505b69143c99851a7df3007441b5d7cac65f5787cdc57438a31b54e7e67
+  excerpt: python evaluation.py --mlperf-accuracy-file ./build/logs/mlperf_log_accuracy.json --dataset-file ./data/cnn_eval.json
+prerequisites:
+- cnndm_dataset_available
+- model_available
+evidence_contract:
+  artifacts: []
+checker:
+  kind: builtin.artifact_exists
+  args:
+    path: '**/gpt-j/out/mlperf_log_accuracy.json'
+applicable: true
+pass_threshold: 1.0

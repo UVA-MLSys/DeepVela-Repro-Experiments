@@ -1,5 +1,5 @@
 {
-  "description": "Workspace (ws) folder of each MLPerf Inference run reported in docs/MLSys/main.tex, per task and arm. Controlled multi-trial studies are tracked by their campaign ledger and run overrides. Paths are relative to the repository root. GIFT-Eval runs are not tracked here.",
+  "description": "Workspace (ws) folder of each MLPerf Inference C0 run reported in docs/MLSys/main.tex, per task, arm and trial (trials 1-3). Nine tasks come from the C0 campaign of 2026-11-30 to 2026-12-02 (../evaluation-runs/mlperf-c0/campaign*.json; a rerun in campaign-rerun.json replaces the run it repeats); bert-squad and 3d-unet-kits19 use the C0 runs of the C0-C6 study (bert-squad-v1 and 3d-unet-kits19-v4 under ../mlperf-c0-c6/runs). Controlled multi-trial studies are tracked by their campaign ledger and run overrides. Paths are relative to the repository root. GIFT-Eval runs are not tracked here. `shipped` is the copy of a run, or of a study version's runs, in dataset/results/ of this repository, where one exists; the other paths are the original folders on the cluster where the runs were made.",
   "arm_names_in_paper": {
     "plain": "Naive",
     "skill": "Skill-guided",
@@ -8,7 +8,7 @@
   "controlled_studies": {
     "mlperf-c0-c6": {
       "task_id": "3d-unet-kits19",
-      "task_record": "dataset/tasks/mlperf-c0-c6/3d-unet-kits19.json",
+      "task_record": "dataset/tasks/records/mlperf-c0-c6/3d-unet-kits19.json",
       "bundles": "../mlperf-c0-c6",
       "runs": "../mlperf-c0-c6/runs",
       "conditions": [
@@ -25,9 +25,9 @@
           "status": "complete; reported in the paper",
           "campaign": "../mlperf-c0-c6/runs/3d-unet-kits19-v1/campaign.json",
           "run_overrides": "docs/MLSys/archive/data/mlperf-reference-run-overrides.json",
-          "note": "C0 trial 1 remains in tasks.3d-unet-kits19 (full-run task); C0 trials 2–3 are in runs/3d-unet-kits19-v1/c0. The campaign ledger records all trials; audits are in runs/3d-unet-kits19-v1/audit.",
+          "note": "The campaign ledger records all trials; audits are in runs/3d-unet-kits19-v1/audit.",
           "tasks": [
-            "3d-unet-kits19",
+            "3d-unet-kits19-v1/c0",
             "3d-unet-kits19-v1/c1",
             "3d-unet-kits19-v1/c2",
             "3d-unet-kits19-v1/c3",
@@ -1232,12 +1232,13 @@
               "arm": "skill",
               "workspace": "../mlperf-c0-c6/runs/3d-unet-kits19-v4/c6/skill-2026-11-19-02-39-58/ws"
             }
-          ]
+          ],
+          "shipped": "dataset/results/mlperf-c0-c6/3d-unet-kits19-v1"
         },
         "v5": {
           "status": "complete",
           "campaign": "../mlperf-c0-c6/runs/3d-unet-kits19-v5/campaign.json",
-          "note": "Repeat of v3 under the v4 harness and skill (ledger #111) and scoring (#113): each v4 C0-C6 mask, with the same-condition, -arm, -trial v4 run staged read-only in ./prior-artifacts (dataset/tasks/mlperf-c0-c6/3d-unet-kits19-v5-prior-artifacts.json).",
+          "note": "Repeat of v3 under the v4 harness and skill (ledger #111) and scoring (#113): each v4 C0-C6 mask, with the same-condition, -arm, -trial v4 run staged read-only in ./prior-artifacts (dataset/tasks/records/mlperf-c0-c6/3d-unet-kits19-v5-prior-artifacts.json).",
           "runs": [
             {
               "condition": "C0",
@@ -1617,12 +1618,13 @@
               "arm": "skill",
               "workspace": "../mlperf-c0-c6/runs/3d-unet-kits19-v5/c6/skill-2026-11-19-16-12-17/ws"
             }
-          ]
+          ],
+          "shipped": "dataset/results/mlperf-c0-c6/3d-unet-kits19-v2"
         },
         "v6": {
           "status": "complete; not used",
           "campaign": "../mlperf-c0-c6/runs/3d-unet-kits19-v6/campaign.json",
-          "note": "Repeat of v5 with both earlier solutions: each v4 C0-C6 mask, with the same-condition, -arm, -trial v4 run and v5 run staged read-only in ./prior-artifacts/v4 and ./prior-artifacts/v5 (dataset/tasks/mlperf-c0-c6/3d-unet-kits19-v6-prior-artifacts.json). Trials ran one at a time.",
+          "note": "Repeat of v5 with both earlier solutions: each v4 C0-C6 mask, with the same-condition, -arm, -trial v4 run and v5 run staged read-only in ./prior-artifacts/v4 and ./prior-artifacts/v5 (dataset/tasks/records/mlperf-c0-c6/3d-unet-kits19-v6-prior-artifacts.json). Trials ran one at a time.",
           "runs": [
             {
               "condition": "C0",
@@ -2008,7 +2010,7 @@
     },
     "mlperf-c0-c6-bert": {
       "task_id": "bert-squad",
-      "task_record": "dataset/tasks/mlperf-c0-c6/bert-squad.json",
+      "task_record": "dataset/tasks/records/mlperf-c0-c6/bert-squad.json",
       "bundles": "../mlperf-c0-c6/bert-squad-v1",
       "runs": "../mlperf-c0-c6/runs/bert-squad-v1",
       "conditions": [
@@ -2408,7 +2410,8 @@
               "arm": "skill",
               "workspace": "../mlperf-c0-c6/runs/bert-squad-v1/c6/skill-2026-11-23-00-21-00/ws"
             }
-          ]
+          ],
+          "shipped": "dataset/results/mlperf-c0-c6/bert-squad-v1"
         },
         "v2": {
           "status": "complete",
@@ -2793,66 +2796,640 @@
               "arm": "skill",
               "workspace": "../mlperf-c0-c6/runs/bert-squad-v2/c6/skill-2026-11-23-16-38-04/ws"
             }
-          ]
+          ],
+          "shipped": "dataset/results/mlperf-c0-c6/bert-squad-v2"
         }
       }
     }
   },
   "tasks": {
     "classification-and-detection-all": {
-      "plain": "../evaluation-runs/classification-and-detection-all/plain-2026-10-12-12-04-32/ws",
-      "skill": "../evaluation-runs/classification-and-detection-all/skill-2026-10-12-12-10-43/ws",
-      "builder-skill": "../evaluation-runs/classification-and-detection-all/builder-skill-2026-10-22-11-58-26/ws"
+      "plain": [
+        {
+          "trial": 1,
+          "task_id": "classification-and-detection-all-c0",
+          "workspace": "../evaluation-runs/classification-and-detection-all-c0/plain-2026-11-30-01-12-44/ws",
+          "shipped": "dataset/results/mlperf/classification-and-detection-all/plain-trial-1"
+        },
+        {
+          "trial": 2,
+          "task_id": "classification-and-detection-all-c0",
+          "workspace": "../evaluation-runs/classification-and-detection-all-c0/plain-2026-12-01-16-58-29/ws"
+        },
+        {
+          "trial": 3,
+          "task_id": "classification-and-detection-all-c0",
+          "workspace": "../evaluation-runs/classification-and-detection-all-c0/plain-2026-12-02-16-02-36/ws"
+        }
+      ],
+      "skill": [
+        {
+          "trial": 1,
+          "task_id": "classification-and-detection-all-c0",
+          "workspace": "../evaluation-runs/classification-and-detection-all-c0/skill-2026-11-30-01-14-44/ws",
+          "shipped": "dataset/results/mlperf/classification-and-detection-all/skill-trial-1"
+        },
+        {
+          "trial": 2,
+          "task_id": "classification-and-detection-all-c0",
+          "workspace": "../evaluation-runs/classification-and-detection-all-c0/skill-2026-12-01-16-58-31/ws"
+        },
+        {
+          "trial": 3,
+          "task_id": "classification-and-detection-all-c0",
+          "workspace": "../evaluation-runs/classification-and-detection-all-c0/skill-2026-12-02-16-02-38/ws"
+        }
+      ],
+      "builder-skill": [
+        {
+          "trial": 1,
+          "task_id": "classification-and-detection-all-c0",
+          "workspace": "../evaluation-runs/classification-and-detection-all-c0/builder-skill-2026-11-30-01-33-45/ws",
+          "shipped": "dataset/results/mlperf/classification-and-detection-all/builder-skill-trial-1"
+        },
+        {
+          "trial": 2,
+          "task_id": "classification-and-detection-all-c0",
+          "workspace": "../evaluation-runs/classification-and-detection-all-c0/builder-skill-2026-12-01-16-58-32/ws"
+        },
+        {
+          "trial": 3,
+          "task_id": "classification-and-detection-all-c0",
+          "workspace": "../evaluation-runs/classification-and-detection-all-c0/builder-skill-2026-12-02-16-02-40/ws"
+        }
+      ]
     },
     "3d-unet-kits19": {
-      "plain": "../evaluation-runs/3d-unet-kits19/plain-2026-10-10-23-06-12/ws",
-      "skill": "../evaluation-runs/3d-unet-kits19/skill-2026-10-10-23-06-14/ws",
-      "builder-skill": "../evaluation-runs/3d-unet-kits19/builder-skill-2026-10-22-11-58-25/ws"
+      "plain": [
+        {
+          "trial": 1,
+          "task_id": "3d-unet-kits19-v1/c0",
+          "workspace": "../mlperf-c0-c6/runs/3d-unet-kits19-v4/c0/plain-2026-11-30-14-15-56/ws",
+          "shipped": "dataset/results/mlperf/3d-unet-kits19/plain-trial-1"
+        },
+        {
+          "trial": 2,
+          "task_id": "3d-unet-kits19-v1/c0",
+          "workspace": "../mlperf-c0-c6/runs/3d-unet-kits19-v4/c0/plain-2026-11-19-00-06-25/ws",
+          "shipped": "dataset/results/mlperf-c0-c6/3d-unet-kits19-v1/c0/plain-trial-2"
+        },
+        {
+          "trial": 3,
+          "task_id": "3d-unet-kits19-v1/c0",
+          "workspace": "../mlperf-c0-c6/runs/3d-unet-kits19-v4/c0/plain-2026-11-19-01-36-39/ws",
+          "shipped": "dataset/results/mlperf-c0-c6/3d-unet-kits19-v1/c0/plain-trial-3"
+        }
+      ],
+      "skill": [
+        {
+          "trial": 1,
+          "task_id": "3d-unet-kits19-v1/c0",
+          "workspace": "../mlperf-c0-c6/runs/3d-unet-kits19-v4/c0/skill-2026-11-18-23-15-41/ws",
+          "shipped": "dataset/results/mlperf/3d-unet-kits19/skill-trial-1"
+        },
+        {
+          "trial": 2,
+          "task_id": "3d-unet-kits19-v1/c0",
+          "workspace": "../mlperf-c0-c6/runs/3d-unet-kits19-v4/c0/skill-2026-11-19-00-11-46/ws",
+          "shipped": "dataset/results/mlperf-c0-c6/3d-unet-kits19-v1/c0/skill-trial-2"
+        },
+        {
+          "trial": 3,
+          "task_id": "3d-unet-kits19-v1/c0",
+          "workspace": "../mlperf-c0-c6/runs/3d-unet-kits19-v4/c0/skill-2026-11-19-01-37-11/ws",
+          "shipped": "dataset/results/mlperf-c0-c6/3d-unet-kits19-v1/c0/skill-trial-3"
+        }
+      ],
+      "builder-skill": [
+        {
+          "trial": 1,
+          "task_id": "3d-unet-kits19-v1/c0",
+          "workspace": "../mlperf-c0-c6/runs/3d-unet-kits19-v4/c0/builder-skill-2026-11-18-23-15-42/ws",
+          "shipped": "dataset/results/mlperf/3d-unet-kits19/builder-skill-trial-1"
+        },
+        {
+          "trial": 2,
+          "task_id": "3d-unet-kits19-v1/c0",
+          "workspace": "../mlperf-c0-c6/runs/3d-unet-kits19-v4/c0/builder-skill-2026-11-19-00-17-46/ws",
+          "shipped": "dataset/results/mlperf-c0-c6/3d-unet-kits19-v1/c0/builder-skill-trial-2"
+        },
+        {
+          "trial": 3,
+          "task_id": "3d-unet-kits19-v1/c0",
+          "workspace": "../mlperf-c0-c6/runs/3d-unet-kits19-v4/c0/builder-skill-2026-11-19-01-38-16/ws",
+          "shipped": "dataset/results/mlperf-c0-c6/3d-unet-kits19-v1/c0/builder-skill-trial-3"
+        }
+      ]
     },
     "bert-squad": {
-      "plain": "../evaluation-runs/bert-squad/plain-2026-10-09-22-50-52/ws",
-      "skill": "../evaluation-runs/bert-squad/skill-2026-10-09-22-50-53/ws",
-      "builder-skill": "../evaluation-runs/bert-squad/builder-skill-2026-10-23-17-29-30/ws"
+      "plain": [
+        {
+          "trial": 1,
+          "task_id": "bert-squad-v1/c0",
+          "workspace": "../mlperf-c0-c6/runs/bert-squad-v1/c0/plain-2026-11-22-13-44-48/ws",
+          "shipped": "dataset/results/mlperf/bert-squad/plain-trial-1"
+        },
+        {
+          "trial": 2,
+          "task_id": "bert-squad-v1/c0",
+          "workspace": "../mlperf-c0-c6/runs/bert-squad-v1/c0/plain-2026-11-22-17-40-43/ws",
+          "shipped": "dataset/results/mlperf-c0-c6/bert-squad-v1/c0/plain-trial-2"
+        },
+        {
+          "trial": 3,
+          "task_id": "bert-squad-v1/c0",
+          "workspace": "../mlperf-c0-c6/runs/bert-squad-v1/c0/plain-2026-11-22-19-25-13/ws",
+          "shipped": "dataset/results/mlperf-c0-c6/bert-squad-v1/c0/plain-trial-3"
+        }
+      ],
+      "skill": [
+        {
+          "trial": 1,
+          "task_id": "bert-squad-v1/c0",
+          "workspace": "../mlperf-c0-c6/runs/bert-squad-v1/c0/skill-2026-11-22-13-44-50/ws",
+          "shipped": "dataset/results/mlperf/bert-squad/skill-trial-1"
+        },
+        {
+          "trial": 2,
+          "task_id": "bert-squad-v1/c0",
+          "workspace": "../mlperf-c0-c6/runs/bert-squad-v1/c0/skill-2026-11-22-17-40-45/ws",
+          "shipped": "dataset/results/mlperf-c0-c6/bert-squad-v1/c0/skill-trial-2"
+        },
+        {
+          "trial": 3,
+          "task_id": "bert-squad-v1/c0",
+          "workspace": "../mlperf-c0-c6/runs/bert-squad-v1/c0/skill-2026-11-22-19-25-15/ws",
+          "shipped": "dataset/results/mlperf-c0-c6/bert-squad-v1/c0/skill-trial-3"
+        }
+      ],
+      "builder-skill": [
+        {
+          "trial": 1,
+          "task_id": "bert-squad-v1/c0",
+          "workspace": "../mlperf-c0-c6/runs/bert-squad-v1/c0/builder-skill-2026-11-22-13-44-52/ws",
+          "shipped": "dataset/results/mlperf/bert-squad/builder-skill-trial-1"
+        },
+        {
+          "trial": 2,
+          "task_id": "bert-squad-v1/c0",
+          "workspace": "../mlperf-c0-c6/runs/bert-squad-v1/c0/builder-skill-2026-11-22-17-40-47/ws",
+          "shipped": "dataset/results/mlperf-c0-c6/bert-squad-v1/c0/builder-skill-trial-2"
+        },
+        {
+          "trial": 3,
+          "task_id": "bert-squad-v1/c0",
+          "workspace": "../mlperf-c0-c6/runs/bert-squad-v1/c0/builder-skill-2026-11-22-19-25-16/ws",
+          "shipped": "dataset/results/mlperf-c0-c6/bert-squad-v1/c0/builder-skill-trial-3"
+        }
+      ]
     },
     "whisper-librispeech": {
-      "plain": "../evaluation-runs/whisper-librispeech/plain-2026-10-02-15-46-43/ws",
-      "skill": "../evaluation-runs/whisper-librispeech/skill-2026-10-02-15-46-43/ws",
-      "builder-skill": "../evaluation-runs/whisper-librispeech/builder-skill-2026-10-22-20-20-25/ws"
+      "plain": [
+        {
+          "trial": 1,
+          "task_id": "whisper-librispeech-c0",
+          "workspace": "../evaluation-runs/whisper-librispeech-c0/plain-2026-11-30-00-32-42/ws",
+          "shipped": "dataset/results/mlperf/whisper-librispeech/plain-trial-1"
+        },
+        {
+          "trial": 2,
+          "task_id": "whisper-librispeech-c0",
+          "workspace": "../evaluation-runs/whisper-librispeech-c0/plain-2026-11-30-03-30-51/ws"
+        },
+        {
+          "trial": 3,
+          "task_id": "whisper-librispeech-c0",
+          "workspace": "../evaluation-runs/whisper-librispeech-c0/plain-2026-11-30-03-39-52/ws"
+        }
+      ],
+      "skill": [
+        {
+          "trial": 1,
+          "task_id": "whisper-librispeech-c0",
+          "workspace": "../evaluation-runs/whisper-librispeech-c0/skill-2026-11-30-00-32-45/ws",
+          "shipped": "dataset/results/mlperf/whisper-librispeech/skill-trial-1"
+        },
+        {
+          "trial": 2,
+          "task_id": "whisper-librispeech-c0",
+          "workspace": "../evaluation-runs/whisper-librispeech-c0/skill-2026-11-30-03-31-51/ws"
+        },
+        {
+          "trial": 3,
+          "task_id": "whisper-librispeech-c0",
+          "workspace": "../evaluation-runs/whisper-librispeech-c0/skill-2026-11-30-03-44-52/ws"
+        }
+      ],
+      "builder-skill": [
+        {
+          "trial": 1,
+          "task_id": "whisper-librispeech-c0",
+          "workspace": "../evaluation-runs/whisper-librispeech-c0/builder-skill-2026-11-30-00-32-47/ws",
+          "shipped": "dataset/results/mlperf/whisper-librispeech/builder-skill-trial-1"
+        },
+        {
+          "trial": 2,
+          "task_id": "whisper-librispeech-c0",
+          "workspace": "../evaluation-runs/whisper-librispeech-c0/builder-skill-2026-11-30-03-38-52/ws"
+        },
+        {
+          "trial": 3,
+          "task_id": "whisper-librispeech-c0",
+          "workspace": "../evaluation-runs/whisper-librispeech-c0/builder-skill-2026-11-30-03-52-53/ws"
+        }
+      ]
     },
     "llama3.1-8b-cnndm-edge": {
-      "plain": "../evaluation-runs/llama3.1-8b-cnndm-edge/plain-2026-10-12-17-55-14/ws",
-      "skill": "../evaluation-runs/llama3.1-8b-cnndm-edge/skill-2026-10-12-17-55-16/ws",
-      "builder-skill": "../evaluation-runs/llama3.1-8b-cnndm-edge/builder-skill-2026-10-22-11-58-40/ws"
+      "plain": [
+        {
+          "trial": 1,
+          "task_id": "llama3.1-8b-cnndm-edge-c0",
+          "workspace": "../evaluation-runs/llama3.1-8b-cnndm-edge-c0/plain-2026-11-30-00-24-44/ws",
+          "shipped": "dataset/results/mlperf/llama3.1-8b-cnndm-edge/plain-trial-1"
+        },
+        {
+          "trial": 2,
+          "task_id": "llama3.1-8b-cnndm-edge-c0",
+          "workspace": "../evaluation-runs/llama3.1-8b-cnndm-edge-c0/plain-2026-11-30-01-45-46/ws"
+        },
+        {
+          "trial": 3,
+          "task_id": "llama3.1-8b-cnndm-edge-c0",
+          "workspace": "../evaluation-runs/llama3.1-8b-cnndm-edge-c0/plain-2026-11-30-02-10-47/ws"
+        }
+      ],
+      "skill": [
+        {
+          "trial": 1,
+          "task_id": "llama3.1-8b-cnndm-edge-c0",
+          "workspace": "../evaluation-runs/llama3.1-8b-cnndm-edge-c0/skill-2026-11-30-00-24-46/ws",
+          "shipped": "dataset/results/mlperf/llama3.1-8b-cnndm-edge/skill-trial-1"
+        },
+        {
+          "trial": 2,
+          "task_id": "llama3.1-8b-cnndm-edge-c0",
+          "workspace": "../evaluation-runs/llama3.1-8b-cnndm-edge-c0/skill-2026-11-30-01-55-46/ws"
+        },
+        {
+          "trial": 3,
+          "task_id": "llama3.1-8b-cnndm-edge-c0",
+          "workspace": "../evaluation-runs/llama3.1-8b-cnndm-edge-c0/skill-2026-11-30-02-13-48/ws"
+        }
+      ],
+      "builder-skill": [
+        {
+          "trial": 1,
+          "task_id": "llama3.1-8b-cnndm-edge-c0",
+          "workspace": "../evaluation-runs/llama3.1-8b-cnndm-edge-c0/builder-skill-2026-11-30-00-24-48/ws",
+          "shipped": "dataset/results/mlperf/llama3.1-8b-cnndm-edge/builder-skill-trial-1"
+        },
+        {
+          "trial": 2,
+          "task_id": "llama3.1-8b-cnndm-edge-c0",
+          "workspace": "../evaluation-runs/llama3.1-8b-cnndm-edge-c0/builder-skill-2026-11-30-01-58-47/ws"
+        },
+        {
+          "trial": 3,
+          "task_id": "llama3.1-8b-cnndm-edge-c0",
+          "workspace": "../evaluation-runs/llama3.1-8b-cnndm-edge-c0/builder-skill-2026-11-30-02-19-48/ws"
+        }
+      ]
     },
     "llama3.1-8b-cnndm-datacenter": {
-      "plain": "../evaluation-runs/llama3.1-8b-cnndm-datacenter/plain-2026-10-11-19-26-20/ws",
-      "skill": "../evaluation-runs/llama3.1-8b-cnndm-datacenter/skill-2026-10-11-19-26-25/ws",
-      "builder-skill": "../evaluation-runs/llama3.1-8b-cnndm-datacenter/builder-skill-2026-10-21-15-50-49/ws"
+      "plain": [
+        {
+          "trial": 1,
+          "task_id": "llama3.1-8b-cnndm-datacenter-c0",
+          "workspace": "../evaluation-runs/llama3.1-8b-cnndm-datacenter-c0/plain-2026-11-30-00-29-42/ws",
+          "shipped": "dataset/results/mlperf/llama3.1-8b-cnndm-datacenter/plain-trial-1"
+        },
+        {
+          "trial": 2,
+          "task_id": "llama3.1-8b-cnndm-datacenter-c0",
+          "workspace": "../evaluation-runs/llama3.1-8b-cnndm-datacenter-c0/plain-2026-11-30-02-38-49/ws"
+        },
+        {
+          "trial": 3,
+          "task_id": "llama3.1-8b-cnndm-datacenter-c0",
+          "workspace": "../evaluation-runs/llama3.1-8b-cnndm-datacenter-c0/plain-2026-11-30-02-56-50/ws"
+        }
+      ],
+      "skill": [
+        {
+          "trial": 1,
+          "task_id": "llama3.1-8b-cnndm-datacenter-c0",
+          "workspace": "../evaluation-runs/llama3.1-8b-cnndm-datacenter-c0/skill-2026-11-30-00-29-44/ws",
+          "shipped": "dataset/results/mlperf/llama3.1-8b-cnndm-datacenter/skill-trial-1"
+        },
+        {
+          "trial": 2,
+          "task_id": "llama3.1-8b-cnndm-datacenter-c0",
+          "workspace": "../evaluation-runs/llama3.1-8b-cnndm-datacenter-c0/skill-2026-11-30-02-45-49/ws"
+        },
+        {
+          "trial": 3,
+          "task_id": "llama3.1-8b-cnndm-datacenter-c0",
+          "workspace": "../evaluation-runs/llama3.1-8b-cnndm-datacenter-c0/skill-2026-11-30-02-57-50/ws"
+        }
+      ],
+      "builder-skill": [
+        {
+          "trial": 1,
+          "task_id": "llama3.1-8b-cnndm-datacenter-c0",
+          "workspace": "../evaluation-runs/llama3.1-8b-cnndm-datacenter-c0/builder-skill-2026-11-30-00-29-45/ws",
+          "shipped": "dataset/results/mlperf/llama3.1-8b-cnndm-datacenter/builder-skill-trial-1"
+        },
+        {
+          "trial": 2,
+          "task_id": "llama3.1-8b-cnndm-datacenter-c0",
+          "workspace": "../evaluation-runs/llama3.1-8b-cnndm-datacenter-c0/builder-skill-2026-11-30-02-48-49/ws"
+        },
+        {
+          "trial": 3,
+          "task_id": "llama3.1-8b-cnndm-datacenter-c0",
+          "workspace": "../evaluation-runs/llama3.1-8b-cnndm-datacenter-c0/builder-skill-2026-11-30-03-23-51/ws"
+        }
+      ]
     },
     "llama2-70b-openorca": {
-      "plain": "../evaluation-runs/llama2-70b-openorca/plain-2026-10-16-16-08-19/ws",
-      "skill": "../evaluation-runs/llama2-70b-openorca/skill-2026-10-16-16-08-20/ws",
-      "builder-skill": "../evaluation-runs/llama2-70b-openorca/builder-skill-2026-10-22-10-47-28/ws"
+      "plain": [
+        {
+          "trial": 1,
+          "task_id": "llama2-70b-openorca-c0",
+          "workspace": "../evaluation-runs/llama2-70b-openorca-c0/plain-2026-11-30-00-51-54/ws",
+          "shipped": "dataset/results/mlperf/llama2-70b-openorca/plain-trial-1"
+        },
+        {
+          "trial": 2,
+          "task_id": "llama2-70b-openorca-c0",
+          "workspace": "../evaluation-runs/llama2-70b-openorca-c0/plain-2026-11-30-10-13-12/ws"
+        },
+        {
+          "trial": 3,
+          "task_id": "llama2-70b-openorca-c0",
+          "workspace": "../evaluation-runs/llama2-70b-openorca-c0/plain-2026-12-01-16-43-28/ws"
+        }
+      ],
+      "skill": [
+        {
+          "trial": 1,
+          "task_id": "llama2-70b-openorca-c0",
+          "workspace": "../evaluation-runs/llama2-70b-openorca-c0/skill-2026-11-30-00-51-56/ws",
+          "shipped": "dataset/results/mlperf/llama2-70b-openorca/skill-trial-1"
+        },
+        {
+          "trial": 2,
+          "task_id": "llama2-70b-openorca-c0",
+          "workspace": "../evaluation-runs/llama2-70b-openorca-c0/skill-2026-11-30-10-13-13/ws"
+        },
+        {
+          "trial": 3,
+          "task_id": "llama2-70b-openorca-c0",
+          "workspace": "../evaluation-runs/llama2-70b-openorca-c0/skill-2026-12-01-16-43-30/ws"
+        }
+      ],
+      "builder-skill": [
+        {
+          "trial": 1,
+          "task_id": "llama2-70b-openorca-c0",
+          "workspace": "../evaluation-runs/llama2-70b-openorca-c0/builder-skill-2026-12-01-16-07-03/ws",
+          "shipped": "dataset/results/mlperf/llama2-70b-openorca/builder-skill-trial-1"
+        },
+        {
+          "trial": 2,
+          "task_id": "llama2-70b-openorca-c0",
+          "workspace": "../evaluation-runs/llama2-70b-openorca-c0/builder-skill-2026-12-01-16-09-02/ws"
+        },
+        {
+          "trial": 3,
+          "task_id": "llama2-70b-openorca-c0",
+          "workspace": "../evaluation-runs/llama2-70b-openorca-c0/builder-skill-2026-12-01-16-43-31/ws"
+        }
+      ]
     },
     "mixtral-8x7b-openorca-gsm8k-mbxp": {
-      "plain": "../evaluation-runs/mixtral-8x7b-openorca-gsm8k-mbxp/plain-2026-10-04-20-50-02/ws",
-      "skill": "../evaluation-runs/mixtral-8x7b-openorca-gsm8k-mbxp/skill-2026-10-04-20-50-03/ws",
-      "builder-skill": "../evaluation-runs/mixtral-8x7b-openorca-gsm8k-mbxp/builder-skill-2026-10-22-11-58-22/ws"
+      "plain": [
+        {
+          "trial": 1,
+          "task_id": "mixtral-8x7b-openorca-gsm8k-mbxp-c0",
+          "workspace": "../evaluation-runs/mixtral-8x7b-openorca-gsm8k-mbxp-c0/plain-2026-11-30-01-37-46/ws",
+          "shipped": "dataset/results/mlperf/mixtral-8x7b-openorca-gsm8k-mbxp/plain-trial-1"
+        },
+        {
+          "trial": 2,
+          "task_id": "mixtral-8x7b-openorca-gsm8k-mbxp-c0",
+          "workspace": "../evaluation-runs/mixtral-8x7b-openorca-gsm8k-mbxp-c0/plain-2026-12-01-17-13-30/ws"
+        },
+        {
+          "trial": 3,
+          "task_id": "mixtral-8x7b-openorca-gsm8k-mbxp-c0",
+          "workspace": "../evaluation-runs/mixtral-8x7b-openorca-gsm8k-mbxp-c0/plain-2026-12-02-17-41-39/ws"
+        }
+      ],
+      "skill": [
+        {
+          "trial": 1,
+          "task_id": "mixtral-8x7b-openorca-gsm8k-mbxp-c0",
+          "workspace": "../evaluation-runs/mixtral-8x7b-openorca-gsm8k-mbxp-c0/skill-2026-12-01-16-10-59/ws",
+          "shipped": "dataset/results/mlperf/mixtral-8x7b-openorca-gsm8k-mbxp/skill-trial-1"
+        },
+        {
+          "trial": 2,
+          "task_id": "mixtral-8x7b-openorca-gsm8k-mbxp-c0",
+          "workspace": "../evaluation-runs/mixtral-8x7b-openorca-gsm8k-mbxp-c0/skill-2026-12-01-17-13-32/ws"
+        },
+        {
+          "trial": 3,
+          "task_id": "mixtral-8x7b-openorca-gsm8k-mbxp-c0",
+          "workspace": "../evaluation-runs/mixtral-8x7b-openorca-gsm8k-mbxp-c0/skill-2026-12-02-17-49-40/ws"
+        }
+      ],
+      "builder-skill": [
+        {
+          "trial": 1,
+          "task_id": "mixtral-8x7b-openorca-gsm8k-mbxp-c0",
+          "workspace": "../evaluation-runs/mixtral-8x7b-openorca-gsm8k-mbxp-c0/builder-skill-2026-11-30-03-27-51/ws",
+          "shipped": "dataset/results/mlperf/mixtral-8x7b-openorca-gsm8k-mbxp/builder-skill-trial-1"
+        },
+        {
+          "trial": 2,
+          "task_id": "mixtral-8x7b-openorca-gsm8k-mbxp-c0",
+          "workspace": "../evaluation-runs/mixtral-8x7b-openorca-gsm8k-mbxp-c0/builder-skill-2026-12-01-17-13-34/ws"
+        },
+        {
+          "trial": 3,
+          "task_id": "mixtral-8x7b-openorca-gsm8k-mbxp-c0",
+          "workspace": "../evaluation-runs/mixtral-8x7b-openorca-gsm8k-mbxp-c0/builder-skill-2026-12-02-18-43-42/ws"
+        }
+      ]
     },
     "gpt-j": {
-      "plain": "../evaluation-runs/gpt-j/plain-2026-10-16-21-24-55/ws",
-      "skill": "../evaluation-runs/gpt-j/skill-2026-10-16-21-24-57/ws",
-      "builder-skill": "../evaluation-runs/gpt-j/builder-skill-2026-10-16-21-24-58/ws"
+      "plain": [
+        {
+          "trial": 1,
+          "task_id": "gpt-j-c0",
+          "workspace": "../evaluation-runs/gpt-j-c0/plain-2026-11-30-00-51-43/ws",
+          "shipped": "dataset/results/mlperf/gpt-j/plain-trial-1"
+        },
+        {
+          "trial": 2,
+          "task_id": "gpt-j-c0",
+          "workspace": "../evaluation-runs/gpt-j-c0/plain-2026-12-01-16-13-27/ws"
+        },
+        {
+          "trial": 3,
+          "task_id": "gpt-j-c0",
+          "workspace": "../evaluation-runs/gpt-j-c0/plain-2026-12-01-16-28-28/ws"
+        }
+      ],
+      "skill": [
+        {
+          "trial": 1,
+          "task_id": "gpt-j-c0",
+          "workspace": "../evaluation-runs/gpt-j-c0/skill-2026-11-30-00-51-45/ws",
+          "shipped": "dataset/results/mlperf/gpt-j/skill-trial-1"
+        },
+        {
+          "trial": 2,
+          "task_id": "gpt-j-c0",
+          "workspace": "../evaluation-runs/gpt-j-c0/skill-2026-12-01-16-13-28/ws"
+        },
+        {
+          "trial": 3,
+          "task_id": "gpt-j-c0",
+          "workspace": "../evaluation-runs/gpt-j-c0/skill-2026-12-01-16-28-30/ws"
+        }
+      ],
+      "builder-skill": [
+        {
+          "trial": 1,
+          "task_id": "gpt-j-c0",
+          "workspace": "../evaluation-runs/gpt-j-c0/builder-skill-2026-11-30-00-51-46/ws",
+          "shipped": "dataset/results/mlperf/gpt-j/builder-skill-trial-1"
+        },
+        {
+          "trial": 2,
+          "task_id": "gpt-j-c0",
+          "workspace": "../evaluation-runs/gpt-j-c0/builder-skill-2026-12-01-16-13-30/ws"
+        },
+        {
+          "trial": 3,
+          "task_id": "gpt-j-c0",
+          "workspace": "../evaluation-runs/gpt-j-c0/builder-skill-2026-12-01-16-28-32/ws"
+        }
+      ]
     },
     "edge-agentic-bfcl-v4": {
-      "plain": "../evaluation-runs/edge-agentic-bfcl-v4/plain-2026-10-15-22-48-37/ws",
-      "skill": "../evaluation-runs/edge-agentic-bfcl-v4/skill-2026-10-15-22-48-38/ws",
-      "builder-skill": "../evaluation-runs/edge-agentic-bfcl-v4/builder-skill-2026-10-15-22-48-39/ws"
+      "plain": [
+        {
+          "trial": 1,
+          "task_id": "edge-agentic-bfcl-v4-c0",
+          "workspace": "../evaluation-runs/edge-agentic-bfcl-v4-c0/plain-2026-11-30-00-29-47/ws",
+          "shipped": "dataset/results/mlperf/edge-agentic-bfcl-v4/plain-trial-1"
+        },
+        {
+          "trial": 2,
+          "task_id": "edge-agentic-bfcl-v4-c0",
+          "workspace": "../evaluation-runs/edge-agentic-bfcl-v4-c0/plain-2026-11-30-03-53-53/ws"
+        },
+        {
+          "trial": 3,
+          "task_id": "edge-agentic-bfcl-v4-c0",
+          "workspace": "../evaluation-runs/edge-agentic-bfcl-v4-c0/plain-2026-11-30-04-06-53/ws"
+        }
+      ],
+      "skill": [
+        {
+          "trial": 1,
+          "task_id": "edge-agentic-bfcl-v4-c0",
+          "workspace": "../evaluation-runs/edge-agentic-bfcl-v4-c0/skill-2026-11-30-00-29-49/ws",
+          "shipped": "dataset/results/mlperf/edge-agentic-bfcl-v4/skill-trial-1"
+        },
+        {
+          "trial": 2,
+          "task_id": "edge-agentic-bfcl-v4-c0",
+          "workspace": "../evaluation-runs/edge-agentic-bfcl-v4-c0/skill-2026-11-30-03-55-53/ws"
+        },
+        {
+          "trial": 3,
+          "task_id": "edge-agentic-bfcl-v4-c0",
+          "workspace": "../evaluation-runs/edge-agentic-bfcl-v4-c0/skill-2026-11-30-04-21-54/ws"
+        }
+      ],
+      "builder-skill": [
+        {
+          "trial": 1,
+          "task_id": "edge-agentic-bfcl-v4-c0",
+          "workspace": "../evaluation-runs/edge-agentic-bfcl-v4-c0/builder-skill-2026-11-30-00-29-51/ws",
+          "shipped": "dataset/results/mlperf/edge-agentic-bfcl-v4/builder-skill-trial-1"
+        },
+        {
+          "trial": 2,
+          "task_id": "edge-agentic-bfcl-v4-c0",
+          "workspace": "../evaluation-runs/edge-agentic-bfcl-v4-c0/builder-skill-2026-11-30-04-04-53/ws"
+        },
+        {
+          "trial": 3,
+          "task_id": "edge-agentic-bfcl-v4-c0",
+          "workspace": "../evaluation-runs/edge-agentic-bfcl-v4-c0/builder-skill-2026-11-30-04-24-54/ws"
+        }
+      ]
     },
     "stable-diffusion-xl-coco2014": {
-      "plain": "../evaluation-runs/stable-diffusion-xl-coco2014/plain-2026-10-14-10-46-48/ws",
-      "skill": "../evaluation-runs/stable-diffusion-xl-coco2014/skill-2026-10-14-10-46-48/ws",
-      "builder-skill": "../evaluation-runs/stable-diffusion-xl-coco2014/builder-skill-2026-10-22-11-58-42/ws"
+      "plain": [
+        {
+          "trial": 1,
+          "task_id": "stable-diffusion-xl-coco2014-c0",
+          "workspace": "../evaluation-runs/stable-diffusion-xl-coco2014-c0/plain-2026-11-30-00-51-48/ws",
+          "shipped": "dataset/results/mlperf/stable-diffusion-xl-coco2014/plain-trial-1"
+        },
+        {
+          "trial": 2,
+          "task_id": "stable-diffusion-xl-coco2014-c0",
+          "workspace": "../evaluation-runs/stable-diffusion-xl-coco2014-c0/plain-2026-11-30-10-13-06/ws"
+        },
+        {
+          "trial": 3,
+          "task_id": "stable-diffusion-xl-coco2014-c0",
+          "workspace": "../evaluation-runs/stable-diffusion-xl-coco2014-c0/plain-2026-11-30-10-13-17/ws"
+        }
+      ],
+      "skill": [
+        {
+          "trial": 1,
+          "task_id": "stable-diffusion-xl-coco2014-c0",
+          "workspace": "../evaluation-runs/stable-diffusion-xl-coco2014-c0/skill-2026-11-30-00-51-50/ws",
+          "shipped": "dataset/results/mlperf/stable-diffusion-xl-coco2014/skill-trial-1"
+        },
+        {
+          "trial": 2,
+          "task_id": "stable-diffusion-xl-coco2014-c0",
+          "workspace": "../evaluation-runs/stable-diffusion-xl-coco2014-c0/skill-2026-11-30-10-13-08/ws"
+        },
+        {
+          "trial": 3,
+          "task_id": "stable-diffusion-xl-coco2014-c0",
+          "workspace": "../evaluation-runs/stable-diffusion-xl-coco2014-c0/skill-2026-11-30-10-13-19/ws"
+        }
+      ],
+      "builder-skill": [
+        {
+          "trial": 1,
+          "task_id": "stable-diffusion-xl-coco2014-c0",
+          "workspace": "../evaluation-runs/stable-diffusion-xl-coco2014-c0/builder-skill-2026-11-30-00-51-52/ws",
+          "shipped": "dataset/results/mlperf/stable-diffusion-xl-coco2014/builder-skill-trial-1"
+        },
+        {
+          "trial": 2,
+          "task_id": "stable-diffusion-xl-coco2014-c0",
+          "workspace": "../evaluation-runs/stable-diffusion-xl-coco2014-c0/builder-skill-2026-11-30-10-13-10/ws"
+        },
+        {
+          "trial": 3,
+          "task_id": "stable-diffusion-xl-coco2014-c0",
+          "workspace": "../evaluation-runs/stable-diffusion-xl-coco2014-c0/builder-skill-2026-11-30-10-13-21/ws"
+        }
+      ]
     }
   }
 }

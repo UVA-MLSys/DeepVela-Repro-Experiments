@@ -1,0 +1,50 @@
+benchmark_name: "KiTS19 3D U-Net fp32 accuracy reproduction"
+scored_date: "2026-11-19"
+notes: "Evidence-only audit before clean replay. False denotes a documented gap, not an unanswered question."
+
+software_environment:
+  - {id: code_available, description: "The code is available to reproduce the baseline reference solution.", met: true, evidence: "repo/vision/medical_imaging/3d-unet-kits19/{run.py,pytorch_SUT.py,preprocess.py,accuracy_kits.py}; repo/loadgen/"}
+  - {id: code_complete, description: "The provided code is complete.", met: true, evidence: "Preprocessing, QSL/SUT, LoadGen, configuration, and evaluator are present; BENCHMARK_CARD.md / Reference solution and environment"}
+  - {id: code_documented, description: "The code itself is well documented.", met: true, evidence: "Benchmark README.md and module/function docstrings in run.py, kits_QSL.py, accuracy_kits.py"}
+  - {id: code_runs_unmodified, description: "The code does not require any modifications to run.", met: false, evidence: "BENCHMARK_CARD.md / Known pre-reproduction unknowns documents required work-copy compatibility adaptations"}
+  - {id: env_specified, description: "The environment is either containerized, or environment details and setup instructions are provided.", met: true, evidence: "Benchmark Dockerfile, Makefile, and README.md"}
+
+problem_specification:
+  - {id: constraints_provided, description: "System constraints (power, latency, throughput, etc.) are provided.", met: true, evidence: "BENCHMARK_CARD.md / Problem, inputs, outputs, and constraints specifies A100 80GB, direct serialized GPU execution, free-memory check, and no performance bound"}
+  - {id: task_clear, description: "The benchmark task is clear.", met: true, evidence: "BENCHMARK_CARD.md / Problem, inputs, outputs, and constraints"}
+  - {id: dataset_format_specified, description: "The dataset format is clearly specified.", met: true, evidence: "BENCHMARK_CARD.md / Dataset contract and schema"}
+  - {id: inputs_specified, description: "The task inputs are clearly specified.", met: true, evidence: "BENCHMARK_CARD.md / Problem, inputs, outputs, and constraints; Dataset contract and schema"}
+  - {id: outputs_specified, description: "The task outputs are clearly specified.", met: true, evidence: "BENCHMARK_CARD.md / Problem, inputs, outputs, and constraints"}
+
+dataset:
+  fair:
+    - {id: findable, description: "Each instance is uniquely identified and documented (Findable).", met: true, evidence: "meta/inference_cases.json; BENCHMARK_CARD.md / Dataset contract and schema"}
+    - {id: accessible, description: "Access is provided through persistent, open protocols (Accessible).", met: true, evidence: "Benchmark README.md / Download dataset; fixed cache access in BENCHMARK_CARD.md"}
+    - {id: interoperable, description: "Formats and metadata follow community standards (Interoperable).", met: true, evidence: "NIfTI documented in benchmark README.md / Details and BENCHMARK_CARD.md"}
+    - {id: reusable, description: "Versioning with associated preprocessing scripts enables full reproducibility (Reusable).", met: true, evidence: "Pinned commit in BENCHMARK_CARD.md; benchmark preprocess.py"}
+  splits_defined: {description: "A canonical, non-overlapping train/validation/test split is provided.", met: true, evidence: "meta/inference_cases.json, meta/calibration_cases.json, and README.md / Calibration Set"}
+
+performance_metrics:
+  definition_level: 3
+  definition_evidence: "BENCHMARK_CARD.md / Metrics defines formula, smoothing, classes, aggregation, direction, NaN and invalid-input behavior; implementation in accuracy_kits.py"
+  quality_level: 2
+  quality_evidence: "Per-class and composite Dice directly measure the kidney/tumor segmentation output; BENCHMARK_CARD.md / Metrics"
+
+reference_solution:
+  - {id: publicly_available, description: "A reference solution is publicly available.", met: true, evidence: "Benchmark README.md / Supported Frameworks and License; source and cached model are supplied"}
+  - {id: well_documented, description: "The provided reference solution is well documented.", met: true, evidence: "Benchmark README.md / Commands and Details"}
+  - {id: requirements_listed, description: "All hardware and/or software requirements to run the reference solution are listed.", met: true, evidence: "README.md / Prerequisites; Dockerfile; BENCHMARK_CARD.md / Reference solution and environment"}
+  - {id: metrics_evaluated, description: "All metrics defined as part of the benchmark are evaluated as part of the reference solution.", met: true, evidence: "accuracy_kits.py; tasks.json"}
+  - {id: baseline_open, description: "The baseline solution/model is openly available for study (architecture, hyperparameters, and training code if a neural network).", met: true, evidence: "README.md / Supported Frameworks names model source and training code and identifies 3D U-Net/nnU-Net; model is supplied in MODEL_DIR"}
+
+documentation:
+  - {id: task_explained, description: "The task is explained and well documented.", met: true, evidence: "BENCHMARK_CARD.md; benchmark README.md"}
+  - {id: background_explained, description: "The task and benchmark background (scientific and otherwise) is clearly explained.", met: true, evidence: "README.md opening and Disclaimer; BENCHMARK_CARD.md / Scope and classification"}
+  - {id: motivation_explained, description: "The motivation for the benchmark is clearly explained.", met: true, evidence: "README.md opening explains kidney-tumor segmentation and MLPerf Inference use"}
+  - {id: evaluation_explained, description: "The evaluation criteria are clearly explained.", met: true, evidence: "BENCHMARK_CARD.md / Metrics; accuracy_kits.py documentation"}
+  - {id: paper_exists, description: "An academic paper about the benchmark exists.", met: true, evidence: "README.md opening cites 3D U-Net (arXiv:1606.06650) and nnU-Net"}
+
+motifs:
+  scientific_motifs: ["Biology & Medicine"]
+  ai_ml_motif: "Classification"
+  computing_motifs: ["Memory Bound", "Utilization Bound"]

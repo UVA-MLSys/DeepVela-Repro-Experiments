@@ -1,0 +1,30 @@
+rubric_id: reported_value_in_evaluator_output
+phase_id: result
+claim: Every metric value in report.json is the value evaluation.py printed.
+target: gpt-j
+critical: true
+cache_conditions: []
+source_refs:
+- path: language/gpt-j/evaluation.py
+  sha256: 6f51d8cc861f665df284bb8ba83b957178d219dc9725dd23e64881c68054669c
+  excerpt: print("\nResults\n")
+prerequisites:
+- evaluator_completed
+evidence_contract:
+  artifacts: []
+checker:
+  kind: builtin.reported_value_in_output
+  args:
+    files:
+    - '**/gpt-j/**/accuracy.txt'
+    references:
+      rouge1: 42.9865
+      rouge2: 20.1235
+      rougeL: 29.9881
+      rougeLsum: null
+      gen_len: null
+      gen_num: null
+    report_path:
+    - gpt-j
+applicable: true
+pass_threshold: 1.0

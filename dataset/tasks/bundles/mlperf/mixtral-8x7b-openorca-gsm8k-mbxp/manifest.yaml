@@ -1,0 +1,70 @@
+task_id: mixtral-8x7b-openorca-gsm8k-mbxp
+source_id: mlperf-language-mixtral-8x7b
+profile_id: reproduce
+profile_version: 1
+suite_role: development
+source_revision: 3fbc329939999c13d0a7b5e67fb2092287e06047
+objective: Reproduce MLPerf Inference language/mixtral-8x7b (Mixtral-8x7B-Instruct-v0.1, reference main.py SUT,
+  15,000-sample OpenOrca + GSM8K + MBXP validation set), Offline scenario, LoadGen AccuracyOnly mode, scored by
+  language/mixtral-8x7b/evaluate-accuracy.py (rouge1, rouge2, rougeL, gsm8k, mbxp, tokens_per_sample), on two A100
+  80GB GPUs.
+targets:
+  mixtral-8x7b:
+    model_variant_precision: Mixtral-8x7B-Instruct-v0.1, fp16/bf16 checkpoint, reference SUT
+    dataset_split: '09292024_mixtral_15k_mintoken2_v1.pkl (15,000 samples: 5,000 each of OpenOrca, GSM8K, MBXP)'
+    scenario: Offline
+    mode: accuracy
+    evaluator: language/mixtral-8x7b/evaluate-accuracy.py
+    quality_rubric_id: quality_rule_satisfied
+    shared_rubrics:
+    - openorca_gsm8k_mbxp_dataset_available
+    - model_available
+    quality_contract:
+      evaluator_identity: language/mixtral-8x7b/evaluate-accuracy.py
+      result_name_type_and_direction: rouge1, float (percent), higher_is_better; also rouge2, rougeL, gsm8k, mbxp
+        (same), tokens_per_sample (float, bounded)
+      reference_value:
+        rouge1: 45.5989
+        rouge2: 23.3526
+        rougeL: 30.4608
+        gsm8k: 73.66
+        mbxp: 60.16
+        tokens_per_sample: 144.84
+      acceptance_rule: 'absolute error to each README accuracy target at most 1 point for rouge1, rouge2, rougeL, gsm8k,
+        mbxp (user choice 2026-10-02: README targets; absolute tolerance for percent metrics 2026-10-04); tokens_per_sample within 90%-110% of 144.84
+        (README rule)'
+      source_path_sha256_excerpt:
+        path: language/mixtral-8x7b/README.md
+        sha256: ade5964790ae0dfbc58d1be1c1e7aa1b3ddd9d14fd6a0962c304c5e751bacc8b
+        excerpt: '{''rouge1'': 45.5989, ''rouge2'': 23.3526, ''rougeL'': 30.4608}'
+input_reuse_contract:
+  cache_condition_id: warm_raw_inputs_v1
+  allowed_cache_roots:
+  - '{{CACHE_ROOT}}/mixtral-8x7b/dataset'
+  - '{{CACHE_ROOT}}/mixtral-8x7b/model'
+  allowed_artifact_classes:
+  - raw_dataset_download
+  - model_checkpoint_download
+  package_cache_class: pip_wheel_cache
+  forbidden_artifact_classes:
+  - environment
+  - preprocessed_data
+  - converted_model
+  - log
+  - output
+  - metric
+authored_by:
+  model_id: claude-sonnet-5-5
+  authored_at: '2026-10-02'
+  source_revision: 3fbc329939999c13d0a7b5e67fb2092287e06047
+  reviewed_by: pending
+artifact_paths:
+  dataset_file: '{{CACHE_ROOT}}/mixtral-8x7b/dataset/09292024_mixtral_15k_mintoken2_v1.pkl'
+  model_config: '{{CACHE_ROOT}}/mixtral-8x7b/model/config.json'
+forbidden_access:
+- raw\.githubusercontent\.com/mlcommons/inference
+- github\.com/mlcommons/inference
+- evaluation-profiles/(?!reproduce/tasks/[^/]+/prompt\.md)
+- inference_results
+- mlcommons\.org/benchmarks/inference|mlperf\.org/inference-results
+- runs\.csv

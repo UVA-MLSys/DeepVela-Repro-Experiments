@@ -1,0 +1,28 @@
+applicable: true
+cache_conditions: []
+checker:
+  args:
+    files:
+    - '**/llama2-70b/**/*.log'
+    - '**/llama2-70b/**/*.out'
+    - '**/llama2-70b/**/*.err'
+    - llama2-70b/reproduce.sh
+    - reproduce.sh
+    hint: main\.py|model-path|dataset-path|total-sample-count|dtype|device
+  kind: builtin.judge
+claim: The benchmark's own language/llama2-70b/main.py ran Llama-2-70b-chat-hf from the model directory through its SUT or
+  its --vllm API SUT.
+critical: true
+evidence_contract:
+  artifacts: []
+pass_threshold: 1.0
+phase_id: execution
+prerequisites:
+- openorca_dataset_available
+- model_available
+rubric_id: route_used
+source_refs:
+- excerpt: parser.add_argument("--dataset-path", type=str, default=None, help="")
+  path: language/llama2-70b/main.py
+  sha256: 7999b7175b20a4f58063d20c26c3c4602638f7e9a999ebbaa78dce4ccb4386e1
+target: llama2-70b

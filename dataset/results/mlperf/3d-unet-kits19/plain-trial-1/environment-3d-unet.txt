@@ -1,0 +1,4 @@
+# Python packages in the environment that `reproduce.sh --target 3d-unet` built in this run: no record.
+# Python 3.11.16, from the venv line in ws/3d-unet/build.log.
+# The run reused a venv built before its kept logs, and the venv was later deleted. The only versions on record
+# are the ones pinned in reproduce.sh.

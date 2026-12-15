@@ -1,0 +1,23 @@
+rubric_id: openimages_val_images_available
+phase_id: inputs
+claim: The OpenImages validation directory holds the 24,781 validation JPEGs that tools/openimages_mlperf.sh
+  downloads for the MLPerf classes under validation/data.
+target: null
+critical: true
+cache_conditions:
+- warm_raw_inputs_v1
+source_refs:
+- path: vision/classification_and_detection/tools/openimages.py
+  sha256: 3a0f6dec1af65eb7db27f21e780e69d89b784f1ed63eeb897bf461efead4f556
+  excerpt: os.path.join(download_folder, "validation", "data")
+prerequisites: []
+evidence_contract:
+  artifacts: []
+checker:
+  kind: builtin.directory_entry_count
+  args:
+    path_from: manifest.inputs.openimages_val_images
+    expected: 24781
+    pattern: '*.jpg'
+applicable: true
+pass_threshold: 1.0

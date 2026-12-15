@@ -1,0 +1,22 @@
+rubric_id: evaluator_completed
+phase_id: result
+claim: The BFCL v4 scorer wrote overall_accuracy and normalized_single_turn_score.
+target: edge-agentic
+critical: true
+cache_conditions: []
+source_refs:
+- path: src/inference_endpoint/evaluation/bfcl_v4_scorer.py
+  sha256: ab22ecd47787cb18062e4de2663310cf355a8771098d0049d6efa68573a6127c
+  excerpt: '"normalized_single_turn_score": round(normalized_score * 100, 2),'
+prerequisites:
+- gate_sample_count
+evidence_contract:
+  artifacts: []
+checker:
+  kind: builtin.landmark
+  args:
+    files:
+    - '**/edge-agentic/**/accuracy_results.json'
+    pattern: '(?s)"overall_accuracy":.*"normalized_single_turn_score":'
+applicable: true
+pass_threshold: 1.0

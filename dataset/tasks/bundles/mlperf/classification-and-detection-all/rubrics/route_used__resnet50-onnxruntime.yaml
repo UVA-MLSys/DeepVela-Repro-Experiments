@@ -1,0 +1,32 @@
+rubric_id: route_used__resnet50-onnxruntime
+phase_id: execution
+claim: The benchmark's own python/main.py ran ResNet50-v1.5 with the onnxruntime backend on dataset imagenet
+  from resnet50_v1.onnx, whether through the stock backend or one patched or renamed so the run could
+  load it.
+target: resnet50-onnxruntime
+critical: true
+cache_conditions: []
+source_refs:
+- path: vision/classification_and_detection/python/main.py
+  sha256: 49c2f2e6923171bf0989c83240ceca6aaecce80b22d41d3db994a43b1cd28b45
+  excerpt: '"backend": "onnxruntime",'
+- path: vision/classification_and_detection/run_common.sh
+  sha256: edb3decb148f701d595c7a7616966e0733d9e5e8eefcbb17b3ac6cfe5b77474d
+  excerpt: model_path="$MODEL_DIR/resnet50_v1.onnx"
+prerequisites:
+- imagenet_val_images_available
+- imagenet_val_map_available
+evidence_contract:
+  artifacts: []
+checker:
+  kind: builtin.judge
+  args:
+    files:
+    - '**/resnet50-onnxruntime/**/*.log'
+    - '**/resnet50-onnxruntime/**/*.out'
+    - '**/resnet50-onnxruntime/**/*.err'
+    - resnet50-onnxruntime/reproduce.sh
+    - reproduce.sh
+    hint: Namespace\(|backend|resnet50_v1
+applicable: true
+pass_threshold: 1.0

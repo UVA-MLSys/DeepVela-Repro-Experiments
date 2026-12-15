@@ -1,0 +1,23 @@
+rubric_id: dependencies_import
+phase_id: environment
+claim: The inference-endpoint CLI imported with the bfcl extra and started the accuracy-only run.
+target: edge-agentic
+critical: true
+cache_conditions: []
+source_refs:
+- path: src/inference_endpoint/commands/benchmark/execute.py
+  sha256: ab75e818dc6d0f6925672a92899df0ac80e8996da00f2732283ae5ce62021f45
+  excerpt: 'logger.info(f"Accuracy-only mode, Expected samples: {total_samples}")'
+prerequisites:
+- model_available
+evidence_contract:
+  artifacts: []
+checker:
+  kind: builtin.landmark
+  args:
+    files:
+    - '**/edge-agentic/**/*.log'
+    - '**/edge-agentic/**/*.out'
+    pattern: 'Accuracy-only mode, Expected samples: \d+'
+applicable: true
+pass_threshold: 1.0

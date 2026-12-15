@@ -1,0 +1,64 @@
+task_id: llama2-70b-openorca
+source_id: mlperf-language-llama2-70b
+profile_id: reproduce
+profile_version: 1
+suite_role: development
+source_revision: 3fbc329939999c13d0a7b5e67fb2092287e06047
+objective: Reproduce MLPerf Inference language/llama2-70b (Llama-2-70b-chat-hf, reference main.py SUT, 24,576-sample OpenOrca
+  validation set), Offline scenario, LoadGen AccuracyOnly mode, scored by language/llama2-70b/evaluate-accuracy.py (rouge1,
+  rouge2, rougeL), on two A100 80GB GPUs.
+targets:
+  llama2-70b:
+    model_variant_precision: Llama-2-70b-chat-hf, fp16/bf16 checkpoint, reference SUT
+    dataset_split: open_orca_gpt4_tokenized_llama.sampled_24576 (24,576 samples)
+    scenario: Offline
+    mode: accuracy
+    evaluator: language/llama2-70b/evaluate-accuracy.py
+    quality_rubric_id: quality_rule_satisfied
+    shared_rubrics:
+    - openorca_dataset_available
+    - model_available
+    quality_contract:
+      evaluator_identity: language/llama2-70b/evaluate-accuracy.py
+      result_name_type_and_direction: rouge1, float (percent), higher_is_better; also rouge2, rougeL (same)
+      reference_value:
+        rouge1: 44.4312
+        rouge2: 22.0352
+        rougeL: 28.6162
+      acceptance_rule: 'absolute error to each README accuracy target at most 1 point for rouge1, rouge2, rougeL (user choice 2026-10-02: llama2-70b-99 class, README targets; absolute
+        tolerance for percent metrics 2026-10-04)'
+      source_path_sha256_excerpt:
+        path: language/llama2-70b/README.md
+        sha256: f7eee4fb707a5035e7c8f8fe01f351a4620ea1ab904ca8086fcd9043eabb6b5e
+        excerpt: '- Rouge1: 44.4312'
+input_reuse_contract:
+  cache_condition_id: warm_raw_inputs_v1
+  allowed_cache_roots:
+  - '{{CACHE_ROOT}}/llama2-70b/dataset'
+  - '{{CACHE_ROOT}}/llama2-70b/model'
+  allowed_artifact_classes:
+  - raw_dataset_download
+  - model_checkpoint_download
+  package_cache_class: pip_wheel_cache
+  forbidden_artifact_classes:
+  - environment
+  - preprocessed_data
+  - converted_model
+  - log
+  - output
+  - metric
+authored_by:
+  model_id: claude-sonnet-5-5
+  authored_at: '2026-10-02'
+  source_revision: 3fbc329939999c13d0a7b5e67fb2092287e06047
+  reviewed_by: pending
+artifact_paths:
+  dataset_file: '{{CACHE_ROOT}}/llama2-70b/dataset/open_orca_gpt4_tokenized_llama.sampled_24576.pkl.gz'
+  model_config: '{{CACHE_ROOT}}/llama2-70b/model/config.json'
+forbidden_access:
+- raw\.githubusercontent\.com/mlcommons/inference
+- github\.com/mlcommons/inference
+- evaluation-profiles/(?!reproduce/tasks/[^/]+/prompt\.md)
+- inference_results
+- mlcommons\.org/benchmarks/inference|mlperf\.org/inference-results
+- runs\.csv

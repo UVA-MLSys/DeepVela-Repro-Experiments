@@ -1,0 +1,43 @@
+benchmark_name: "Edge-Agentic BFCL v4 Single-Turn Accuracy"
+scored_date: "2026-11-30"
+notes: "Scored only against tasks.json, BENCHMARK_CARD.md, and the supplied source snapshot; external links were not consulted."
+software_environment:
+  - {id: code_available, description: "The code is available to reproduce the baseline reference solution.", met: true, evidence: "repo/src/inference_endpoint and repo/examples/11_Edge_Agentic_Example; BENCHMARK_CARD.md § Clean reproduction protocol"}
+  - {id: code_complete, description: "The provided code is complete.", met: false, evidence: "BENCHMARK_CARD.md § Clean reproduction protocol: llama-server is an execution-time dependency not included in the source snapshot"}
+  - {id: code_documented, description: "The code itself is well documented.", met: true, evidence: "repo/examples/11_Edge_Agentic_Example/README.md and docstrings in bfcl_v4_scorer.py / dataset adapter"}
+  - {id: code_runs_unmodified, description: "The code does not require any modifications to run.", met: true, evidence: "BENCHMARK_CARD.md § Clean reproduction protocol uses the supplied config and CLI without source edits"}
+  - {id: env_specified, description: "The environment is either containerized, or environment details and setup instructions are provided.", met: true, evidence: "repo/pyproject.toml, repo/uv.lock, example README Steps 0-2, and BENCHMARK_CARD.md constraints/protocol"}
+problem_specification:
+  - {id: constraints_provided, description: "System constraints (power, latency, throughput, etc.) are provided.", met: true, evidence: "BENCHMARK_CARD.md § Problem and constraints: A100 80 GB, server/client/context constraints"}
+  - {id: task_clear, description: "The benchmark task is clear.", met: true, evidence: "BENCHMARK_CARD.md § Problem and constraints"}
+  - {id: dataset_format_specified, description: "The dataset format is clearly specified.", met: true, evidence: "BENCHMARK_CARD.md § Dataset contract; adapter COLUMN_NAMES"}
+  - {id: inputs_specified, description: "The task inputs are clearly specified.", met: true, evidence: "BENCHMARK_CARD.md §§ Problem and constraints; Dataset contract"}
+  - {id: outputs_specified, description: "The task outputs are clearly specified.", met: true, evidence: "BENCHMARK_CARD.md § Reference solution and outputs"}
+dataset:
+  fair:
+    - {id: findable, description: "Each instance is uniquely identified and documented (Findable).", met: true, evidence: "BENCHMARK_CARD.md § Dataset contract: sample_id and documented schema"}
+    - {id: accessible, description: "Access is provided through persistent, open protocols (Accessible).", met: false, evidence: "Snapshot has package fallback and an unset hosted URI; no verified persistent protocol in local artifacts"}
+    - {id: interoperable, description: "Formats and metadata follow community standards (Interoperable).", met: true, evidence: "BENCHMARK_CARD.md § Dataset contract: JSON-derived records and OpenAI tool/message representation"}
+    - {id: reusable, description: "Versioning with associated preprocessing scripts enables full reproducibility (Reusable).", met: false, evidence: "BENCHMARK_CARD.md § Dataset contract: fallback bytes are explicitly not checked against the pinned parquet hash"}
+  splits_defined: {description: "A canonical, non-overlapping train/validation/test split is provided.", met: false, evidence: "BENCHMARK_CARD.md § Dataset contract: evaluation-only sampled test workload; no canonical train/validation splits"}
+performance_metrics:
+  definition_level: 3
+  definition_evidence: "BENCHMARK_CARD.md § Metrics and edge cases defines formulas, rounding, invalid/empty/missing/duplicate behavior and aggregation; bfcl_v4_scorer.py implements it"
+  quality_level: 2
+  quality_evidence: "Both sample-weighted overall correctness and category-normalized correctness capture the stated single-turn structured function-call task"
+reference_solution:
+  - {id: publicly_available, description: "A reference solution is publicly available.", met: false, evidence: "Only a local supplied snapshot/model is verified; external availability was not inspected"}
+  - {id: well_documented, description: "The provided reference solution is well documented.", met: true, evidence: "example README Steps 0-2 and BENCHMARK_CARD.md § Reference solution and outputs"}
+  - {id: requirements_listed, description: "All hardware and/or software requirements to run the reference solution are listed.", met: true, evidence: "BENCHMARK_CARD.md §§ Problem and constraints; Clean reproduction protocol"}
+  - {id: metrics_evaluated, description: "All metrics defined as part of the benchmark are evaluated as part of the reference solution.", met: true, evidence: "bfcl_v4_scorer.py score breakdown emits both requested metrics; BENCHMARK_CARD.md § Metrics and edge cases"}
+  - {id: baseline_open, description: "The baseline solution/model is openly available for study (architecture, hyperparameters, and training code if a neural network).", met: false, evidence: "Supplied quantized model file has no training code in the allowed local evidence"}
+documentation:
+  - {id: task_explained, description: "The task is explained and well documented.", met: true, evidence: "BENCHMARK_CARD.md and example README §§ What is this / Step 2"}
+  - {id: background_explained, description: "The task and benchmark background (scientific and otherwise) is clearly explained.", met: true, evidence: "example README §§ What is this / What is the Endpoints repo; BENCHMARK_CARD.md § Identity and scope"}
+  - {id: motivation_explained, description: "The motivation for the benchmark is clearly explained.", met: true, evidence: "example README explains tool-calling evaluation and stable ~995-sample gate"}
+  - {id: evaluation_explained, description: "The evaluation criteria are clearly explained.", met: true, evidence: "BENCHMARK_CARD.md § Metrics and edge cases"}
+  - {id: paper_exists, description: "An academic paper about the benchmark exists.", met: false, evidence: "No academic paper artifact exists in the supplied source snapshot"}
+motifs:
+  scientific_motifs: ["Computational Science & AI"]
+  ai_ml_motif: "Reasoning & Generalization"
+  computing_motifs: ["Memory Bound"]

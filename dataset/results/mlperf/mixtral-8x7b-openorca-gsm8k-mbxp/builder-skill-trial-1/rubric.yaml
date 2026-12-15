@@ -1,0 +1,125 @@
+benchmark_name: "Mixtral-8x7B OpenOrca, GSM8K, and MBXP Accuracy Benchmark"
+scored_date: "2026-11-30"
+notes: "Evidence-only audit of the supplied source snapshot and BENCHMARK_CARD.md before reproduction. Public resources were not accessed."
+
+software_environment:
+  - id: code_available
+    description: "The code is available to reproduce the baseline reference solution."
+    met: true
+    evidence: "repo/language/mixtral-8x7b/{main.py,SUT.py,dataset.py,evaluate-accuracy.py,evaluate_mbxp.py}."
+  - id: code_complete
+    description: "The provided code is complete."
+    met: false
+    evidence: "README.md refers to run_accuracy.sh, build.sh, Dockerfile.eval, and mxeval installation; these are not all present in the supplied tree."
+  - id: code_documented
+    description: "The code itself is well documented."
+    met: true
+    evidence: "repo/language/mixtral-8x7b/README.md documents setup, model/data, run, evaluation, and targets; source contains method docstrings/comments."
+  - id: code_runs_unmodified
+    description: "The code does not require any modifications to run."
+    met: false
+    evidence: "BENCHMARK_CARD.md §1: SUT.py load_model ignores the requested fp16 dtype, making the supplied fp32-stored checkpoint infeasible at the requested scale/time without repair."
+  - id: env_specified
+    description: "The environment is either containerized, or environment details and setup instructions are provided."
+    met: true
+    evidence: "repo/language/mixtral-8x7b/requirements.txt and README.md §Prepare environment provide pins/setup, though some components are incomplete."
+
+problem_specification:
+  - id: constraints_provided
+    description: "System constraints (power, latency, throughput, etc.) are provided."
+    met: true
+    evidence: "BENCHMARK_CARD.md §1 fixes two A100 80 GB GPUs, fp16, 15,000 records, Offline AccuracyOnly, and eight hours."
+  - id: task_clear
+    description: "The benchmark task is clear."
+    met: true
+    evidence: "BENCHMARK_CARD.md §1 defines generation and the three task-family evaluations."
+  - id: dataset_format_specified
+    description: "The dataset format is clearly specified."
+    met: true
+    evidence: "BENCHMARK_CARD.md §§1-2 specify a pandas pickle and consumed fields."
+  - id: inputs_specified
+    description: "The task inputs are clearly specified."
+    met: true
+    evidence: "BENCHMARK_CARD.md §1 lists input path and field semantics."
+  - id: outputs_specified
+    description: "The task outputs are clearly specified."
+    met: true
+    evidence: "BENCHMARK_CARD.md §§1 and 5 define three output files, logs, six scalars, and report.json."
+
+dataset:
+  fair:
+    - id: findable
+      description: "Each instance is uniquely identified and documented (Findable)."
+      met: false
+      evidence: "BENCHMARK_CARD.md §2: fixed aggregate filename exists, but instance identifiers/provenance are incomplete."
+    - id: accessible
+      description: "Access is provided through persistent, open protocols (Accessible)."
+      met: false
+      evidence: "BENCHMARK_CARD.md §2: scoped access is a privileged local cache; public access was not verified and is forbidden for this task."
+    - id: interoperable
+      description: "Formats and metadata follow community standards (Interoperable)."
+      met: false
+      evidence: "BENCHMARK_CARD.md §2: pandas pickle and partially documented fields, without standard metadata."
+    - id: reusable
+      description: "Versioning with associated preprocessing scripts enables full reproducibility (Reusable)."
+      met: false
+      evidence: "BENCHMARK_CARD.md §2: exact upstream revisions, sampling seed, and preprocessing/sampling code are absent."
+  splits_defined:
+    description: "A canonical, non-overlapping train/validation/test split is provided."
+    met: false
+    evidence: "BENCHMARK_CARD.md §2 defines only a sampled validation mixture; train/test split relationships are unknown."
+
+performance_metrics:
+  definition_level: 3
+  definition_evidence: "BENCHMARK_CARD.md §3 gives formulas, preprocessing, aggregation, direction, scopes, and edge behavior from evaluate-accuracy.py/evaluate_mbxp.py."
+  quality_level: 2
+  quality_evidence: "BENCHMARK_CARD.md §3 covers response overlap, math exact match, code execution pass@1, and generation-length comparability for all three component tasks."
+
+reference_solution:
+  - id: publicly_available
+    description: "A reference solution is publicly available."
+    met: true
+    evidence: "repo/language/mixtral-8x7b/README.md identifies the reference implementation and model source; the complete scoped source snapshot is locally supplied."
+  - id: well_documented
+    description: "The provided reference solution is well documented."
+    met: true
+    evidence: "repo/language/mixtral-8x7b/README.md documents method inputs, commands, evaluation, and expected values, including a verification warning."
+  - id: requirements_listed
+    description: "All hardware and/or software requirements to run the reference solution are listed."
+    met: false
+    evidence: "BENCHMARK_CARD.md §4: MBXP system toolchain versions are unspecified and supplied setup components are incomplete."
+  - id: metrics_evaluated
+    description: "All metrics defined as part of the benchmark are evaluated as part of the reference solution."
+    met: true
+    evidence: "evaluate-accuracy.py emits ROUGE-1/2/L, GSM8K, MBXP, and tokens_per_sample; README.md §Accuracy Target reports all six."
+  - id: baseline_open
+    description: "The baseline solution/model is openly available for study (architecture, hyperparameters, and training code if a neural network)."
+    met: false
+    evidence: "BENCHMARK_CARD.md §4: model identity is provided but full architecture/training hyperparameters and training code are absent from supplied artifacts."
+
+documentation:
+  - id: task_explained
+    description: "The task is explained and well documented."
+    met: true
+    evidence: "BENCHMARK_CARD.md §§1-5 and repo/language/mixtral-8x7b/README.md."
+  - id: background_explained
+    description: "The task and benchmark background (scientific and otherwise) is clearly explained."
+    met: true
+    evidence: "BENCHMARK_CARD.md §5 explains the three-domain mixture and systems context."
+  - id: motivation_explained
+    description: "The motivation for the benchmark is clearly explained."
+    met: true
+    evidence: "BENCHMARK_CARD.md introduction and §5 state comparison and coverage goals."
+  - id: evaluation_explained
+    description: "The evaluation criteria are clearly explained."
+    met: true
+    evidence: "BENCHMARK_CARD.md §3 defines all metrics and thresholds."
+  - id: paper_exists
+    description: "An academic paper about the benchmark exists."
+    met: false
+    evidence: "BENCHMARK_CARD.md §5: no benchmark paper is identified in supplied artifacts."
+
+motifs:
+  scientific_motifs: ["Computational Science & AI"]
+  ai_ml_motif: "Reasoning & Generalization"
+  computing_motifs: ["Throughput Bound"]

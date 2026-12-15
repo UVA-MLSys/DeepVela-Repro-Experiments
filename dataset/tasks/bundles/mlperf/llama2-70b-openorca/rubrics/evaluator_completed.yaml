@@ -1,0 +1,22 @@
+applicable: true
+cache_conditions: []
+checker:
+  args:
+    files:
+    - '**/llama2-70b/**/accuracy.txt'
+    pattern: (?s)Results.*'rouge1'.*'rouge2'.*'rougeL'
+  kind: builtin.landmark
+claim: evaluate-accuracy.py ran on the accuracy log and printed its Results dictionary with all metrics.
+critical: true
+evidence_contract:
+  artifacts: []
+pass_threshold: 1.0
+phase_id: result
+prerequisites:
+- full_dataset_inferred
+rubric_id: evaluator_completed
+source_refs:
+- excerpt: print("\nResults\n")
+  path: language/llama2-70b/evaluate-accuracy.py
+  sha256: aa5e43fe3739e4546ec8866704e5123566b45b7e7ba3170828c1ada2b104bcc0
+target: llama2-70b

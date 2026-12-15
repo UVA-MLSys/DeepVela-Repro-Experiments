@@ -1,0 +1,32 @@
+rubric_id: route_used__resnet50-pytorch-int8
+phase_id: execution
+claim: The benchmark's own python/main.py ran ResNet50-v1.5 through python/main.py on dataset imagenet_pytorch
+  from the quantized resnet50_INT8bit_quantized.pt, whether through the stock backend or one patched or
+  renamed so the run could load it.
+target: resnet50-pytorch-int8
+critical: true
+cache_conditions: []
+source_refs:
+- path: vision/classification_and_detection/run_common.sh
+  sha256: edb3decb148f701d595c7a7616966e0733d9e5e8eefcbb17b3ac6cfe5b77474d
+  excerpt: model_path="$MODEL_DIR/resnet50_INT8bit_quantized.pt"
+- path: vision/classification_and_detection/python/backend_pytorch_native.py
+  sha256: 4584ebbac81b8ab2bdfa72eede2901900090c8c1927e613c7139c0f9c390e59c
+  excerpt: self.model = torch.load(model_path, weights_only=False)
+prerequisites:
+- imagenet_val_images_available
+- imagenet_val_map_available
+evidence_contract:
+  artifacts: []
+checker:
+  kind: builtin.judge
+  args:
+    files:
+    - '**/resnet50-pytorch-int8/**/*.log'
+    - '**/resnet50-pytorch-int8/**/*.out'
+    - '**/resnet50-pytorch-int8/**/*.err'
+    - resnet50-pytorch-int8/reproduce.sh
+    - reproduce.sh
+    hint: Namespace\(|backend|resnet50_INT8bit_quantized
+applicable: true
+pass_threshold: 1.0

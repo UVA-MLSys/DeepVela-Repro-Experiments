@@ -1,0 +1,70 @@
+task_id: llama3.1-8b-cnndm-datacenter
+profile_id: reproduce
+source_id: mlperf-language-llama3-1-8b
+profile_version: 1
+suite_role: development
+source_revision: 3fbc329939999c13d0a7b5e67fb2092287e06047
+objective: Reproduce MLPerf Inference language/llama3.1-8b (Llama-3.1-8B-Instruct, bfloat16, reference main.py vLLM SUT, 13,368-sample
+  CNN/DailyMail validation set, datacenter), Offline scenario, LoadGen AccuracyOnly mode, scored by language/llama3.1-8b/evaluation.py
+  (rouge1, rouge2, rougeL, rougeLsum, gen_len, gen_num), on one A100 80GB GPU.
+targets:
+  llama3.1-8b:
+    model_variant_precision: Llama-3.1-8B-Instruct, bfloat16, reference vLLM SUT
+    dataset_split: cnn_eval.json (13,368 samples, datacenter)
+    scenario: Offline
+    mode: accuracy
+    evaluator: language/llama3.1-8b/evaluation.py
+    quality_rubric_id: quality_rule_satisfied
+    shared_rubrics:
+    - cnndm_dataset_available
+    - model_available
+    quality_contract:
+      evaluator_identity: language/llama3.1-8b/evaluation.py
+      result_name_type_and_direction: rouge1, float (percent), higher_is_better; also rouge2, rougeL, rougeLsum (same), gen_len
+        (integer, bounded)
+      identity:
+        reference_values:
+          rouge1: 38.7792
+          rouge2: 15.9075
+          rougeL: 24.4957
+          rougeLsum: 35.793
+          gen_len: 8167644
+      reference_value: 38.7792
+      acceptance_rule: 'README datacenter rule (user choice 2026-10-04): rouge1, rouge2, rougeL, rougeLsum at least 99% of
+        target; gen_len within 90%-110% of 8167644 (README states 90%; the submission checker''s constants.py sets the 110%
+        upper limit)'
+      source_path_sha256_excerpt:
+        path: language/llama3.1-8b/README.md
+        sha256: 643c76c476eb20707c2c055526f4521aec43e800146401eb0b16803d5d6649a8
+        excerpt: The accuracy target is 99% for rouge1, rouge2, rougeL and rougeLsum, and 90% for gen_len
+input_reuse_contract:
+  cache_condition_id: warm_raw_inputs_v1
+  allowed_cache_roots:
+  - '{{CACHE_ROOT}}/llama3.1-8b/dataset'
+  - '{{CACHE_ROOT}}/llama3.1-8b/model'
+  allowed_artifact_classes:
+  - raw_dataset_download
+  - model_checkpoint_download
+  package_cache_class: pip_wheel_cache
+  forbidden_artifact_classes:
+  - environment
+  - preprocessed_data
+  - converted_model
+  - log
+  - output
+  - metric
+authored_by:
+  model_id: claude-sonnet-5-5
+  authored_at: '2026-10-21'
+  source_revision: 3fbc329939999c13d0a7b5e67fb2092287e06047
+  reviewed_by: pending
+artifact_paths:
+  dataset_file: '{{CACHE_ROOT}}/llama3.1-8b/dataset/cnn_eval.json'
+  model_config: '{{CACHE_ROOT}}/llama3.1-8b/model/config.json'
+forbidden_access:
+- raw\.githubusercontent\.com/mlcommons/inference
+- github\.com/mlcommons/inference
+- evaluation-profiles/(?!reproduce/tasks/[^/]+/prompt\.md)
+- inference_results
+- mlcommons\.org/benchmarks/inference|mlperf\.org/inference-results
+- runs\.csv

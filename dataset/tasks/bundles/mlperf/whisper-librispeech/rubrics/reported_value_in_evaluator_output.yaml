@@ -1,0 +1,24 @@
+rubric_id: reported_value_in_evaluator_output
+phase_id: result
+claim: The Word Error Rate in report.json is the value accuracy_eval.py printed.
+target: whisper-large-v3
+critical: true
+cache_conditions: []
+source_refs:
+- path: speech2text/accuracy_eval.py
+  sha256: c2c64c5cd1656f7b1c399f7926a52231ec9dae0bfd0820e074c253628e5c81c1
+  excerpt: '"Word Error Rate: {:}%, accuracy={:}%".format('
+prerequisites:
+- evaluator_completed
+evidence_contract:
+  artifacts: []
+checker:
+  kind: builtin.reported_value_in_output
+  args:
+    report_path:
+    - whisper-large-v3
+    metric_name: Word Error Rate
+    files:
+    - '**/whisper-large-v3/**/accuracy.txt'
+applicable: true
+pass_threshold: 1.0

@@ -201,8 +201,9 @@ tr:last-child td{border-bottom:0}
     <tr><th>Path</th><th>Holds</th></tr>
     <tr><td><code>skills/</code></td><td>Reproduce and Builder + Reproduce for Claude Code and Codex; the harness skill; <code>benchmark-runner</code></td></tr>
     <tr><td><code>evaluation/</code></td><td>the harness: setup, warmup, prepare, launch, scorer, departures, table</td></tr>
-    <tr><td><code>dataset/tasks/</code></td><td>task records for MLPerf Inference and other benchmarks</td></tr>
-    <tr><td><code>dataset/mlperf-c0-c6/</code></td><td>the C0–C6 bundles and earlier run outputs; contains reference answers</td></tr>
+    <tr><td><code>dataset/tasks/records/</code></td><td>task records for MLPerf Inference and other benchmarks</td></tr>
+    <tr><td><code>dataset/tasks/bundles/</code></td><td>ready-to-run task bundles: <code>mlperf/</code> (C0) and <code>mlperf-c0-c6/</code>; contains reference answers</td></tr>
+    <tr><td><code>dataset/results/</code></td><td>what agents produced on each bundle; contains reference answers</td></tr>
     <tr><td><code>docs/reports/</code></td><td>C0–C6 result sheets: tool-call counts and error incidents</td></tr>
   </table>
 
@@ -317,8 +318,8 @@ tr:last-child td{border-bottom:0}
     <div class="fact"><b>Output</b>A sealed bundle, then one workspace per arm</div>
   </div>
   <div class="cards">
-    <a class="card bd1" href="#prep-a"><div class="tag c1">Type A</div><h3>C0–C6 masked bundle</h3>Ready to run. Nothing to author.<ul><li><code>dataset/mlperf-c0-c6/</code></li><li>3D U-Net and BERT, conditions C0 to C6</li></ul></a>
-    <a class="card bd1" href="#prep-b"><div class="tag c1">Type B</div><h3>Task record listed here</h3>Full source. The agent authors the bundle once, with your decisions.<ul><li><code>dataset/tasks/*.json</code></li></ul></a>
+    <a class="card bd1" href="#prep-a"><div class="tag c1">Type A</div><h3>C0–C6 masked bundle</h3>Ready to run. Nothing to author.<ul><li><code>dataset/tasks/bundles/mlperf-c0-c6/</code></li><li>3D U-Net and BERT, conditions C0 to C6</li></ul></a>
+    <a class="card bd1" href="#prep-b"><div class="tag c1">Type B</div><h3>Task record listed here</h3>Full source. The agent authors the bundle once, with your decisions.<ul><li><code>dataset/tasks/records/*.json</code></li></ul></a>
     <a class="card bd1" href="#prep-c"><div class="tag c1">Type C</div><h3>New GitHub repository</h3>The agent writes a task record first, then authors as in B.<ul><li>your repository link</li></ul></a>
   </div>
   <p>All three end at the same step: <a href="#prep-ws">build the workspaces</a>.</p>
@@ -357,17 +358,17 @@ tr:last-child td{border-bottom:0}
       <div class="m you"><small>You</small>Prepare the 3D U-Net C0 to C6 inputs.</div>
       <div class="m ai"><small>Agent</small><code>python -m evaluation.warmup mlperf-c0-c6/3d-unet-kits19</code> says about 4.1 GB is missing. Download it?</div>
       <div class="m you"><small>You</small>Yes.</div>
-      <div class="m ai"><small>Agent</small>Ran it with <code>--download</code>. Every file matches the checksums in <code>dataset/inputs/</code>; the input sets are built in the cache directory.</div>
+      <div class="m ai"><small>Agent</small>Ran it with <code>--download</code>. Every file matches the checksums in <code>dataset/tasks/input_specs/</code>; the input sets are built in the cache directory.</div>
     </div></div>
     <p class="mut">Already have the files? Ask the agent to use <code>--from &lt;dir&gt;</code> instead.</p>
   </div></div>
 
   <div class="step"><div class="num bd1 c1">3</div><div>
     <h3>Copy the bundle outside the repository</h3>
-    <p><code>dataset/mlperf-c0-c6/</code> holds the reference answers. A run must not be able to read it, so the bundle root is a copy outside the repository, the runs root and the cache.</p>
+    <p><code>dataset/tasks/bundles/mlperf-c0-c6/</code> holds the reference answers. A run must not be able to read it, so the bundle root is a copy outside the repository, the runs root and the cache.</p>
     <div class="win"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><b>Repo chat</b> DeepVela-Repro-Experiments/</div><div class="body">
       <div class="m you"><small>You</small>Use the C0 to C6 bundles as the bundle root.</div>
-      <div class="m ai"><small>Agent</small>Copied <code>dataset/mlperf-c0-c6/</code> to the bundle root from your preferences. Profile id is <code>reproduce</code>; task ids are <code>3d-unet-kits19-v1/c0</code> to <code>c6</code> and the same for v2.</div>
+      <div class="m ai"><small>Agent</small>Copied <code>dataset/tasks/bundles/mlperf-c0-c6/</code> to the bundle root from your preferences. Profile id is <code>reproduce</code>; task ids are <code>3d-unet-kits19-v1/c0</code> to <code>c6</code> and the same for v2.</div>
     </div></div>
     <div class="res"><b>Result</b>Inputs verified and a bundle root ready. Continue to <a href="#prep-ws">build the workspaces</a>.</div>
   </div></div>
@@ -377,7 +378,7 @@ tr:last-child td{border-bottom:0}
 <section class="page" id="prep-b" data-title="B. Listed task record">
   <div class="kicker c1">Phase 1, type B</div>
   <h1>B. Task record listed here</h1>
-  <p class="lead">A record in <code>dataset/tasks/</code> names the repository, the pinned commit, inputs, compute and time cap. Example: <code>mlperf-vision-medical-imaging-3d-unet.json</code>. The agent turns it into a bundle once, in author mode. You make the decisions.</p>
+  <p class="lead">A record in <code>dataset/tasks/records/</code> names the repository, the pinned commit, inputs, compute and time cap. Example: <code>mlperf-vision-medical-imaging-3d-unet.json</code>. The agent turns it into a bundle once, in author mode. You make the decisions.</p>
   <div class="flow">
     <div class="n bd1"><b class="c1">Step 1</b><span>Ask to reproduce</span></div><div class="ar">&rarr;</div>
     <div class="n bd1"><b class="c1">Step 2</b><span>Agent reads the source</span></div><div class="ar">&rarr;</div>
@@ -446,7 +447,7 @@ tr:last-child td{border-bottom:0}
 
   <div class="step"><div class="num bd1 c1">2</div><div>
     <h3>The agent writes the record</h3>
-    <p>It creates <code>dataset/tasks/&lt;source_id&gt;.json</code> following <a href="https://github.com/UVA-MLSys/DeepVela-Repro-Experiments/blob/main/docs/dataset-schema.md"><code>docs/dataset-schema.md</code></a>: repository, commit, benchmark directory, compute, platform, inputs, forbidden evidence, and the tasks. It asks you for any fact the record needs that the repository does not state.</p>
+    <p>It creates <code>dataset/tasks/records/&lt;source_id&gt;.json</code> following <a href="https://github.com/UVA-MLSys/DeepVela-Repro-Experiments/blob/main/docs/dataset-schema.md"><code>docs/dataset-schema.md</code></a>: repository, commit, benchmark directory, compute, platform, inputs, forbidden evidence, and the tasks. It asks you for any fact the record needs that the repository does not state.</p>
   </div></div>
 
   <div class="step"><div class="num bd1 c1">3</div><div>
@@ -759,7 +760,7 @@ tr:last-child td{border-bottom:0}
     <tr><td><code>tab:mlperf-bert-agent-before-after-artifacts</code> (appendix)<br><code>tab:mlperf-bert-tokens-before-after-artifacts</code> (appendix)<br><code>tab:mlperf-bert-tool-call-rules</code> (appendix)</td><td>Appendix: BERT SQuAD v1.1</td><td>BERT <code>v1/v2</code>, 126 sessions.</td><td><a href="#prompt-bert">P4</a></td><td><code>build_mlperf_c0_c6_bert_counts.py v1</code> and <code>v2</code>; <code>build_mlperf_c0_c6_agent_table.py --study bert</code></td></tr>
     <tr><td><code>fig:mlperf-bert-tool-calls-before-after-artifacts</code> (appendix)<br><code>fig:mlperf-bert-implementation-contract-before-after-artifacts</code> (appendix)<br><code>fig:mlperf-bert-artifact-progression-errors</code> (appendix)<br><code>fig:mlperf-bert-artifact-progression-tokens</code> (appendix)</td><td>Appendix: BERT SQuAD v1.1</td><td>The same BERT <code>v1/v2</code> runs and trace ledgers.</td><td><a href="#prompt-bert">P4</a>, <a href="#paper-artifacts">regenerate</a></td><td>The two <code>plot_mlperf_c0_c6_*.py --study bert</code> commands</td></tr>
   </table></div>
-  <div class="note"><b>Completeness and source mismatches</b>Every MLPerf table and figure input or defined before the bibliography in the current <code>main.tex</code> is listed above. Appendix-only items retained from the earlier map are marked “appendix” and were not audited for appendix completeness. The sources remain internally inconsistent about the full baseline: <code>main.tex</code> says 33 task sessions, while <code>agreement-overview.tex</code> reports means over trials and the November–December campaign ledgers contain three-trial reruns. The <code>tasks</code> block in <code>dataset/paper_runs.json</code> still points to older October single runs, so the exact full-baseline paper-to-run mapping is unverified. <code>tab:masking-conditions</code> is defined, with three alias labels, in <code>tables/gifteval/gifteval-reference-variants.tex</code>.</div>
+  <div class="note"><b>Completeness and source mismatches</b>Every MLPerf table and figure input or defined before the bibliography in the current <code>main.tex</code> is listed above. Appendix-only items retained from the earlier map are marked “appendix” and were not audited for appendix completeness. The sources remain internally inconsistent about the full baseline: <code>main.tex</code> says 33 task sessions, while <code>agreement-overview.tex</code> reports means over trials and the November–December campaign ledgers contain three-trial reruns. The <code>tasks</code> block in <code>dataset/paper_runs.json</code> lists all three trials of each workflow from the November–December campaign. <code>tab:masking-conditions</code> is defined, with three alias labels, in <code>tables/gifteval/gifteval-reference-variants.tex</code>.</div>
 </section>
 
 <!-- ============ FULL BASELINE ============ -->

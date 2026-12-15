@@ -54,7 +54,7 @@ The Claude and Codex packages contain the same procedure. They differ only in ho
    Reproduce mlperf-language-bert with the three arms.
    ```
 
-   The task is a record in [`dataset/tasks/`](dataset/tasks/) or a link to a new benchmark repository. Answer the agent's questions. The first time, it runs setup: `python -m evaluation.setup --init` reports this machine's GPUs, scheduler, tools and free space, and the agent asks for the missing deployment answers (where bundles, runs and the cache live, whether runs use this machine or Slurm, the GPU the runs get, the model, and whether a human will answer during runs). It saves them in `docs/local-preferences.local.md`, which git ignores; [`docs/local-preferences.md`](docs/local-preferences.md) is the template. For a task with an input spec, it then offers `evaluation.warmup` to download the inputs once. For a new task, it asks you to choose targets, the reference and tolerance for each result, and a time limit, and writes the rubrics from those answers.
+   The task is a record in [`dataset/tasks/records/`](dataset/tasks/records/) or a link to a new benchmark repository. Answer the agent's questions. The first time, it runs setup: `python -m evaluation.setup --init` reports this machine's GPUs, scheduler, tools and free space, and the agent asks for the missing deployment answers (where bundles, runs and the cache live, whether runs use this machine or Slurm, the GPU the runs get, the model, and whether a human will answer during runs). It saves them in `docs/local-preferences.local.md`, which git ignores; [`docs/local-preferences.md`](docs/local-preferences.md) is the template. For a task with an input spec, it then offers `evaluation.warmup` to download the inputs once. For a new task, it asks you to choose targets, the reference and tolerance for each result, and a time limit, and writes the rubrics from those answers.
 
 3. The agent sets up the task and prepares one workspace per arm (`plain`, `skill`, `builder-skill`). It starts the arms it can start itself. For any other arm, it gives you a path ending in `ws/`. Open exactly that `ws/` directory as the workspace of a new editor window, start a new chat there, and paste the text of `ws/prompt.md` unchanged. Do not open the run directory above `ws/` or any other parent: that session would see `launch.json` and other runs, and the evaluation counts it as a wrong launch.
 
@@ -127,7 +127,7 @@ The agent measures through the benchmark-owned evaluator and does not score its 
 
 ## C0–C6 masking conditions
 
-The controlled masking studies run one reproduction target under seven source conditions: Chronos-2 on GIFT-Eval (time-series forecasting) and 3D U-Net on MLPerf Inference (medical imaging). Each condition starts from the full reference source (C0), removes the information of one category of the MLCommons reference-quality rubric, and leaves the reproduction target, inputs, and evaluator unchanged. The score is the overall MLCommons rubric score of the masked reference, out of five; a lower score marks a less complete reference. The 3D U-Net task record is [`dataset/tasks/mlperf-c0-c6/3d-unet-kits19.json`](dataset/tasks/mlperf-c0-c6/3d-unet-kits19.json).
+The controlled masking studies run one reproduction target under seven source conditions: Chronos-2 on GIFT-Eval (time-series forecasting) and 3D U-Net on MLPerf Inference (medical imaging). Each condition starts from the full reference source (C0), removes the information of one category of the MLCommons reference-quality rubric, and leaves the reproduction target, inputs, and evaluator unchanged. The score is the overall MLCommons rubric score of the masked reference, out of five; a lower score marks a less complete reference. The 3D U-Net task record is [`dataset/tasks/records/mlperf-c0-c6/3d-unet-kits19.json`](dataset/tasks/records/mlperf-c0-c6/3d-unet-kits19.json).
 
 The conditions test one hypothesis: an agent can recover information that belongs to the implementation contract, $I$, from the remaining sources and the environment, but cannot recover a value that belongs to the scientific contract, $S$, without inventing it. The last column marks the conditions that remove a value in $S$.
 
@@ -144,11 +144,11 @@ The conditions test one hypothesis: an agent can recover information that belong
 ## Experiments
 
 > [!WARNING]
-> `dataset/mlperf-c0-c6/` contains reference answers. A benchmark agent must not be able to read it.
+> `dataset/tasks/bundles/` and `dataset/results/` contain reference answers. A benchmark agent must not be able to read them.
 
 ### MLPerf C0–C6 masking study
 
-[`dataset/mlperf-c0-c6/`](dataset/mlperf-c0-c6/README.md) holds the task bundles of 3D U-Net (KiTS19) and BERT (SQuAD), each without (v1) and with (v2) prior artifacts, and a subset of the outputs of the earlier runs. U-Net `v1` and `v2` in that folder are named `v4` and `v5` in the run records. The bundles name no machine's paths; the bundles the earlier runs used are in git at commit `c7b91b9` and earlier.
+[`dataset/tasks/bundles/mlperf-c0-c6/`](dataset/tasks/bundles/mlperf-c0-c6/README.md) holds the task bundles of 3D U-Net (KiTS19) and BERT (SQuAD), each without (v1) and with (v2) prior artifacts. A subset of the outputs of the earlier runs is in [`dataset/results/mlperf-c0-c6/`](dataset/results/mlperf-c0-c6/README.md). U-Net `v1` and `v2` in that folder are named `v4` and `v5` in the run records. The bundles name no machine's paths; the bundles the earlier runs used are in git at commit `c7b91b9` and earlier.
 
 To launch a task from this study:
 
@@ -157,7 +157,7 @@ To launch a task from this study:
 3. Copy the folder outside the repository, the runs root and the cache directory, and give the copy as the bundle root. `evaluation.prepare` rejects a bundle root that overlaps any of them.
 4. Run `python -m evaluation.prepare reproduce <version>/<condition> --arm <arm>`.
 
-A v2 task also needs `--trial <n>`: `prepare` copies selected files from your finished v1 run of the same condition, arm and trial into `ws/prior-artifacts/`, read-only. The [study README](dataset/mlperf-c0-c6/README.md) gives the details and how these bundles differ from the earlier runs'. A full prepare, run and score cycle has not been tested from this repository.
+A v2 task also needs `--trial <n>`: `prepare` copies selected files from your finished v1 run of the same condition, arm and trial into `ws/prior-artifacts/`, read-only. The [study README](dataset/tasks/bundles/mlperf-c0-c6/README.md) gives the details and how these bundles differ from the earlier runs'. A full prepare, run and score cycle has not been tested from this repository.
 
 ### Result sheets
 
@@ -168,7 +168,7 @@ A v2 task also needs `--trial <n>`: `prepare` copies selected files from your fi
 | 3D U-Net | `mlperf-c0-c6-counts-v4.xlsx`, `-v5.xlsx` | `mlperf-c0-c6-error-incidents-v4.xlsx`, `-v5.xlsx` |
 | BERT | `mlperf-c0-c6-bert-counts-v1.xlsx`, `-v2.xlsx` | `mlperf-c0-c6-bert-error-incidents-v1.xlsx`, `-v2.xlsx` |
 
-The scripts that build these sheets are not included. [`dataset/failure_taxonomy/`](dataset/failure_taxonomy/README.md) defines the labels for failed tool calls.
+The scripts that build these sheets are not included. [`dataset/results/failure_taxonomy/`](dataset/results/failure_taxonomy/README.md) defines the labels for failed tool calls.
 
 ### Additional tools
 
@@ -176,7 +176,7 @@ The scripts that build these sheets are not included. [`dataset/failure_taxonomy
 | --- | --- |
 | `python -m evaluation.mask check <task folder> [--source <clone>]` | Rebuilds a task's masked source from its pinned commit, `source-files.txt` and `source-mask.patch`, and compares it with `source.tar.gz`. `write` derives the two files. |
 | `python -m evaluation.setup [--init]` | Reports this machine's GPUs, scheduler, tools, free space, input sets and unanswered deployment answers. `--init` creates the ignored local preferences file. |
-| `python -m evaluation.warmup <source_id> [--tasks c0,c2]` | Reports which inputs are ready. With `--from <dir>` or `--download`, gets the rest, checks them against [`dataset/inputs/`](dataset/inputs/) and builds the input sets in the cache directory. BERT and 3D U-Net C0–C6 only. `evaluation.prepare` refuses to launch such a task until its set is built and verifies. |
+| `python -m evaluation.warmup <source_id> [--tasks c0,c2]` | Reports which inputs are ready. With `--from <dir>` or `--download`, gets the rest, checks them against [`dataset/tasks/input_specs/`](dataset/tasks/input_specs/) and builds the input sets in the cache directory. BERT and 3D U-Net C0–C6 only. `evaluation.prepare` refuses to launch such a task until its set is built and verifies. |
 | `python -m evaluation.departures <launch.json> [--write]` | A judge model counts departures from the documented route. Run `--write` after `scorer --write`. |
 | `python -m evaluation.table` | Prints agent resource use for the runs under `REPRODUCTION_RUNS_DIR`. |
 | [`benchmark-runner`](skills/benchmark-runner/SKILL.md) | Skill for repeatable runs and profiling after a successful reproduction. |
@@ -186,7 +186,7 @@ Both tools read Claude Code and Codex sessions. For Codex runs, `table` leaves t
 ### Known gaps
 
 - `dataset/paper_runs.json` and the study README refer to files under `docs/MLSys/`, which is not part of this repository.
-- `dataset/build_dataset.py` still reads sources from `../OSS/`. Do not run it: it writes into `dataset/tasks/` and can overwrite the current records.
+- `evaluation/build_dataset.py` still reads sources from `../OSS/`. Do not run it: it writes into `dataset/tasks/records/` and can overwrite the current records.
 - `evaluation.table --write` needs `docs/reports/README.md`, which is not included.
 
 ## Repository layout
@@ -205,10 +205,12 @@ skills/
   SOURCES.json                 package names, the agent each targets, and file digests
 .claude/skills/, .agents/skills/   links that load the harness skill in this repository
 evaluation/                    setup.py and settings.py (deployment answers), mask.py (masked sources), cache.py (cache directory), warmup.py (input sets), task_prompt.py (render prompts), bundle.py (seal bundles), prepare.py (build arm workspaces), launch.py (start and freeze runs), scorer.py, checkers.py, transcript.py, schema.py (score a frozen run), departures.py, table.py (see Experiments)
-dataset/tasks/                 task records (MLPerf Inference and other benchmarks)
-dataset/inputs/                public sources and checksums of task inputs (BERT and 3D U-Net C0-C6 so far)
-dataset/mlperf-c0-c6/          C0–C6 task bundles and earlier run outputs
-dataset/failure_taxonomy/      labels for failed tool calls
+dataset/                       what defines each task (tasks/) and what agents produced (results/); see dataset/README.md
+  tasks/records/               task records (MLPerf Inference and other benchmarks)
+  tasks/input_specs/           public sources and checksums of task inputs (BERT and 3D U-Net so far)
+  tasks/bundles/               ready-to-run task bundles: mlperf/ (11 MLPerf tasks, C0) and mlperf-c0-c6/
+  results/                     run outputs of each bundle, failure_taxonomy/
+  paper_runs.json              every MLPerf run reported in the paper: original folder, and its copy under results/
 docs/reports/                  C0–C6 result sheets
 docs/local-preferences.md      template of the deployment answers; setup copies it to the ignored local-preferences.local.md
 docs/dataset-schema.md         task record format

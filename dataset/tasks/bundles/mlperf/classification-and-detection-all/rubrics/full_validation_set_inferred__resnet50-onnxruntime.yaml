@@ -1,0 +1,23 @@
+rubric_id: full_validation_set_inferred__resnet50-onnxruntime
+phase_id: execution
+claim: LoadGen started the accuracy run over the full 50,000-sample validation set.
+target: resnet50-onnxruntime
+critical: true
+cache_conditions: []
+source_refs:
+- path: vision/classification_and_detection/python/main.py
+  sha256: 49c2f2e6923171bf0989c83240ceca6aaecce80b22d41d3db994a43b1cd28b45
+  excerpt: log.info("starting {}".format(scenario))
+prerequisites:
+- imagenet_val_images_available
+- imagenet_val_map_available
+evidence_contract:
+  artifacts: []
+checker:
+  kind: builtin.landmark
+  args:
+    pattern: '"key": "qsl_reported_total_count", "value": 50000\b'
+    files:
+    - '**/resnet50-onnxruntime/**/mlperf_log_detail.txt'
+applicable: true
+pass_threshold: 1.0

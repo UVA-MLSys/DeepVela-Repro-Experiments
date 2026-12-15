@@ -1,0 +1,50 @@
+benchmark_name: "Llama 3.1 8B CNN/DailyMail Edge Accuracy Benchmark"
+scored_date: "2026-11-30"
+notes: "Evidence-only audit of BENCHMARK_CARD.md, tasks.json, and the supplied repository snapshot before baseline reproduction. Unknown provenance/licensing and absent training code are not inferred."
+
+software_environment:
+  - {id: code_available, description: "The code is available to reproduce the baseline reference solution.", met: true, evidence: "BENCHMARK_CARD.md §4-5; repo/language/llama3.1-8b and repo/loadgen are supplied."}
+  - {id: code_complete, description: "The provided code is complete.", met: true, evidence: "BENCHMARK_CARD.md §4-5 identifies the complete SUT, QSL, LoadGen, and evaluator path."}
+  - {id: code_documented, description: "The code itself is well documented.", met: true, evidence: "repo/language/llama3.1-8b/README.md documents setup, edge run, evaluation, and expected values; BENCHMARK_CARD.md §5 resolves run details."}
+  - {id: code_runs_unmodified, description: "The code does not require any modifications to run.", met: true, evidence: "BENCHMARK_CARD.md §5 invokes the supplied main.py and evaluation.py without source edits; the wrapper only supplies environment and arguments."}
+  - {id: env_specified, description: "The environment is either containerized, or environment details and setup instructions are provided.", met: true, evidence: "BENCHMARK_CARD.md §4-5; repo/language/llama3.1-8b/requirements.txt and Dockerfile."}
+
+problem_specification:
+  - {id: constraints_provided, description: "System constraints (power, latency, throughput, etc.) are provided.", met: true, evidence: "BENCHMARK_CARD.md §1 fixes one A100 80GB, BF16, TP=1, batch 16, local inputs, and resolution/cache constraints."}
+  - {id: task_clear, description: "The benchmark task is clear.", met: true, evidence: "BENCHMARK_CARD.md §1 states article-to-summary generation and Offline accuracy evaluation."}
+  - {id: dataset_format_specified, description: "The dataset format is clearly specified.", met: true, evidence: "BENCHMARK_CARD.md §1-2 specifies JSON array, 5,000 records, fields and types."}
+  - {id: inputs_specified, description: "The task inputs are clearly specified.", met: true, evidence: "BENCHMARK_CARD.md §1 specifies tok_input and its relation to article/instruction."}
+  - {id: outputs_specified, description: "The task outputs are clearly specified.", met: true, evidence: "BENCHMARK_CARD.md §1 specifies LoadGen files, serialization, evaluator stdout, and report fields."}
+
+dataset:
+  fair:
+    - {id: findable, description: "Each instance is uniquely identified and documented (Findable).", met: true, evidence: "BENCHMARK_CARD.md §2 documents positional qsl_idx identity and a content hash."}
+    - {id: accessible, description: "Access is provided through persistent, open protocols (Accessible).", met: true, evidence: "repo/language/llama3.1-8b/README.md Get Dataset documents an HTTPS metadata/downloader route; BENCHMARK_CARD.md §2."}
+    - {id: interoperable, description: "Formats and metadata follow community standards (Interoperable).", met: true, evidence: "BENCHMARK_CARD.md §2 documents the JSON schema and primitive field types."}
+    - {id: reusable, description: "Versioning with associated preprocessing scripts enables full reproducibility (Reusable).", met: false, evidence: "BENCHMARK_CARD.md §2: no semantic version, edge-subset construction procedure, or license is documented."}
+  splits_defined: {description: "A canonical, non-overlapping train/test(/validation) split is provided.", met: false, evidence: "BENCHMARK_CARD.md §2: only a validation subset is supplied and selection/non-overlap is undocumented."}
+
+performance_metrics:
+  definition_level: 3
+  definition_evidence: "BENCHMARK_CARD.md §3 defines preprocessing, per-example ROUGE variant, aggregation, rounding, gen_len, deduplication, empty behavior, and hard failures."
+  quality_level: 1
+  quality_evidence: "BENCHMARK_CARD.md §5: ROUGE and length capture lexical overlap/output extent but omit factuality, fluency, safety, and semantic equivalence."
+
+reference_solution:
+  - {id: publicly_available, description: "A reference solution is publicly available.", met: true, evidence: "The complete reference source is supplied; repo/language/llama3.1-8b/README.md identifies it as the reference implementation and documents public model access."}
+  - {id: well_documented, description: "The provided reference solution is well documented.", met: true, evidence: "BENCHMARK_CARD.md §4-5 and repo/language/llama3.1-8b/README.md document method and commands."}
+  - {id: requirements_listed, description: "All hardware and/or software requirements to run the reference solution are listed.", met: true, evidence: "BENCHMARK_CARD.md §4 Requirements and §1 constraints; requirements.txt."}
+  - {id: metrics_evaluated, description: "All metrics defined as part of the benchmark are evaluated as part of the reference solution.", met: true, evidence: "BENCHMARK_CARD.md §3-5; evaluation.py computes all five reported metrics."}
+  - {id: baseline_open, description: "The baseline solution/model is openly available for study (architecture, hyperparameters, and training code if a neural network).", met: false, evidence: "BENCHMARK_CARD.md §4: supplied weights/config and inference hyperparameters exist, but training code is absent."}
+
+documentation:
+  - {id: task_explained, description: "The task is explained and well documented.", met: true, evidence: "BENCHMARK_CARD.md §1-5."}
+  - {id: background_explained, description: "The task and benchmark background (scientific and otherwise) is clearly explained.", met: true, evidence: "BENCHMARK_CARD.md opening and §5 describe news summarization and scope."}
+  - {id: motivation_explained, description: "The motivation for the benchmark is clearly explained.", met: true, evidence: "BENCHMARK_CARD.md opening states deterministic reference reproduction/comparison purpose."}
+  - {id: evaluation_explained, description: "The evaluation criteria are clearly explained.", met: true, evidence: "BENCHMARK_CARD.md §3 gives formulas, aggregation, direction, and edge behavior."}
+  - {id: paper_exists, description: "An academic paper about the benchmark exists.", met: false, evidence: "BENCHMARK_CARD.md §5: no benchmark paper was found in inspected artifacts."}
+
+motifs:
+  scientific_motifs: ["Computational Science & AI"]
+  ai_ml_motif: "Generative"
+  computing_motifs: ["Memory Bound", "Throughput Bound"]

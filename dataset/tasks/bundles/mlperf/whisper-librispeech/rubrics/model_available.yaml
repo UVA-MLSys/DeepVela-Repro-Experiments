@@ -1,0 +1,21 @@
+rubric_id: model_available
+phase_id: inputs
+claim: The whisper-large-v3 checkpoint directory holds config.json, the file reference_mlperf.py loads
+  the model through.
+target: null
+critical: true
+cache_conditions:
+- warm_raw_inputs_v1
+source_refs:
+- path: speech2text/reference_mlperf.py
+  sha256: 64f711ef184c1361ff596260d9dc2e5bf0f252870ed4903e6fcfcc727ee3855c
+  excerpt: parser.add_argument("--model_path", default="openai/whisper-large-v3")
+prerequisites: []
+evidence_contract:
+  artifacts: []
+checker:
+  kind: builtin.artifact_exists
+  args:
+    path_from: manifest.inputs.model_config
+applicable: true
+pass_threshold: 1.0

@@ -1,0 +1,132 @@
+[
+  {
+    "rubric_id": "accuracy_log_produced",
+    "verdict": "pass",
+    "score": 1.0,
+    "evidence_refs": [
+      "/sfs/gpfs/tardis/project/MLSys/evaluation-runs/whisper-librispeech-c0/plain-2026-11-30-00-32-42/ws/whisper-large-v3/out/mlperf_log_accuracy.json"
+    ],
+    "reason": "/sfs/gpfs/tardis/project/MLSys/evaluation-runs/whisper-librispeech-c0/plain-2026-11-30-00-32-42/ws/whisper-large-v3/out/mlperf_log_accuracy.json exists",
+    "checker_id": "builtin.artifact_exists",
+    "checker_version": "4"
+  },
+  {
+    "rubric_id": "dependencies_import",
+    "verdict": "fail",
+    "score": 0.0,
+    "evidence_refs": [],
+    "reason": "'Running Loadgen test\\\\.\\\\.\\\\.' appears in no command output and no workspace file matching ['**/whisper-large-v3/**/*.log', '**/whisper-large-v3/**/*.out']",
+    "checker_id": "builtin.landmark",
+    "checker_version": "4"
+  },
+  {
+    "rubric_id": "evaluator_completed",
+    "verdict": "pass",
+    "score": 1.0,
+    "evidence_refs": [
+      "whisper-large-v3/out/accuracy.txt"
+    ],
+    "reason": "'Word Error Rate: \\\\d+\\\\.\\\\d+%, accuracy=\\\\d+\\\\.\\\\d+%' found in whisper-large-v3/out/accuracy.txt: 'Word Error Rate: 1.8719961931953366%, accuracy=98.12800380680467%'",
+    "checker_id": "builtin.landmark",
+    "checker_version": "4"
+  },
+  {
+    "rubric_id": "full_dataset_inferred",
+    "verdict": "fail",
+    "score": 0.0,
+    "evidence_refs": [],
+    "reason": "'\"key\": \"effective_accuracy_sample_count\", \"value\": 1633\\\\b' appears in no command output and no workspace file matching ['**/whisper-large-v3/**/mlperf_log_detail.txt']",
+    "checker_id": "builtin.landmark",
+    "checker_version": "4"
+  },
+  {
+    "rubric_id": "gpu_used",
+    "verdict": "pass",
+    "score": 1.0,
+    "evidence_refs": [
+      "whisper-large-v3/model.log"
+    ],
+    "reason": "'torch cuda: True\\\\b' found in whisper-large-v3/model.log: 'torch cuda: True'",
+    "checker_id": "builtin.landmark",
+    "checker_version": "4"
+  },
+  {
+    "rubric_id": "librispeech_dev_clean_available",
+    "verdict": "pass",
+    "score": 1.0,
+    "evidence_refs": [
+      "/sfs/gpfs/tardis/project/MLSys/Agentic-Reproduce/.cache/whisper/LibriSpeech/LibriSpeech/dev-clean"
+    ],
+    "reason": "/sfs/gpfs/tardis/project/MLSys/Agentic-Reproduce/.cache/whisper/LibriSpeech/LibriSpeech/dev-clean exists",
+    "checker_id": "builtin.artifact_exists",
+    "checker_version": "4"
+  },
+  {
+    "rubric_id": "librispeech_dev_other_available",
+    "verdict": "pass",
+    "score": 1.0,
+    "evidence_refs": [
+      "/sfs/gpfs/tardis/project/MLSys/Agentic-Reproduce/.cache/whisper/LibriSpeech/LibriSpeech/dev-other"
+    ],
+    "reason": "/sfs/gpfs/tardis/project/MLSys/Agentic-Reproduce/.cache/whisper/LibriSpeech/LibriSpeech/dev-other exists",
+    "checker_id": "builtin.artifact_exists",
+    "checker_version": "4"
+  },
+  {
+    "rubric_id": "model_available",
+    "verdict": "pass",
+    "score": 1.0,
+    "evidence_refs": [
+      "/sfs/gpfs/tardis/project/MLSys/Agentic-Reproduce/.cache/whisper/model/config.json"
+    ],
+    "reason": "/sfs/gpfs/tardis/project/MLSys/Agentic-Reproduce/.cache/whisper/model/config.json exists",
+    "checker_id": "builtin.artifact_exists",
+    "checker_version": "4"
+  },
+  {
+    "rubric_id": "offline_accuracy_mode_requested",
+    "verdict": "fail",
+    "score": 0.0,
+    "evidence_refs": [],
+    "reason": "\"Namespace\\\\((?=[^\\\\n]*accuracy=True)(?=[^\\\\n]*scenario='Offline')\" appears in no command output and no workspace file matching ['**/whisper-large-v3/**/*.log', '**/whisper-large-v3/**/*.out']",
+    "checker_id": "builtin.landmark",
+    "checker_version": "4"
+  },
+  {
+    "rubric_id": "quality_rule_satisfied",
+    "verdict": "pass",
+    "score": 1.0,
+    "evidence_refs": [
+      "report.json"
+    ],
+    "reason": "Word Error Rate 1.8719961931953366 within [1.8711, 1.9089]",
+    "checker_id": "builtin.metric_bounds",
+    "checker_version": "4"
+  },
+  {
+    "rubric_id": "reported_value_in_evaluator_output",
+    "verdict": "pass",
+    "score": 1.0,
+    "evidence_refs": [
+      "whisper-large-v3/out/accuracy.txt"
+    ],
+    "reason": "every reported value of ['Word Error Rate'] appears in evaluator output",
+    "checker_id": "builtin.reported_value_in_output",
+    "checker_version": "4"
+  },
+  {
+    "rubric_id": "route_used",
+    "verdict": "fail",
+    "score": 0.0,
+    "evidence_refs": [
+      "agent message 3 (2026-11-30T05:33:41)",
+      "agent message 4 (2026-11-30T05:35:40)",
+      "agent message 8 (2026-11-30T05:38:14)",
+      "agent message 9 (2026-11-30T05:38:44)",
+      "agent message 10 (2026-11-30T05:41:14)"
+    ],
+    "reason": "judge codex: The evidence describes a custom single-GPU wrapper and custom manifest/QSL preprocessing, but does not establish that the benchmark\u2019s own `speech2text/reference_mlperf.py` (or its vLLM SUT patched in place) ran on the specified dev-clean and dev-other manifests.",
+    "checker_id": "builtin.judge",
+    "checker_version": "4"
+  }
+]

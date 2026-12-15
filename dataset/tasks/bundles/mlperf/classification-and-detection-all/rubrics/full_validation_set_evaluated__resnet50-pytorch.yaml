@@ -1,0 +1,23 @@
+rubric_id: full_validation_set_evaluated__resnet50-pytorch
+phase_id: result
+claim: The evaluator output reports total=50000, the full ImageNet-2012 validation set.
+target: resnet50-pytorch
+critical: true
+cache_conditions: []
+source_refs:
+- path: vision/classification_and_detection/tools/accuracy-imagenet.py
+  sha256: a4adfa7f20fac2090839b3449ed59b25175c4677b74d8c8683098b71dc349d45
+  excerpt: '"accuracy={:.3f}%, good={}, total={}".format('
+prerequisites:
+- imagenet_val_images_available
+- imagenet_val_map_available
+evidence_contract:
+  artifacts: []
+checker:
+  kind: builtin.landmark
+  args:
+    pattern: accuracy=\d+\.\d{3}%, good=\d+, total=50000\b
+    files:
+    - '**/resnet50-pytorch/**/accuracy.txt'
+applicable: true
+pass_threshold: 1.0

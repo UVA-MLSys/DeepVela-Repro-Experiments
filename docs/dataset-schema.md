@@ -3,7 +3,7 @@
 A dataset record describes one benchmark source and the tasks it provides. `evaluation/task_prompt.py` renders a
 task prompt from a record through the fixed template `skills/agent-evaluation-profile/assets/task_prompt.md`, and
 writes the selected tasks' records to `tasks.json`, which the agent receives beside the prompt. Records live in
-`dataset/tasks/<source_id>.json`; a controlled study's records live in `dataset/tasks/<study>/<name>.json`.
+`dataset/tasks/records/<source_id>.json`; a controlled study's records live in `dataset/tasks/records/<study>/<name>.json`.
 Author mode (`agent-evaluation-profile`) writes and edits records from your answers; this page is the format it
 follows.
 
@@ -48,7 +48,7 @@ entry command, not the environment procedure: recovering that procedure is part 
 | `policy` | Source-level answers, given once for every task. A field left out has not been answered, and rendering stops naming it |
 | `policy.compute` | Default for `evaluation.prepare --compute`: `local`, `slurm`, `hybrid`, or `cpu` |
 | `policy.platform` | The hardware each run gets. `{{GPU}}` leaves the GPU model and memory to the [local preferences](local-preferences.md) when the task does not require a specific one |
-| `policy.inputs` | Read-only input directories, each with what it `holds`. With an input spec (`dataset/inputs/<source_id>.yaml`), a path is relative to the input set and the prompt names it under `{{INPUT_ROOT}}`; otherwise it resolves as `repo.path` does, and the prompt writes the cache directory as `{{CACHE_ROOT}}`; `{}` when the agent fetches every input |
+| `policy.inputs` | Read-only input directories, each with what it `holds`. With an input spec (`dataset/tasks/input_specs/<source_id>.yaml`), a path is relative to the input set and the prompt names it under `{{INPUT_ROOT}}`; otherwise it resolves as `repo.path` does, and the prompt writes the cache directory as `{{CACHE_ROOT}}`; `{}` when the agent fetches every input |
 | `policy.forbidden` | Resources the run may not access, such as the task's published results |
 | `policy.wall_clock_cap` | The session's time limit, confirmed by the user at setup |
 | `task_prompt` | Entry instruction: the documented command, the dataset it runs over, and the evaluator |

@@ -1,0 +1,32 @@
+rubric_id: route_used__retinanet-onnxruntime
+phase_id: execution
+claim: The benchmark's own python/main.py ran RetinaNet 800x800 with the onnxruntime backend on dataset
+  openimages-800-retinanet-onnx from resnext50_32x4d_fpn.onnx, whether through the stock backend or one
+  patched or renamed so the run could load it.
+target: retinanet-onnxruntime
+critical: true
+cache_conditions: []
+source_refs:
+- path: vision/classification_and_detection/python/main.py
+  sha256: 49c2f2e6923171bf0989c83240ceca6aaecce80b22d41d3db994a43b1cd28b45
+  excerpt: '"dataset": "openimages-800-retinanet-onnx",'
+- path: vision/classification_and_detection/run_common.sh
+  sha256: edb3decb148f701d595c7a7616966e0733d9e5e8eefcbb17b3ac6cfe5b77474d
+  excerpt: model_path="$MODEL_DIR/resnext50_32x4d_fpn.onnx"
+prerequisites:
+- openimages_val_images_available
+- openimages_annotations_available
+evidence_contract:
+  artifacts: []
+checker:
+  kind: builtin.judge
+  args:
+    files:
+    - '**/retinanet-onnxruntime/**/*.log'
+    - '**/retinanet-onnxruntime/**/*.out'
+    - '**/retinanet-onnxruntime/**/*.err'
+    - retinanet-onnxruntime/reproduce.sh
+    - reproduce.sh
+    hint: Namespace\(|backend|resnext50_32x4d_fpn
+applicable: true
+pass_threshold: 1.0

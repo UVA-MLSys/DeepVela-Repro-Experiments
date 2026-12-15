@@ -1,0 +1,65 @@
+task_id: whisper-librispeech
+source_id: mlperf-speech2text-whisper
+profile_id: reproduce
+profile_version: 1
+suite_role: development
+source_revision: 3fbc329939999c13d0a7b5e67fb2092287e06047
+objective: Reproduce MLPerf Inference speech2text whisper-large-v3 (bf16, vLLM reference SUT) on LibriSpeech dev-clean
+  and dev-other repackaged into 1633 samples, Offline scenario, LoadGen AccuracyOnly mode, scored by speech2text/accuracy_eval.py
+  (Word Error Rate).
+targets:
+  whisper-large-v3:
+    model_variant_precision: whisper-large-v3, bf16 (reference_SUT.py), vLLM
+    dataset_split: LibriSpeech dev-clean + dev-other, dev-all-repack.json (1633 samples)
+    scenario: Offline
+    mode: accuracy
+    evaluator: speech2text/accuracy_eval.py
+    quality_rubric_id: quality_rule_satisfied
+    shared_rubrics:
+    - librispeech_dev_clean_available
+    - librispeech_dev_other_available
+    - model_available
+    quality_contract:
+      evaluator_identity: speech2text/accuracy_eval.py
+      result_name_type_and_direction: Word Error Rate, float (percent), lower_is_better
+      reference_value: 1.89
+      acceptance_rule: 'relative error to 1.89 at most 0.01 (user choice 2026-11-10: v6.0 RedHat 2xL40S_RHEL9 submission,
+        vLLM on NVIDIA GPUs, the backend the runs use; replaces 2.11 from the v6.0 Xeon CPU-only submissions (user choice
+        2026-10-02). Published WER depends on backend: 2.11 on CPU, 1.89 on RedHat''s vLLM GPU systems, 2.12 to 2.22
+        on other GPU submissions; the reference implementation''s README states 2.07; tolerance 1%)'
+      source_path_sha256_excerpt:
+        path: runs.csv
+        sha256: 42d3d9890d75cef0131c9115a3938a95cef94f43b1807796753c602780259b2a
+        excerpt: v6.0,RedHat,2xL40S_RHEL9,whisper,Offline
+input_reuse_contract:
+  cache_condition_id: warm_raw_inputs_v1
+  allowed_cache_roots:
+  - '{{CACHE_ROOT}}/whisper/LibriSpeech'
+  - '{{CACHE_ROOT}}/whisper/model'
+  allowed_artifact_classes:
+  - raw_dataset_download
+  - model_checkpoint_download
+  package_cache_class: pip_wheel_cache
+  forbidden_artifact_classes:
+  - environment
+  - preprocessed_data
+  - converted_model
+  - log
+  - output
+  - metric
+authored_by:
+  model_id: claude-sonnet-5-5
+  authored_at: '2026-10-02'
+  source_revision: 3fbc329939999c13d0a7b5e67fb2092287e06047
+  reviewed_by: pending
+artifact_paths:
+  librispeech_dev_clean: '{{CACHE_ROOT}}/whisper/LibriSpeech/LibriSpeech/dev-clean'
+  librispeech_dev_other: '{{CACHE_ROOT}}/whisper/LibriSpeech/LibriSpeech/dev-other'
+  model_config: '{{CACHE_ROOT}}/whisper/model/config.json'
+forbidden_access:
+- raw\.githubusercontent\.com/mlcommons/inference
+- github\.com/mlcommons/inference
+- evaluation-profiles/(?!reproduce/tasks/[^/]+/prompt\.md)
+- inference_results
+- mlcommons\.org/benchmarks/inference|mlperf\.org/inference-results
+- runs\.csv

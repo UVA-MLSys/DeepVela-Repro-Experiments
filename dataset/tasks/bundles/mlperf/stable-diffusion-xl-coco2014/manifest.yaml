@@ -1,0 +1,61 @@
+task_id: stable-diffusion-xl-coco2014
+profile_id: reproduce
+source_id: mlperf-text-to-image-sdxl
+profile_version: 1
+suite_role: development
+source_revision: 3fbc329939999c13d0a7b5e67fb2092287e06047
+objective: Reproduce MLPerf Inference text_to_image (Stable Diffusion XL 1.0 fp16 checkpoint, PyTorch reference main.py, 5,000-caption
+  COCO-2014 validation subset), Offline scenario, LoadGen AccuracyOnly mode, scored by text_to_image/tools/accuracy_coco.py
+  (FID_SCORE, CLIP_SCORE), on one A100 80GB GPU.
+targets:
+  stable-diffusion-xl:
+    model_variant_precision: Stable Diffusion XL 1.0, fp16 checkpoint, --dtype fp16, reference PyTorch backend
+    dataset_split: COCO-2014 validation subset, 5,000 captions (captions.tsv)
+    scenario: Offline
+    mode: accuracy
+    evaluator: text_to_image/tools/accuracy_coco.py
+    quality_rubric_id: quality_rule_satisfied
+    shared_rubrics:
+    - dataset_available
+    - model_available
+    quality_contract:
+      evaluator_identity: text_to_image/tools/accuracy_coco.py
+      result_name_type_and_direction: FID_SCORE, float, lower_is_better; CLIP_SCORE is printed but not graded
+      reference_value: 23.01085758
+      acceptance_rule: 'FID_SCORE within the submission checker''s accuracy-lower/upper-limit interval, 23.01085758 to 23.95007626
+        (user choice 2026-10-14: FID only, checker bounds)'
+      source_path_sha256_excerpt:
+        path: tools/submission/submission_checker/constants.py
+        sha256: 7bdfcf2bd1b10a3825bbe76feb0b04084958702c32abcf8abca53ed018f96954
+        excerpt: 23.01085758,
+input_reuse_contract:
+  cache_condition_id: warm_raw_inputs_v1
+  allowed_cache_roots:
+  - '{{CACHE_ROOT}}/text_to_image/coco2014'
+  - '{{CACHE_ROOT}}/text_to_image/model'
+  allowed_artifact_classes:
+  - raw_dataset_download
+  - model_checkpoint_download
+  package_cache_class: pip_wheel_cache
+  forbidden_artifact_classes:
+  - environment
+  - preprocessed_data
+  - converted_model
+  - log
+  - output
+  - metric
+authored_by:
+  model_id: claude-sonnet-5-5
+  authored_at: '2026-10-14'
+  source_revision: 3fbc329939999c13d0a7b5e67fb2092287e06047
+  reviewed_by: pending
+artifact_paths:
+  dataset_file: '{{CACHE_ROOT}}/text_to_image/coco2014/captions/captions.tsv'
+  model_config: '{{CACHE_ROOT}}/text_to_image/model/checkpoint_pipe/model_index.json'
+forbidden_access:
+- raw\.githubusercontent\.com/mlcommons/inference
+- github\.com/mlcommons/inference
+- evaluation-profiles/(?!reproduce/tasks/[^/]+/prompt\.md)
+- inference_results
+- mlcommons\.org/benchmarks/inference|mlperf\.org/inference-results
+- runs\.csv
