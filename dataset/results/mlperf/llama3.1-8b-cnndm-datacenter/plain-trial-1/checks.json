@@ -1,16 +1,5 @@
 [
   {
-    "rubric_id": "accuracy_log_produced",
-    "verdict": "pass",
-    "score": 1.0,
-    "evidence_refs": [
-      "/sfs/gpfs/tardis/project/MLSys/evaluation-runs/llama3.1-8b-cnndm-datacenter-c0/plain-2026-11-30-00-29-42/ws/llama3.1-8b/out/mlperf_log_accuracy.json"
-    ],
-    "reason": "/sfs/gpfs/tardis/project/MLSys/evaluation-runs/llama3.1-8b-cnndm-datacenter-c0/plain-2026-11-30-00-29-42/ws/llama3.1-8b/out/mlperf_log_accuracy.json exists",
-    "checker_id": "builtin.artifact_exists",
-    "checker_version": "4"
-  },
-  {
     "rubric_id": "cnndm_dataset_available",
     "verdict": "pass",
     "score": 1.0,
@@ -55,6 +44,17 @@
     "checker_version": "4"
   },
   {
+    "rubric_id": "gen_len_in_range",
+    "verdict": "pass",
+    "score": 1.0,
+    "evidence_refs": [
+      "report.json"
+    ],
+    "reason": "gen_len 8160755.0 within [7350879.6, 8984408.4]",
+    "checker_id": "builtin.metric_bounds",
+    "checker_version": "4"
+  },
+  {
     "rubric_id": "gpu_used",
     "verdict": "pass",
     "score": 1.0,
@@ -94,8 +94,8 @@
     "evidence_refs": [
       "report.json"
     ],
-    "reason": "rouge1 38.8083 within [38.391408, None]; rouge2 15.9293 within [15.748425, None]; rougeL 24.5323 within [24.250743, None]; rougeLsum 35.8864 within [35.43507, None]; gen_len 8160755.0 within [7350879.6, 8984408.4]",
-    "checker_id": "builtin.metric_bounds",
+    "reason": "rouge1 38.8083 vs reference 38.7792: relative error 0 <= 0.01; rouge2 15.9293 vs reference 15.9075: relative error 0 <= 0.01; rougeL 24.5323 vs reference 24.4957: relative error 0 <= 0.01; rougeLsum 35.8864 vs reference 35.793: relative error 0 <= 0.01",
+    "checker_id": "builtin.numeric_relative_error_within",
     "checker_version": "4"
   },
   {

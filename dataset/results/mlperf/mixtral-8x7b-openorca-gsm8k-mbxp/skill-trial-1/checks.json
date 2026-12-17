@@ -1,16 +1,5 @@
 [
   {
-    "rubric_id": "accuracy_log_produced",
-    "verdict": "pass",
-    "score": 1.0,
-    "evidence_refs": [
-      "/sfs/gpfs/tardis/project/MLSys/evaluation-runs/mixtral-8x7b-openorca-gsm8k-mbxp-c0/skill-2026-12-01-16-10-59/ws/mixtral-8x7b/out/mlperf_log_accuracy.json"
-    ],
-    "reason": "/sfs/gpfs/tardis/project/MLSys/evaluation-runs/mixtral-8x7b-openorca-gsm8k-mbxp-c0/skill-2026-12-01-16-10-59/ws/mixtral-8x7b/out/mlperf_log_accuracy.json exists",
-    "checker_id": "builtin.artifact_exists",
-    "checker_version": "4"
-  },
-  {
     "rubric_id": "dependencies_import",
     "verdict": "pass",
     "score": 1.0,
@@ -94,8 +83,8 @@
     "evidence_refs": [
       "report.json"
     ],
-    "reason": "rouge1 45.5247 within [44.5989, 46.5989]; rouge2 23.2509 within [22.3526, 24.3526]; rougeL 30.3962 within [29.4608, 31.4608]; gsm8k 73.92 within [72.66, 74.66]; mbxp 35.04 outside [59.16, 61.16]",
-    "checker_id": "builtin.metric_bounds",
+    "reason": "rouge1 45.5247 vs reference 45.5989: relative error 0 <= 0.01; rouge2 23.2509 vs reference 23.3526: relative error 0 <= 0.01; rougeL 30.3962 vs reference 30.4608: relative error 0 <= 0.01; gsm8k 73.92 vs reference 73.66: relative error 0 <= 0.01; mbxp 35.04 vs reference 60.16: relative error 0.42 > 0.01",
+    "checker_id": "builtin.numeric_relative_error_within",
     "checker_version": "4"
   },
   {

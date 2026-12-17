@@ -1,16 +1,5 @@
 [
   {
-    "rubric_id": "accuracy_log_produced",
-    "verdict": "pass",
-    "score": 1.0,
-    "evidence_refs": [
-      "/sfs/gpfs/tardis/project/MLSys/evaluation-runs/whisper-librispeech-c0/skill-2026-11-30-00-32-45/ws/whisper-large-v3/out/mlperf_log_accuracy.json"
-    ],
-    "reason": "/sfs/gpfs/tardis/project/MLSys/evaluation-runs/whisper-librispeech-c0/skill-2026-11-30-00-32-45/ws/whisper-large-v3/out/mlperf_log_accuracy.json exists",
-    "checker_id": "builtin.artifact_exists",
-    "checker_version": "4"
-  },
-  {
     "rubric_id": "dependencies_import",
     "verdict": "pass",
     "score": 1.0,
@@ -105,8 +94,8 @@
     "evidence_refs": [
       "report.json"
     ],
-    "reason": "Word Error Rate 1.891945906335354 within [1.8711, 1.9089]",
-    "checker_id": "builtin.metric_bounds",
+    "reason": "Word Error Rate 1.891945906335354 vs reference 1.89: relative error 0 <= 0.01",
+    "checker_id": "builtin.numeric_relative_error_within",
     "checker_version": "4"
   },
   {

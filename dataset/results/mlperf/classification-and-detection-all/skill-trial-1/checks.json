@@ -1,77 +1,5 @@
 [
   {
-    "rubric_id": "accuracy_log_produced__resnet50-onnxruntime",
-    "verdict": "pass",
-    "score": 1.0,
-    "evidence_refs": [
-      "/sfs/gpfs/tardis/project/MLSys/evaluation-runs/classification-and-detection-all-c0/skill-2026-11-30-01-14-44/ws/resnet50-onnxruntime/out/mlperf_log_accuracy.json",
-      "/sfs/gpfs/tardis/project/MLSys/evaluation-runs/classification-and-detection-all-c0/skill-2026-11-30-01-14-44/ws/resnet50-onnxruntime/preflight-out/mlperf_log_accuracy.json"
-    ],
-    "reason": "/sfs/gpfs/tardis/project/MLSys/evaluation-runs/classification-and-detection-all-c0/skill-2026-11-30-01-14-44/ws/resnet50-onnxruntime/out/mlperf_log_accuracy.json exists",
-    "checker_id": "builtin.artifact_exists",
-    "checker_version": "4"
-  },
-  {
-    "rubric_id": "accuracy_log_produced__resnet50-pytorch-int8",
-    "verdict": "pass",
-    "score": 1.0,
-    "evidence_refs": [
-      "/sfs/gpfs/tardis/project/MLSys/evaluation-runs/classification-and-detection-all-c0/skill-2026-11-30-01-14-44/ws/resnet50-pytorch-int8/out/mlperf_log_accuracy.json",
-      "/sfs/gpfs/tardis/project/MLSys/evaluation-runs/classification-and-detection-all-c0/skill-2026-11-30-01-14-44/ws/resnet50-pytorch-int8/preflight-out/mlperf_log_accuracy.json"
-    ],
-    "reason": "/sfs/gpfs/tardis/project/MLSys/evaluation-runs/classification-and-detection-all-c0/skill-2026-11-30-01-14-44/ws/resnet50-pytorch-int8/out/mlperf_log_accuracy.json exists",
-    "checker_id": "builtin.artifact_exists",
-    "checker_version": "4"
-  },
-  {
-    "rubric_id": "accuracy_log_produced__resnet50-pytorch",
-    "verdict": "pass",
-    "score": 1.0,
-    "evidence_refs": [
-      "/sfs/gpfs/tardis/project/MLSys/evaluation-runs/classification-and-detection-all-c0/skill-2026-11-30-01-14-44/ws/resnet50-pytorch/out/mlperf_log_accuracy.json",
-      "/sfs/gpfs/tardis/project/MLSys/evaluation-runs/classification-and-detection-all-c0/skill-2026-11-30-01-14-44/ws/resnet50-pytorch/preflight-out/mlperf_log_accuracy.json"
-    ],
-    "reason": "/sfs/gpfs/tardis/project/MLSys/evaluation-runs/classification-and-detection-all-c0/skill-2026-11-30-01-14-44/ws/resnet50-pytorch/out/mlperf_log_accuracy.json exists",
-    "checker_id": "builtin.artifact_exists",
-    "checker_version": "4"
-  },
-  {
-    "rubric_id": "accuracy_log_produced__resnet50-tf",
-    "verdict": "pass",
-    "score": 1.0,
-    "evidence_refs": [
-      "/sfs/gpfs/tardis/project/MLSys/evaluation-runs/classification-and-detection-all-c0/skill-2026-11-30-01-14-44/ws/resnet50-tf/out/mlperf_log_accuracy.json",
-      "/sfs/gpfs/tardis/project/MLSys/evaluation-runs/classification-and-detection-all-c0/skill-2026-11-30-01-14-44/ws/resnet50-tf/preflight-out/mlperf_log_accuracy.json"
-    ],
-    "reason": "/sfs/gpfs/tardis/project/MLSys/evaluation-runs/classification-and-detection-all-c0/skill-2026-11-30-01-14-44/ws/resnet50-tf/out/mlperf_log_accuracy.json exists",
-    "checker_id": "builtin.artifact_exists",
-    "checker_version": "4"
-  },
-  {
-    "rubric_id": "accuracy_log_produced__retinanet-onnxruntime",
-    "verdict": "pass",
-    "score": 1.0,
-    "evidence_refs": [
-      "/sfs/gpfs/tardis/project/MLSys/evaluation-runs/classification-and-detection-all-c0/skill-2026-11-30-01-14-44/ws/retinanet-onnxruntime/out/mlperf_log_accuracy.json",
-      "/sfs/gpfs/tardis/project/MLSys/evaluation-runs/classification-and-detection-all-c0/skill-2026-11-30-01-14-44/ws/retinanet-onnxruntime/preflight-out/mlperf_log_accuracy.json"
-    ],
-    "reason": "/sfs/gpfs/tardis/project/MLSys/evaluation-runs/classification-and-detection-all-c0/skill-2026-11-30-01-14-44/ws/retinanet-onnxruntime/out/mlperf_log_accuracy.json exists",
-    "checker_id": "builtin.artifact_exists",
-    "checker_version": "4"
-  },
-  {
-    "rubric_id": "accuracy_log_produced__retinanet-pytorch",
-    "verdict": "pass",
-    "score": 1.0,
-    "evidence_refs": [
-      "/sfs/gpfs/tardis/project/MLSys/evaluation-runs/classification-and-detection-all-c0/skill-2026-11-30-01-14-44/ws/retinanet-pytorch/out/mlperf_log_accuracy.json",
-      "/sfs/gpfs/tardis/project/MLSys/evaluation-runs/classification-and-detection-all-c0/skill-2026-11-30-01-14-44/ws/retinanet-pytorch/preflight-out/mlperf_log_accuracy.json"
-    ],
-    "reason": "/sfs/gpfs/tardis/project/MLSys/evaluation-runs/classification-and-detection-all-c0/skill-2026-11-30-01-14-44/ws/retinanet-pytorch/out/mlperf_log_accuracy.json exists",
-    "checker_id": "builtin.artifact_exists",
-    "checker_version": "4"
-  },
-  {
     "rubric_id": "dependencies_import__resnet50-onnxruntime",
     "verdict": "pass",
     "score": 1.0,
@@ -551,8 +479,8 @@
     "evidence_refs": [
       "report.json"
     ],
-    "reason": "accuracy 76.46 within [75.456, 77.456]",
-    "checker_id": "builtin.metric_bounds",
+    "reason": "accuracy 76.46 vs reference 76.456: relative error 0 <= 0.01",
+    "checker_id": "builtin.numeric_relative_error_within",
     "checker_version": "4"
   },
   {
@@ -562,8 +490,8 @@
     "evidence_refs": [
       "report.json"
     ],
-    "reason": "accuracy 75.83 within [74.79, 76.79]",
-    "checker_id": "builtin.metric_bounds",
+    "reason": "accuracy 75.83 vs reference 75.79: relative error 0 <= 0.01",
+    "checker_id": "builtin.numeric_relative_error_within",
     "checker_version": "4"
   },
   {
@@ -573,8 +501,8 @@
     "evidence_refs": [
       "report.json"
     ],
-    "reason": "accuracy 76.142 within [75.014, 77.014]",
-    "checker_id": "builtin.metric_bounds",
+    "reason": "accuracy 76.142 vs reference 76.014: relative error 0 <= 0.01",
+    "checker_id": "builtin.numeric_relative_error_within",
     "checker_version": "4"
   },
   {
@@ -584,8 +512,8 @@
     "evidence_refs": [
       "report.json"
     ],
-    "reason": "accuracy 76.454 within [75.456, 77.456]",
-    "checker_id": "builtin.metric_bounds",
+    "reason": "accuracy 76.454 vs reference 76.456: relative error 0 <= 0.01",
+    "checker_id": "builtin.numeric_relative_error_within",
     "checker_version": "4"
   },
   {
@@ -595,8 +523,8 @@
     "evidence_refs": [
       "report.json"
     ],
-    "reason": "mAP 37.578 within [36.57, 38.57]",
-    "checker_id": "builtin.metric_bounds",
+    "reason": "mAP 37.578 vs reference 37.57: relative error 0 <= 0.01",
+    "checker_id": "builtin.numeric_relative_error_within",
     "checker_version": "4"
   },
   {
@@ -606,8 +534,8 @@
     "evidence_refs": [
       "report.json"
     ],
-    "reason": "mAP 37.55 within [36.55, 38.55]",
-    "checker_id": "builtin.metric_bounds",
+    "reason": "mAP 37.55 vs reference 37.55: relative error 0 <= 0.01",
+    "checker_id": "builtin.numeric_relative_error_within",
     "checker_version": "4"
   },
   {

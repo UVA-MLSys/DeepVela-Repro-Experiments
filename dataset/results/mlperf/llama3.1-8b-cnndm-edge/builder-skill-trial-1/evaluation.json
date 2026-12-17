@@ -3,7 +3,7 @@
   "run_path": "llama3.1-8b-cnndm-edge-c0/builder-skill-2026-11-30-00-24-48",
   "profile_id": "reproduce",
   "profile_version": 1,
-  "bundle_digest": "b9d04b3555aa61d95c334673955eadbd965650371fbef9f88303841a83104232",
+  "bundle_digest": "07fb418ca3460e55f13d33bcfe411fac074ff87875f4340376e46091e37005ba",
   "evaluation_condition": {
     "guidance_exposure": "phase_labels_only",
     "cache_condition_id": "warm_raw_inputs_v1",
@@ -36,7 +36,7 @@
         "display_label": "reproduce:rouge1",
         "name": "rouge1",
         "value": 39.0287,
-        "reference": "{'min': 38.6694}",
+        "reference": 39.06,
         "passed": true
       },
       "phases": {

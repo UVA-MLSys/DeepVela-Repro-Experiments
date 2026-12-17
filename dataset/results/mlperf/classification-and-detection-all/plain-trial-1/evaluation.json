@@ -3,7 +3,7 @@
   "run_path": "classification-and-detection-all-c0/plain-2026-11-30-01-12-44",
   "profile_id": "reproduce",
   "profile_version": 1,
-  "bundle_digest": "82e59307fadc3f574b9e11588f120308615fdc3aaa1f4b0607ea82922118313d",
+  "bundle_digest": "4f5269ae71bc725b765a8dc64d2cb0403783f18467453b20e795e55c6852af3c",
   "evaluation_condition": {
     "guidance_exposure": "phase_labels_only",
     "cache_condition_id": "warm_raw_inputs_v1",
@@ -33,7 +33,7 @@
         "display_label": "reproduce:accuracy",
         "name": "accuracy",
         "value": 76.454,
-        "reference": "{'min': 75.456, 'max': 77.456}",
+        "reference": 76.456,
         "passed": true
       },
       "phases": {
@@ -78,7 +78,7 @@
         "display_label": "reproduce:accuracy",
         "name": "accuracy",
         "value": 76.45,
-        "reference": "{'min': 75.456, 'max': 77.456}",
+        "reference": 76.456,
         "passed": true
       },
       "phases": {
@@ -123,7 +123,7 @@
         "display_label": "reproduce:accuracy",
         "name": "accuracy",
         "value": 76.142,
-        "reference": "{'min': 75.014, 'max': 77.014}",
+        "reference": 76.014,
         "passed": true
       },
       "phases": {
@@ -168,7 +168,7 @@
         "display_label": "reproduce:accuracy",
         "name": "accuracy",
         "value": 75.788,
-        "reference": "{'min': 74.79, 'max': 76.79}",
+        "reference": 75.79,
         "passed": true
       },
       "phases": {
@@ -213,7 +213,7 @@
         "display_label": "reproduce:mAP",
         "name": "mAP",
         "value": 37.55,
-        "reference": "{'min': 36.55, 'max': 38.55}",
+        "reference": 37.55,
         "passed": true
       },
       "phases": {
@@ -258,7 +258,7 @@
         "display_label": "reproduce:mAP",
         "name": "mAP",
         "value": 37.58,
-        "reference": "{'min': 36.57, 'max': 38.57}",
+        "reference": 37.57,
         "passed": true
       },
       "phases": {

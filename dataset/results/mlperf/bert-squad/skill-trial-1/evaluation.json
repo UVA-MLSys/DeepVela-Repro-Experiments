@@ -3,7 +3,7 @@
   "run_path": "bert-squad-v1/c0/skill-2026-11-22-13-44-50",
   "profile_id": "reproduce",
   "profile_version": 1,
-  "bundle_digest": "7054840096a39c7f53556343139f5c4c1242a6a2fd49b0efa0b2cb32be46343d",
+  "bundle_digest": "88786790d87e40650908159b21aaa600bb28a53bd1fc533d2d489506e170e195",
   "evaluation_condition": {
     "guidance_exposure": "phase_labels_only",
     "cache_condition_id": "warm_raw_inputs_v1",

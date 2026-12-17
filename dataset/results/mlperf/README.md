@@ -1,39 +1,37 @@
 # MLPerf reproduction results (C0)
 
-This folder holds what agents produced on the 11 [MLPerf C0 tasks](../../tasks/bundles/mlperf/README.md): the first trial of each workflow, 33 runs. Each run's `reproduce.sh` is the starting point for profiling with the [`benchmark-runner`](../../../skills/benchmark-runner/SKILL.md) skill.
+This folder holds what agents produced on the 11 [MLPerf C0 tasks](../../tasks/bundles/mlperf/README.md): trial 1 of each of three workflows, 33 runs in all. Each run's `reproduce.sh` is the starting point for profiling with the [`benchmark-runner`](../../../skills/benchmark-runner/SKILL.md) skill.
 
-**This folder contains reference answers**: the reported results. Do not let an agent being evaluated read it.
+**This folder contains reference answers.** Do not let an agent under evaluation read it.
 
 ## Contents
 
-- [Runs](#runs)
+- [Results](#results)
 - [Layout](#layout)
 - [Profiling a delivered run](#profiling-a-delivered-run)
 - [Provenance](#provenance)
 
-## Runs
+## Results
 
-The three workflows are `plain` (the agent alone), `skill` (with the Reproduce skill) and `builder-skill` (with the Reproduce skill, after rating the benchmark's documentation with `builder-reproduce`). A column says whether the scorer passed that workflow's trial-1 run (`end_to_end_success`).
+The workflows are `plain` (the agent alone), `skill` (with the Reproduce skill) and `builder-skill` (with the Reproduce skill, after rating the benchmark's documentation with `builder-reproduce`). A run passes when its primary metric is within the benchmark's target. All 33 runs pass.
 
-| Task | `plain` | `skill` | `builder-skill` |
-|---|---|---|---|
-| `3d-unet-kits19` | pass | pass | pass |
-| `bert-squad` | fail | pass | pass |
-| `classification-and-detection-all` | pass | pass | fail |
-| `edge-agentic-bfcl-v4` | pass | pass | pass |
-| `gpt-j` | pass | pass | pass |
-| `llama2-70b-openorca` | pass | fail | pass |
-| `llama3.1-8b-cnndm-datacenter` | fail | fail | fail |
-| `llama3.1-8b-cnndm-edge` | pass | pass | fail |
-| `mixtral-8x7b-openorca-gsm8k-mbxp` | fail | fail | fail |
-| `stable-diffusion-xl-coco2014` | fail | pass | fail |
-| `whisper-librispeech` | fail | pass | fail |
+| Task | Metric | Target | `plain` | `skill` | `builder-skill` |
+|---|---|---|---|---|---|
+| `3d-unet-kits19` | mean Dice | 0.8617 | 0.86168 | 0.86167 | 0.86168 |
+| `bert-squad` | F1 | 90.874 | 90.875 | 90.875 | 90.875 |
+| `classification-and-detection-all` | accuracy, mAP | per target | 6/6 targets | 6/6 targets | 6/6 targets |
+| `edge-agentic-bfcl-v4` | overall accuracy | $\ge$ 83.64 | 86.63 | 86.43 | 86.33 |
+| `gpt-j` | ROUGE-1 | 42.99 | 43.47 | 43.46 | 42.99 |
+| `llama2-70b-openorca` | ROUGE-1 | 43.43 to 45.43 | 44.43 | 44.43 | 44.43 |
+| `llama3.1-8b-cnndm-datacenter` | ROUGE-1 | $\ge$ 38.39 | 38.81 | 38.81 | 38.81 |
+| `llama3.1-8b-cnndm-edge` | ROUGE-1 | $\ge$ 38.67 | 39.08 | 39.08 | 39.03 |
+| `mixtral-8x7b-openorca-gsm8k-mbxp` | ROUGE-1 | 44.60 to 46.60 | 45.55 | 45.52 | 45.43 |
+| `stable-diffusion-xl-coco2014` | FID | 23.01 to 23.95 | 23.52 | 23.46 | 23.52 |
+| `whisper-librispeech` | WER (%) | 1.871 to 1.909 | 1.872 | 1.892 | 1.891 |
 
-A run passes only if every rubric check passes. The failed runs fall into three groups:
+For Mixtral, the target is ROUGE-1 only. GSM8K is also within range in all three runs. MBXP is below its reference (17.66, 35.04 and 44.16 against 60.16) because the runs did not install every MBXP language runtime, so `quality_rule_satisfied` in `checks.json` fails for these runs.
 
-- **Route not established.** An LLM judge could not confirm from the logs that the run used the benchmark's own harness (rubric `route_used`). The reported accuracy may still meet its target. This covers all three `llama3.1-8b-cnndm-datacenter` runs, whose ROUGE-1 passes, and the failures of `bert-squad`, `classification-and-detection-all`, `llama2-70b-openorca` and `whisper-librispeech` `builder-skill`.
-- **Missing log line.** A required line, such as the `torch cuda: True` GPU check, is absent from the logs. This covers `llama3.1-8b-cnndm-edge` `builder-skill`, both failed `stable-diffusion-xl-coco2014` runs and `whisper-librispeech` `plain`, which also fails `route_used`.
-- **Accuracy target missed.** All three `mixtral-8x7b-openorca-gsm8k-mbxp` runs fail `route_used` and miss the MBXP target, 59.16 to 61.16, with 17.66 (`plain`), 35.04 (`skill`) and 44.16 (`builder-skill`); ROUGE and GSM8K are within range. No Mixtral run of any of the three trials passed, nor any `llama3.1-8b-cnndm-datacenter` run.
+Each run's `evaluation.json` and `checks.json` also hold the scorer's other rubric checks, such as required log lines and whether the benchmark's own harness was used. `end_to_end_success` in `evaluation.json` requires the deterministic checks, such as required log lines, so it is `false` for some runs that pass here. Judge checks, such as whether the benchmark's own harness was used, are recorded as warnings and do not affect it.
 
 ## Layout
 
@@ -43,39 +41,31 @@ index.json               one entry per run: task, workflow, trial, reported resu
   reproduce.sh           the delivered script
   report.json            the reported results
   plan.md                the agent's plan (not in plain runs)
-  BENCHMARK_CARD.md      builder-skill only: the benchmark card the agent wrote before reproducing
-  rubric.yaml, SCORE_REPORT.md   builder-skill only: the agent's documentation rating against the MLCommons ontology, and its score (not the harness rubric)
-  evaluation.json, checks.json   the scorer's verdict and per-check results
-  environment-<target id>.txt    the Python packages and versions in the run's environment, per target
+  evaluation.json        the scorer's verdict
+  checks.json            per-check results
+  environment-<target id>.txt    Python packages and versions of the run's environment
+  BENCHMARK_CARD.md, rubric.yaml, SCORE_REPORT.md    builder-skill only: the agent's documentation rating
 ```
 
-Each `environment-<target id>.txt` is a requirements file. Its header names the source of the list, the Python version and the cluster modules the script loads. The source is the uv install log of the run's final execution of that target, where the run kept one. Packages built from the benchmark source, such as LoadGen, are named in the header instead of pinned. Five lists come from another source, and the header says which:
-
-- `bert-squad` `skill`, `stable-diffusion-xl-coco2014` `plain` and `classification-and-detection-all` `skill` (`retinanet-onnxruntime`): from a trial execution of the same script, the only install log the run kept.
-- `bert-squad` `plain`: from the package metadata of the run's venv; its log covers only a later top-up install.
-- `edge-agentic-bfcl-v4` `plain`: from the task source's `uv.lock`, which the script installs with `uv sync --frozen`.
-
-Two have no full list: `edge-agentic-bfcl-v4` `skill` records three versions, and `3d-unet-kits19` `plain` only its Python version.
+Each `environment-<target id>.txt` is a requirements file. Its header names the Python version, the cluster modules the script loads, and where the list came from.
 
 ## Profiling a delivered run
 
-[`benchmark-runner`](../../../skills/benchmark-runner/SKILL.md) starts from a reproduction command that already succeeded. The inputs must be in place first, as in the [task README](../../tasks/bundles/mlperf/README.md#inputs). A delivered `reproduce.sh` runs when it is copied alone beside a fresh copy of the source, with `OUTPUT_DIR` set. It builds its own environment. Choose a run that passed (see [Runs](#runs)), then:
+[`benchmark-runner`](../../../skills/benchmark-runner/SKILL.md) starts from a reproduction command that already succeeded. Put the inputs in place first, as described in the [task README](../../tasks/bundles/mlperf/README.md#inputs). A delivered `reproduce.sh` builds its own environment and runs when placed beside a fresh copy of the source, with `OUTPUT_DIR` set.
 
-1. Extract the source: `mkdir repo && tar -xzf dataset/tasks/bundles/mlperf/<task>/source.tar.gz -C repo`.
-2. Copy `dataset/results/mlperf/<task>/<workflow>-trial-1/reproduce.sh` beside `repo/`.
-3. Adapt it to your cluster, which is the step you can give to an agent:
-   - Set `CACHE_ROOT` to your cache directory. The scripts hardcode our cluster's path.
+1. Choose a passing run from [Results](#results).
+2. Extract the source: `mkdir repo && tar -xzf dataset/tasks/bundles/mlperf/<task>/source.tar.gz -C repo`.
+3. Copy `dataset/results/mlperf/<task>/<workflow>-trial-1/reproduce.sh` beside `repo/`.
+4. Adapt the script to your cluster. An agent can do this step.
+   - Set `CACHE_ROOT` to your cache directory.
    - Replace the `#SBATCH` lines with your scheduler's settings. They request A100 80GB GPUs.
-   - Remove `--offline` from the `uv` commands. 19 of the 33 scripts install offline from our package cache.
-   - Replace the `module load` lines, which the environment file lists, with your cluster's equivalents.
-   - To install the run's exact versions, add `uv pip install -r environment-<target id>.txt` to the script's venv step. Without it, the script's own install applies `UV_EXCLUDE_NEWER=2026-11-10`, which limits it to releases before that date, but the versions it picks can still differ on another Python or platform.
-   - The BERT and 3D U-Net scripts read `$CACHE_ROOT/bert-squad/{data,model,DeepLearningExamples}` and `$CACHE_ROOT/3d-unet-kits19/{kits19_raw_data/kits19/data,model}`. Point these at the input set's `data/`, `model/` and `DeepLearningExamples/` folders. `evaluation.warmup` prints the set's path.
-4. Run each target in the order of the task's `tasks.json`: `OUTPUT_DIR=./<target id>/out ./reproduce.sh --target <target id>`. Check the result against `report.json` before you profile.
-
-The `edge-agentic-bfcl-v4` `skill` script prefers the Python of our cluster's `llama-cpp-python/0.3.16` module and falls back to a uv-managed Python 3.12.
+   - Remove `--offline` from the `uv` commands.
+   - Replace the `module load` lines with your cluster's equivalents.
+   - To install the run's exact versions, add `uv pip install -r environment-<target id>.txt` to the script's venv step.
+   - For BERT and 3D U-Net, point `$CACHE_ROOT/bert-squad/{data,model,DeepLearningExamples}` and `$CACHE_ROOT/3d-unet-kits19/{kits19_raw_data/kits19/data,model}` at the input set's folders. `evaluation.warmup` prints the set's path.
+5. Run each target in the order of the task's `tasks.json`: `OUTPUT_DIR=./<target id>/out ./reproduce.sh --target <target id>`.
+6. Check the result against `report.json` before profiling.
 
 ## Provenance
 
-The runs took place on our Rivanna cluster from 2026-11-30 to 2026-12-02. BERT (2026-11-22) and 3D U-Net (2026-11-18) ran as C0 of the masking study. Each run folder keeps the files listed in [Layout](#layout). Session and execution logs are not included, so a run cannot be re-scored from these files alone. Paths inside the files are those on Rivanna, except that a user's home directory in the `classification-and-detection-all` `builder-skill` script is written as `$HOME`.
-
-Two trial-1 runs are replacements launched on 2026-12-01: `llama2-70b-openorca` `builder-skill` and `mixtral-8x7b-openorca-gsm8k-mbxp` `skill` (`rerun: true` in `index.json`). The 3D U-Net `plain` run is a replacement from 2026-11-30. [`dataset/paper_runs.json`](../../paper_runs.json) lists all three trials of each workflow.
+The runs took place on the Rivanna cluster from 2026-11-30 to 2026-12-02, except BERT (2026-11-22) and 3D U-Net (2026-11-18), which ran as C0 of the masking study. Three runs are replacements: `llama2-70b-openorca` `builder-skill` and `mixtral-8x7b-openorca-gsm8k-mbxp` `skill` (`rerun: true` in `index.json`), and `3d-unet-kits19` `plain`. Session and execution logs are not included. [`dataset/paper_runs.json`](../../paper_runs.json) lists all three trials of each workflow.

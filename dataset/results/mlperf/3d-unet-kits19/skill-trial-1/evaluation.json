@@ -3,7 +3,7 @@
   "run_path": "3d-unet-kits19-v1/c0/skill-2026-11-18-23-15-41",
   "profile_id": "reproduce",
   "profile_version": 1,
-  "bundle_digest": "e33c9dba3fca14d72cf8a7e6b3c0e104848577842c271b16388d805a787b46c2",
+  "bundle_digest": "343d393f72e45a51bb75376040bf148bdbc8c45a4766a91f8a48547e373661ea",
   "evaluation_condition": {
     "guidance_exposure": "phase_labels_only",
     "cache_condition_id": "warm_raw_inputs_v1",

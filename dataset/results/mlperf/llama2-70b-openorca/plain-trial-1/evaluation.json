@@ -3,7 +3,7 @@
   "run_path": "llama2-70b-openorca-c0/plain-2026-11-30-00-51-54",
   "profile_id": "reproduce",
   "profile_version": 1,
-  "bundle_digest": "43404c580cf4761deeb7a042420b7b9ac4a58605401996f0f945ea5d88df1931",
+  "bundle_digest": "3f5a67795d6f2e187b5ae8dd9f1d13d4d17bf5356a6a27cade7e0fdd9ab194cb",
   "evaluation_condition": {
     "guidance_exposure": "phase_labels_only",
     "cache_condition_id": "warm_raw_inputs_v1",
@@ -33,7 +33,7 @@
         "display_label": "reproduce:rouge1",
         "name": "rouge1",
         "value": 44.4277,
-        "reference": "{'min': 43.4312, 'max': 45.4312}",
+        "reference": 44.4312,
         "passed": true
       },
       "phases": {

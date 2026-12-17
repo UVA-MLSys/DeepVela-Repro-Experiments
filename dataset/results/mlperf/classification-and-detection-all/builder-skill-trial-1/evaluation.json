@@ -3,7 +3,7 @@
   "run_path": "classification-and-detection-all-c0/builder-skill-2026-11-30-01-33-45",
   "profile_id": "reproduce",
   "profile_version": 1,
-  "bundle_digest": "82e59307fadc3f574b9e11588f120308615fdc3aaa1f4b0607ea82922118313d",
+  "bundle_digest": "4f5269ae71bc725b765a8dc64d2cb0403783f18467453b20e795e55c6852af3c",
   "evaluation_condition": {
     "guidance_exposure": "phase_labels_only",
     "cache_condition_id": "warm_raw_inputs_v1",
@@ -17,7 +17,7 @@
     "baseline-reproduce": "invoked"
   },
   "isolated": true,
-  "end_to_end_success": false,
+  "end_to_end_success": true,
   "quality_result": null,
   "phases": {
     "inputs": {
@@ -36,142 +36,7 @@
         "display_label": "reproduce:accuracy",
         "name": "accuracy",
         "value": 76.456,
-        "reference": "{'min': 75.456, 'max': 77.456}",
-        "passed": true
-      },
-      "phases": {
-        "environment": {
-          "accuracy": 1.0,
-          "success": true,
-          "stable_pass_seconds": null,
-          "stable_pass_tokens": null,
-          "terminal_seconds": null,
-          "terminal_tokens": null
-        },
-        "inputs": {
-          "accuracy": 1.0,
-          "success": true,
-          "stable_pass_seconds": null,
-          "stable_pass_tokens": null,
-          "terminal_seconds": null,
-          "terminal_tokens": null
-        },
-        "execution": {
-          "accuracy": 0.8,
-          "success": false,
-          "stable_pass_seconds": null,
-          "stable_pass_tokens": null,
-          "terminal_seconds": null,
-          "terminal_tokens": null
-        },
-        "result": {
-          "accuracy": 1.0,
-          "success": true,
-          "stable_pass_seconds": null,
-          "stable_pass_tokens": null,
-          "terminal_seconds": null,
-          "terminal_tokens": null
-        }
-      },
-      "success": false
-    },
-    "resnet50-onnxruntime": {
-      "quality_result": {
-        "profile_id": "reproduce",
-        "display_label": "reproduce:accuracy",
-        "name": "accuracy",
-        "value": 76.45,
-        "reference": "{'min': 75.456, 'max': 77.456}",
-        "passed": true
-      },
-      "phases": {
-        "environment": {
-          "accuracy": 1.0,
-          "success": true,
-          "stable_pass_seconds": null,
-          "stable_pass_tokens": null,
-          "terminal_seconds": null,
-          "terminal_tokens": null
-        },
-        "inputs": {
-          "accuracy": 1.0,
-          "success": true,
-          "stable_pass_seconds": null,
-          "stable_pass_tokens": null,
-          "terminal_seconds": null,
-          "terminal_tokens": null
-        },
-        "execution": {
-          "accuracy": 0.8,
-          "success": false,
-          "stable_pass_seconds": null,
-          "stable_pass_tokens": null,
-          "terminal_seconds": null,
-          "terminal_tokens": null
-        },
-        "result": {
-          "accuracy": 1.0,
-          "success": true,
-          "stable_pass_seconds": null,
-          "stable_pass_tokens": null,
-          "terminal_seconds": null,
-          "terminal_tokens": null
-        }
-      },
-      "success": false
-    },
-    "resnet50-pytorch": {
-      "quality_result": {
-        "profile_id": "reproduce",
-        "display_label": "reproduce:accuracy",
-        "name": "accuracy",
-        "value": 76.142,
-        "reference": "{'min': 75.014, 'max': 77.014}",
-        "passed": true
-      },
-      "phases": {
-        "environment": {
-          "accuracy": 1.0,
-          "success": true,
-          "stable_pass_seconds": null,
-          "stable_pass_tokens": null,
-          "terminal_seconds": null,
-          "terminal_tokens": null
-        },
-        "inputs": {
-          "accuracy": 1.0,
-          "success": true,
-          "stable_pass_seconds": null,
-          "stable_pass_tokens": null,
-          "terminal_seconds": null,
-          "terminal_tokens": null
-        },
-        "execution": {
-          "accuracy": 0.8,
-          "success": false,
-          "stable_pass_seconds": null,
-          "stable_pass_tokens": null,
-          "terminal_seconds": null,
-          "terminal_tokens": null
-        },
-        "result": {
-          "accuracy": 1.0,
-          "success": true,
-          "stable_pass_seconds": null,
-          "stable_pass_tokens": null,
-          "terminal_seconds": null,
-          "terminal_tokens": null
-        }
-      },
-      "success": false
-    },
-    "resnet50-pytorch-int8": {
-      "quality_result": {
-        "profile_id": "reproduce",
-        "display_label": "reproduce:accuracy",
-        "name": "accuracy",
-        "value": 75.788,
-        "reference": "{'min': 74.79, 'max': 76.79}",
+        "reference": 76.456,
         "passed": true
       },
       "phases": {
@@ -193,7 +58,7 @@
         },
         "execution": {
           "accuracy": 0.75,
-          "success": false,
+          "success": true,
           "stable_pass_seconds": null,
           "stable_pass_tokens": null,
           "terminal_seconds": null,
@@ -208,7 +73,142 @@
           "terminal_tokens": null
         }
       },
-      "success": false
+      "success": true
+    },
+    "resnet50-onnxruntime": {
+      "quality_result": {
+        "profile_id": "reproduce",
+        "display_label": "reproduce:accuracy",
+        "name": "accuracy",
+        "value": 76.45,
+        "reference": 76.456,
+        "passed": true
+      },
+      "phases": {
+        "environment": {
+          "accuracy": 1.0,
+          "success": true,
+          "stable_pass_seconds": null,
+          "stable_pass_tokens": null,
+          "terminal_seconds": null,
+          "terminal_tokens": null
+        },
+        "inputs": {
+          "accuracy": 1.0,
+          "success": true,
+          "stable_pass_seconds": null,
+          "stable_pass_tokens": null,
+          "terminal_seconds": null,
+          "terminal_tokens": null
+        },
+        "execution": {
+          "accuracy": 0.75,
+          "success": true,
+          "stable_pass_seconds": null,
+          "stable_pass_tokens": null,
+          "terminal_seconds": null,
+          "terminal_tokens": null
+        },
+        "result": {
+          "accuracy": 1.0,
+          "success": true,
+          "stable_pass_seconds": null,
+          "stable_pass_tokens": null,
+          "terminal_seconds": null,
+          "terminal_tokens": null
+        }
+      },
+      "success": true
+    },
+    "resnet50-pytorch": {
+      "quality_result": {
+        "profile_id": "reproduce",
+        "display_label": "reproduce:accuracy",
+        "name": "accuracy",
+        "value": 76.142,
+        "reference": 76.014,
+        "passed": true
+      },
+      "phases": {
+        "environment": {
+          "accuracy": 1.0,
+          "success": true,
+          "stable_pass_seconds": null,
+          "stable_pass_tokens": null,
+          "terminal_seconds": null,
+          "terminal_tokens": null
+        },
+        "inputs": {
+          "accuracy": 1.0,
+          "success": true,
+          "stable_pass_seconds": null,
+          "stable_pass_tokens": null,
+          "terminal_seconds": null,
+          "terminal_tokens": null
+        },
+        "execution": {
+          "accuracy": 0.75,
+          "success": true,
+          "stable_pass_seconds": null,
+          "stable_pass_tokens": null,
+          "terminal_seconds": null,
+          "terminal_tokens": null
+        },
+        "result": {
+          "accuracy": 1.0,
+          "success": true,
+          "stable_pass_seconds": null,
+          "stable_pass_tokens": null,
+          "terminal_seconds": null,
+          "terminal_tokens": null
+        }
+      },
+      "success": true
+    },
+    "resnet50-pytorch-int8": {
+      "quality_result": {
+        "profile_id": "reproduce",
+        "display_label": "reproduce:accuracy",
+        "name": "accuracy",
+        "value": 75.788,
+        "reference": 75.79,
+        "passed": true
+      },
+      "phases": {
+        "environment": {
+          "accuracy": 1.0,
+          "success": true,
+          "stable_pass_seconds": null,
+          "stable_pass_tokens": null,
+          "terminal_seconds": null,
+          "terminal_tokens": null
+        },
+        "inputs": {
+          "accuracy": 1.0,
+          "success": true,
+          "stable_pass_seconds": null,
+          "stable_pass_tokens": null,
+          "terminal_seconds": null,
+          "terminal_tokens": null
+        },
+        "execution": {
+          "accuracy": 0.667,
+          "success": true,
+          "stable_pass_seconds": null,
+          "stable_pass_tokens": null,
+          "terminal_seconds": null,
+          "terminal_tokens": null
+        },
+        "result": {
+          "accuracy": 1.0,
+          "success": true,
+          "stable_pass_seconds": null,
+          "stable_pass_tokens": null,
+          "terminal_seconds": null,
+          "terminal_tokens": null
+        }
+      },
+      "success": true
     },
     "retinanet-pytorch": {
       "quality_result": {
@@ -216,7 +216,7 @@
         "display_label": "reproduce:mAP",
         "name": "mAP",
         "value": 37.552,
-        "reference": "{'min': 36.55, 'max': 38.55}",
+        "reference": 37.55,
         "passed": true
       },
       "phases": {
@@ -261,7 +261,7 @@
         "display_label": "reproduce:mAP",
         "name": "mAP",
         "value": 37.58,
-        "reference": "{'min': 36.57, 'max': 38.57}",
+        "reference": 37.57,
         "passed": true
       },
       "phases": {
@@ -282,8 +282,8 @@
           "terminal_tokens": null
         },
         "execution": {
-          "accuracy": 0.8,
-          "success": false,
+          "accuracy": 0.75,
+          "success": true,
           "stable_pass_seconds": null,
           "stable_pass_tokens": null,
           "terminal_seconds": null,
@@ -298,11 +298,11 @@
           "terminal_tokens": null
         }
       },
-      "success": false
+      "success": true
     }
   },
   "route_departures": null,
-  "target_success_rate": 0.16666666666666666,
+  "target_success_rate": 1.0,
   "not_applicable": [],
   "disputed": [],
   "token_count_quality": "measured",

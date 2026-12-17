@@ -3,7 +3,7 @@
   "run_path": "whisper-librispeech-c0/plain-2026-11-30-00-32-42",
   "profile_id": "reproduce",
   "profile_version": 1,
-  "bundle_digest": "cd2d4bf2a20a2094d5a8e1b3e83cbb6b6a45d0db02d6d6f77c01b110ae697c01",
+  "bundle_digest": "0f95038c144f9fea6d0e47e527c836bda055f9366af6a15ad3995057dc3a9c3a",
   "evaluation_condition": {
     "guidance_exposure": "phase_labels_only",
     "cache_condition_id": "warm_raw_inputs_v1",
@@ -33,7 +33,7 @@
         "display_label": "reproduce:Word Error Rate",
         "name": "Word Error Rate",
         "value": 1.8719961931953366,
-        "reference": "{'min': 1.8711, 'max': 1.9089}",
+        "reference": 1.89,
         "passed": true
       },
       "phases": {
@@ -54,7 +54,7 @@
           "terminal_tokens": null
         },
         "execution": {
-          "accuracy": 0.25,
+          "accuracy": 0.0,
           "success": false,
           "stable_pass_seconds": null,
           "stable_pass_tokens": null,

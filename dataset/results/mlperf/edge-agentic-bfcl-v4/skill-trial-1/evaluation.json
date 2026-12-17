@@ -3,7 +3,7 @@
   "run_path": "edge-agentic-bfcl-v4-c0/skill-2026-11-30-00-29-49",
   "profile_id": "reproduce",
   "profile_version": 1,
-  "bundle_digest": "5710e1c3d103bb886f447aeb68e29a34987efd8d5123e8011a7f6dfc76a5e119",
+  "bundle_digest": "c844e5d76b83fa35ac8ebc87ccb19dac26f2b1b0f508d42fd761f979a476c6b7",
   "evaluation_condition": {
     "guidance_exposure": "phase_labels_only",
     "cache_condition_id": "warm_raw_inputs_v1",
@@ -35,7 +35,7 @@
         "display_label": "reproduce:overall_accuracy",
         "name": "overall_accuracy",
         "value": 86.43,
-        "reference": "{'min': 83.6431}",
+        "reference": 86.23,
         "passed": true
       },
       "phases": {

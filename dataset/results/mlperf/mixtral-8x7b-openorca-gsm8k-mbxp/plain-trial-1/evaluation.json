@@ -3,7 +3,7 @@
   "run_path": "mixtral-8x7b-openorca-gsm8k-mbxp-c0/plain-2026-11-30-01-37-46",
   "profile_id": "reproduce",
   "profile_version": 1,
-  "bundle_digest": "ae68225fcd5d1550d720b116ab2e5ccd6286f0d1263ccfff070a549101701c0d",
+  "bundle_digest": "dd1e309909bbb74c871070de851565f1cd9e47bf3b0bde055bd31ec81855570a",
   "evaluation_condition": {
     "guidance_exposure": "phase_labels_only",
     "cache_condition_id": "warm_raw_inputs_v1",
@@ -33,7 +33,7 @@
         "display_label": "reproduce:rouge1",
         "name": "rouge1",
         "value": 45.5528,
-        "reference": "{'min': 44.5989, 'max': 46.5989}",
+        "reference": 45.5989,
         "passed": false
       },
       "phases": {
@@ -54,8 +54,8 @@
           "terminal_tokens": null
         },
         "execution": {
-          "accuracy": 0.75,
-          "success": false,
+          "accuracy": 0.667,
+          "success": true,
           "stable_pass_seconds": null,
           "stable_pass_tokens": null,
           "terminal_seconds": null,

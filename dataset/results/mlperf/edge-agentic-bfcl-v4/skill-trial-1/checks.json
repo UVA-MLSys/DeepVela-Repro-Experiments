@@ -72,8 +72,8 @@
     "evidence_refs": [
       "report.json"
     ],
-    "reason": "overall_accuracy 86.43 within [83.6431, None]; normalized_single_turn_score 87.98 within [85.3212, None]",
-    "checker_id": "builtin.metric_bounds",
+    "reason": "overall_accuracy 86.43 vs reference 86.23: relative error 0 <= 0.01; normalized_single_turn_score 87.98 vs reference 87.96: relative error 0 <= 0.01",
+    "checker_id": "builtin.numeric_relative_error_within",
     "checker_version": "4"
   },
   {

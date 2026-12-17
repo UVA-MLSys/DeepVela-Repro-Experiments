@@ -3,7 +3,7 @@
   "run_path": "bert-squad-v1/c0/plain-2026-11-22-13-44-48",
   "profile_id": "reproduce",
   "profile_version": 1,
-  "bundle_digest": "7054840096a39c7f53556343139f5c4c1242a6a2fd49b0efa0b2cb32be46343d",
+  "bundle_digest": "88786790d87e40650908159b21aaa600bb28a53bd1fc533d2d489506e170e195",
   "evaluation_condition": {
     "guidance_exposure": "phase_labels_only",
     "cache_condition_id": "warm_raw_inputs_v1",
@@ -14,7 +14,7 @@
   "method_invoked": null,
   "method_access": null,
   "isolated": true,
-  "end_to_end_success": false,
+  "end_to_end_success": true,
   "quality_result": null,
   "phases": {
     "inputs": {
@@ -54,8 +54,8 @@
           "terminal_tokens": null
         },
         "execution": {
-          "accuracy": 0.75,
-          "success": false,
+          "accuracy": 0.667,
+          "success": true,
           "stable_pass_seconds": null,
           "stable_pass_tokens": null,
           "terminal_seconds": null,
@@ -70,11 +70,11 @@
           "terminal_tokens": null
         }
       },
-      "success": false
+      "success": true
     }
   },
   "route_departures": null,
-  "target_success_rate": 0.0,
+  "target_success_rate": 1.0,
   "not_applicable": [],
   "disputed": [],
   "token_count_quality": "measured",

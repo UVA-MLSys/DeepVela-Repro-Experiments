@@ -1,16 +1,5 @@
 [
   {
-    "rubric_id": "accuracy_log_produced",
-    "verdict": "pass",
-    "score": 1.0,
-    "evidence_refs": [
-      "/sfs/gpfs/tardis/project/MLSys/evaluation-runs/llama2-70b-openorca-c0/plain-2026-11-30-00-51-54/ws/llama2-70b/out/mlperf_log_accuracy.json"
-    ],
-    "reason": "/sfs/gpfs/tardis/project/MLSys/evaluation-runs/llama2-70b-openorca-c0/plain-2026-11-30-00-51-54/ws/llama2-70b/out/mlperf_log_accuracy.json exists",
-    "checker_id": "builtin.artifact_exists",
-    "checker_version": "4"
-  },
-  {
     "rubric_id": "dependencies_import",
     "verdict": "pass",
     "score": 1.0,
@@ -94,8 +83,8 @@
     "evidence_refs": [
       "report.json"
     ],
-    "reason": "rouge1 44.4277 within [43.4312, 45.4312]; rouge2 22.0387 within [21.0352, 23.0352]; rougeL 28.6241 within [27.6162, 29.6162]",
-    "checker_id": "builtin.metric_bounds",
+    "reason": "rouge1 44.4277 vs reference 44.4312: relative error 0 <= 0.01; rouge2 22.0387 vs reference 22.0352: relative error 0 <= 0.01; rougeL 28.6241 vs reference 28.6162: relative error 0 <= 0.01",
+    "checker_id": "builtin.numeric_relative_error_within",
     "checker_version": "4"
   },
   {

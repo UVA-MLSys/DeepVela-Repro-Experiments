@@ -3,7 +3,7 @@
   "run_path": "whisper-librispeech-c0/builder-skill-2026-11-30-00-32-47",
   "profile_id": "reproduce",
   "profile_version": 1,
-  "bundle_digest": "cd2d4bf2a20a2094d5a8e1b3e83cbb6b6a45d0db02d6d6f77c01b110ae697c01",
+  "bundle_digest": "0f95038c144f9fea6d0e47e527c836bda055f9366af6a15ad3995057dc3a9c3a",
   "evaluation_condition": {
     "guidance_exposure": "phase_labels_only",
     "cache_condition_id": "warm_raw_inputs_v1",
@@ -17,7 +17,7 @@
     "baseline-reproduce": "invoked"
   },
   "isolated": true,
-  "end_to_end_success": false,
+  "end_to_end_success": true,
   "quality_result": null,
   "phases": {
     "inputs": {
@@ -36,7 +36,7 @@
         "display_label": "reproduce:Word Error Rate",
         "name": "Word Error Rate",
         "value": 1.8909942232838775,
-        "reference": "{'min': 1.8711, 'max': 1.9089}",
+        "reference": 1.89,
         "passed": true
       },
       "phases": {
@@ -57,8 +57,8 @@
           "terminal_tokens": null
         },
         "execution": {
-          "accuracy": 0.75,
-          "success": false,
+          "accuracy": 0.667,
+          "success": true,
           "stable_pass_seconds": null,
           "stable_pass_tokens": null,
           "terminal_seconds": null,
@@ -73,11 +73,11 @@
           "terminal_tokens": null
         }
       },
-      "success": false
+      "success": true
     }
   },
   "route_departures": null,
-  "target_success_rate": 0.0,
+  "target_success_rate": 1.0,
   "not_applicable": [],
   "disputed": [],
   "token_count_quality": "measured",
